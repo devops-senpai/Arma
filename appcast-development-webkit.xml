@@ -6,6 +6,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.139</title>
+            <pubDate>Sat, 28 Nov 2026 19:20:12 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1100139</sparkle:version>
+            <sparkle:shortVersionString>0.11.139</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Closing a page shows the tabs it opened in the background first.
+
+### Improved
+- Closing a page you opened links from in background tabs shows those tabs first, then goes back to where you were.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.139/Arma-0.11.139.dmg" length="328036849" type="application/octet-stream" sparkle:edSignature="M9dS4lCZ1lTWbp7M4ZL7ewoWIFjYXVKWIk/4da5cykei2PbU9BKZ2Bk1274YAWEa731VDdwMPgxcVlLaurmMAA=="/>
+        </item>
+        <item>
             <title>0.11.138</title>
             <pubDate>Sat, 28 Nov 2026 01:13:59 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1455,6 +1470,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: vV8FnwVmyjYzJEzsrbQ7G8DcahpOy3AqiEap7ktrh8U9cZasqL2+NM/6tjWt1qsK/BQyoZzTZGqeEDZkHiZADQ==
-length: 111685
+edSignature: qp7XK/+Jv2mVNKFGOYaUDRk3wtS6Zt4kWI4EFOBiF0E6UiHrFOqp5CUms0DVpCKsM54wqDZQcmbOxv9OSfANDA==
+length: 112712
 -->
