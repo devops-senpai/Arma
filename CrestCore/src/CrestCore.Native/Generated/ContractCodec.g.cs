@@ -14,7 +14,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// <summary>SHA-256 of the canonical contract schema.</summary>
     public static ReadOnlySpan<byte> Fingerprint => [
-        0xe5, 0x20, 0xa4, 0x2e, 0x4d, 0x91, 0xf3, 0xce, 0x2b, 0x3c, 0xcf, 0x26, 0x7c, 0x66, 0xdd, 0x86, 0xce, 0x56, 0xe4, 0x78, 0x7b, 0x31, 0xef, 0x9f, 0x1a, 0xe8, 0x2d, 0xa0, 0x66, 0xe8, 0x79, 0x4e
+        0x40, 0xfc, 0x36, 0x2d, 0x08, 0x99, 0xef, 0xfe, 0x7d, 0x08, 0xd9, 0xbc, 0x88, 0x96, 0x3a, 0xf8, 0x9e, 0xa0, 0xbf, 0x48, 0xf2, 0x37, 0x5f, 0xe6, 0xd7, 0xd3, 0x3d, 0x3f, 0x2f, 0x8e, 0x0c, 0x8b
     ];
 
     /// <summary>SHA-256 of the engine contract alone, which an engine binding registers with.</summary>
@@ -8592,6 +8592,7 @@ public static class ContractCodec {
             reader.ReadList(() => ReadCredentialOrigin(reader)),
             ReadCredentialAuthentication(reader),
             reader.ReadInt32(),
+            reader.ReadBool(),
             reader.ReadBool());
     }
 
@@ -8608,6 +8609,7 @@ public static class ContractCodec {
         WriteCredentialAuthentication(writer, value.Authentication);
         writer.WriteInt32(value.SavePromptSeconds);
         writer.WriteBool(value.SuggestsInPrivateWindows);
+        writer.WriteBool(value.AllowsCommandLine);
     }
 
     public static CredentialRecord ReadCredentialRecord(WireReader reader) {
