@@ -18,7 +18,8 @@ a line with a later one cannot be taken back out, so that line keeps the
 target's text and reaches its own commit already written. A file it cannot
 resolve stops the run for a person.
 """
-import functools, json, os, subprocess, sys, tempfile
+import functools, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
 
 TARGET = os.environ.get("REGROUP_TARGET", "fork-sync/target")
 
@@ -183,6 +184,17 @@ def regenerate():
     env["DOTNET_ROOT"] = os.path.expanduser("~/.dotnet")
     for cmd in (["Scripts/control-plane/generate-contracts.sh"], ["xcodegen", "generate", "--quiet"]):
         r = subprocess.run(cmd, capture_output=True, text=True, env=env)
+        # project.yml can name a source a later commit adds: generate with an
+        # empty stand-in for each, then take the stand-ins away again.
+        missing = re.findall(r'missing source directory "([^"]+)"', r.stdout + r.stderr)
+        if r.returncode != 0 and cmd[0] == "xcodegen" and missing:
+            stand_ins = [Path(path) for path in missing if not Path(path).exists()]
+            for path in stand_ins:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+            r = subprocess.run(cmd, capture_output=True, text=True, env=env)
+            for path in stand_ins:
+                path.unlink(missing_ok=True)
         if r.returncode != 0:
             print(f"   regenerate {cmd[0]} failed:\n{r.stdout[-1500:]}\n{r.stderr[-1500:]}", flush=True)
             return False
