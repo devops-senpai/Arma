@@ -20,7 +20,7 @@
 
 <DefaultBrowserGroup shell={session.shell} />
 <Group title="Startup">
-  <Picker title="When Crest opens" value={preferences.startup} defaultValue={defaults.startup}
+  <Picker title="When Arma opens" value={preferences.startup} defaultValue={defaults.startup}
     choices={[StartupBehavior.lastActiveTab, StartupBehavior.showStartPage].map((value) => ({ value, label: value.title }))}
     onChange={(startup) => setAppPreferences(session, { startup })} />
   <Picker title="Default Space" value={defaultSpaceId}

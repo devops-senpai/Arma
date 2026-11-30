@@ -31,7 +31,7 @@ export function defaultBrowserStatus(state: DefaultBrowserState | null): Default
     case "isDefault": return isDefault;
     case "notDefault": return notDefault;
     // Windows lists a browser only once its installer registers it.
-    case "unregistered": return unavailable("Install Crest to make it your default browser.", false);
+    case "unregistered": return unavailable("Install Arma to make it your default browser.", false);
     case "unknown": return unavailable("The system could not determine the default browser.", true);
     default: return unavailable("The system could not determine the default browser.", false);
   }
@@ -104,7 +104,7 @@ export class DefaultBrowserCheck {
     this.#changed();
   }
 
-  /** Opens Windows' Default apps on Crest's page, where the person makes the choice. */
+  /** Opens Windows' Default apps on Arma's page, where the person makes the choice. */
   openSettings() {
     const shell = this.#shell;
     if (!shell) return;

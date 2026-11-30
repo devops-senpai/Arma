@@ -101,7 +101,7 @@
 
   $effect(() => {
     const before = document.title;
-    document.title = "Crest Setup";
+    document.title = "Arma Setup";
     return () => {
       document.title = before;
     };
@@ -245,9 +245,9 @@
         style:opacity={landing ? 1 : 0} style:transition={transitionStyle("opacity", sheetMotion)}>
         <CrestMark size={76} />
         <StepChips {walk} current={null} size="welcome" onOpen={go} />
-        <h1 class="setup-welcome-title">Welcome to Crest</h1>
+        <h1 class="setup-welcome-title">Welcome to Arma</h1>
         <p class="setup-welcome-body">
-          {walk.includes("bring") ? "Bring your tabs over, then set up your Spaces." : "Set up your Spaces, then make Crest home."}
+          {walk.includes("bring") ? "Bring your tabs over, then set up your Spaces." : "Set up your Spaces, then make Arma home."}
         </p>
         {#if error}
           <p class="setup-error" role="alert">{error}</p>
@@ -297,7 +297,7 @@
             <span>Back</span>
           </button>
           {#if finishing && !takingOver}
-            <span class="setup-progress" role="progressbar" aria-label="Starting Crest"></span>
+            <span class="setup-progress" role="progressbar" aria-label="Starting Arma"></span>
           {/if}
           <span class="setup-footer-space"></span>
           <button type="button" class="setup-button primary" data-testid={landing ? undefined : forwardId} disabled={finishing}

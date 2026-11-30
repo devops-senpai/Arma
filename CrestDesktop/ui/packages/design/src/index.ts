@@ -84,7 +84,7 @@ export const brandTheme = Object.freeze({
   label: { light: brand.gold, dark: brand.butter },
 } as const);
 
-/** `CrestColor`'s status tones, light and dark, each 4.5:1 or more as text on Crest's surfaces. */
+/** `CrestColor`'s status tones, light and dark, each 4.5:1 or more as text on Arma's surfaces. */
 export const status = Object.freeze({
   danger: { light: [178, 50, 37], dark: [238, 106, 92] },
   warning: { light: [138, 90, 8], dark: [236, 190, 92] },
@@ -94,7 +94,7 @@ export const status = Object.freeze({
 /** CrestTypography uses the platform text face for body copy and bundled Allo for display roles. */
 export const typography = Object.freeze({
   system: '"Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif',
-  display: '"Crest Allo", "Segoe UI Variable Display", system-ui, sans-serif',
+  display: '"Arma Allo", "Segoe UI Variable Display", system-ui, sans-serif',
   /** The display face's weight: heavy. */
   displayWeight: 800,
   displayPageSize: 24,

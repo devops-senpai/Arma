@@ -158,7 +158,7 @@ export type LucideIcon = Component<IconProps>;
 
 /**
  * SF Symbols are licensed for Apple platforms only, yet the core's data names
- * them: a placement's symbol, a folder's, a Space's. Each name Crest's chrome
+ * them: a placement's symbol, a folder's, a Space's. Each name Arma's chrome
  * uses maps to an icon this interface may ship; a name a person picked from
  * the whole catalog that has no counterpart yet draws the fallback.
  */

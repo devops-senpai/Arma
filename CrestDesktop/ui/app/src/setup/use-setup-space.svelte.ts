@@ -11,7 +11,7 @@ import type { Session } from "../boot";
 import { useCoreVersion } from "../use-core";
 
 /** What the person is told of a refusal whose rule says nothing of its own, as the Mac's Rejection.unexplained. */
-export const unexplained = "Crest couldn’t complete that. Try again.";
+export const unexplained = "Arma couldn’t complete that. Try again.";
 
 /** A refusal in the core's own words, or the Mac's fallback. */
 export function explanation(error: unknown): string {

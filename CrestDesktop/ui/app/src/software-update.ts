@@ -56,7 +56,7 @@ export type UpdatePhase =
 export const phaseTitles: Readonly<Record<UpdatePhase["name"], string>> = {
   idle: "Software Update",
   checking: "Checking for Updates",
-  upToDate: "Crest Is Up to Date",
+  upToDate: "Arma Is Up to Date",
   available: "Update Available",
   downloading: "Downloading Update",
   installing: "Installing Update",
@@ -213,7 +213,7 @@ export class SoftwareUpdates {
     if (generation !== this.#generation) return true;
     const update = feed === null ? undefined : newestUpdate(feed, channel, settings.build);
     if (update === undefined) {
-      if (!automatic) this.#set({ name: "failed", message: "Crest couldn't reach its updates. Check your connection, then try again." });
+      if (!automatic) this.#set({ name: "failed", message: "Arma couldn't reach its updates. Check your connection, then try again." });
       return true;
     }
     if (update === null) {
@@ -223,7 +223,7 @@ export class SoftwareUpdates {
     this.#set({ name: "available", update });
     if (automatic && !this.#announced.has(update.build)) {
       this.#announced.add(update.build);
-      notices.post({ message: `Crest ${update.version} is available in Settings › About`, symbol: "arrow.down.circle.fill" });
+      notices.post({ message: `Arma ${update.version} is available in Settings › About`, symbol: "arrow.down.circle.fill" });
     }
     return true;
   }
@@ -277,10 +277,10 @@ export class SoftwareUpdates {
 
 const failureMessages = {
   download: "The update couldn't be downloaded. Try again later.",
-  length: "The update didn't arrive whole, so Crest didn't install it.",
-  signature: "The update isn't signed by Crest's releases, so Crest didn't install it.",
+  length: "The update didn't arrive whole, so Arma didn't install it.",
+  signature: "The update isn't signed by Arma's releases, so Arma didn't install it.",
   launch: "The update's installer couldn't start.",
-  unavailable: "This copy of Crest can't install updates.",
+  unavailable: "This copy of Arma can't install updates.",
 } as const;
 
 /**

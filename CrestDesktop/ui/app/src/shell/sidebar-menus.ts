@@ -471,7 +471,7 @@ export async function performBatch(context: SidebarContext, selected: SelectedTa
     return true;
   } catch (error) {
     if (!(error instanceof CoreRejection)) throw error;
-    notices.post(failureNotice(messageOfRejection(error.rejection) ?? "Crest couldn’t do that."));
+    notices.post(failureNotice(messageOfRejection(error.rejection) ?? "Arma couldn’t do that."));
     return false;
   }
 }
@@ -480,9 +480,9 @@ export async function performBatch(context: SidebarContext, selected: SelectedTa
 async function refusalOf(session: Session, intent: SessionIntent): Promise<string | null> {
   try {
     const refusal = (await session.core.query(CanSend({ intent }))).refusal;
-    return refusal ? messageOfRejection(refusal) ?? "Crest couldn’t do that." : null;
+    return refusal ? messageOfRejection(refusal) ?? "Arma couldn’t do that." : null;
   } catch {
-    return "Crest couldn’t do that.";
+    return "Arma couldn’t do that.";
   }
 }
 
@@ -579,7 +579,7 @@ export async function batchMenu(context: SidebarContext, selected: SelectedTabs)
       if (made) context.rename({ folderId: made.id });
     } catch (error) {
       if (!(error instanceof CoreRejection)) throw error;
-      notices.post(failureNotice(messageOfRejection(error.rejection) ?? "Crest couldn’t do that."));
+      notices.post(failureNotice(messageOfRejection(error.rejection) ?? "Arma couldn’t do that."));
     }
   };
   const newFolders: MenuEntry[] = [

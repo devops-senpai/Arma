@@ -395,7 +395,7 @@ export class ShellTransport implements CoreTransport {
   }
 
   /**
-   * Opens Windows' Default apps settings on Crest's own page, where the
+   * Opens Windows' Default apps settings on Arma's own page, where the
    * person makes Crest their browser; Windows lets no app do it for them.
    * Answers whether the settings opened.
    */
@@ -404,7 +404,7 @@ export class ShellTransport implements CoreTransport {
     return reply.status === CoreStatus.ok;
   }
 
-  /** This installed build's update settings, or null where Crest isn't installed. */
+  /** This installed build's update settings, or null where Arma isn't installed. */
   async updateSettings(): Promise<ShellUpdateSettings | null> {
     const reply = await this.#call("updateSettings");
     if (reply.status !== CoreStatus.ok) return null;

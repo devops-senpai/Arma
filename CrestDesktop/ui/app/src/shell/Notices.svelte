@@ -11,18 +11,18 @@
    * its order), with the Mac's own words for each.
    */
   const unavailable: readonly (readonly [message: string, symbol: string])[] = [
-    ["Autofill is not connected in Crest yet.", "person"],
-    ["Payment autofill is not available in Crest yet.", "creditcard"],
-    ["Address autofill is not available in Crest yet.", "person.text.rectangle"],
-    ["Autofill with AI is not available in Crest yet.", "sparkles"],
-    ["Profiles are not available in Crest yet.", "person.crop.circle"],
-    ["The eye dropper is not available in Crest yet.", "eyedropper"],
-    ["Caret browsing is not available in Crest yet.", "text.cursor"],
-    ["This private browsing option is not available in Crest yet.", "eye.slash"],
-    ["Chrome Labs is not available in Crest.", "flask"],
-    ["Translating a selection is not available in Crest yet.", "translate"],
+    ["Autofill is not connected in Arma yet.", "person"],
+    ["Payment autofill is not available in Arma yet.", "creditcard"],
+    ["Address autofill is not available in Arma yet.", "person.text.rectangle"],
+    ["Autofill with AI is not available in Arma yet.", "sparkles"],
+    ["Profiles are not available in Arma yet.", "person.crop.circle"],
+    ["The eye dropper is not available in Arma yet.", "eyedropper"],
+    ["Caret browsing is not available in Arma yet.", "text.cursor"],
+    ["This private browsing option is not available in Arma yet.", "eye.slash"],
+    ["Chrome Labs is not available in Arma.", "flask"],
+    ["Translating a selection is not available in Arma yet.", "translate"],
   ];
-  const fallback = ["This is not available in Crest yet.", "info.circle"] as const;
+  const fallback = ["This is not available in Arma yet.", "info.circle"] as const;
 </script>
 
 <script lang="ts">

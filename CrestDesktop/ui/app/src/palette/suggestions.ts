@@ -9,7 +9,7 @@ const maximumSuggestions = 20;
 
 /**
  * Fetches a search engine's suggestions from the address the core names,
- * as the Mac's BrowserSearchSuggestionClient does: through Crest's Chromium,
+ * as the Mac's BrowserSearchSuggestionClient does: through Arma's Chromium,
  * without cookies or caching, giving up after five seconds or past 64 KB,
  * and reading the OpenSearch answer `[query, [suggestion, …]]`. A failed or
  * unreadable answer gives none, and the palette keeps its own rows.
@@ -42,7 +42,7 @@ export function suggestionsIn(text: string): readonly string[] {
   }
 }
 
-/** The palette host's fetcher where Crest's Chromium can fetch, or none in a development window. */
+/** The palette host's fetcher where Arma's Chromium can fetch, or none in a development window. */
 export function suggestionFetcher(shell: ShellTransport | null): ((address: string) => Promise<readonly string[]>) | undefined {
   return shell ? (address) => fetchSuggestions(shell, address) : undefined;
 }

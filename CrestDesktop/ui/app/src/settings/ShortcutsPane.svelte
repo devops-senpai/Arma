@@ -51,7 +51,7 @@
       if (!(error instanceof CoreRejection)) throw error;
       const rejection = error.rejection;
       if (rejection.$kind === "ShortcutInUse") question = { kind: "conflict", command, keys, holders: rejection.commands };
-      else warning = `${shortcutText(keys)} is reserved by Crest.`;
+      else warning = `${shortcutText(keys)} is reserved by Arma.`;
     });
   };
 </script>
@@ -109,13 +109,13 @@
           </p>
         </Sheet>
       {:else}
-        <Sheet title="Reset all Crest shortcuts?" primary="Reset Crest Shortcuts" secondary="Cancel" warning
+        <Sheet title="Reset all Arma shortcuts?" primary="Reset Arma Shortcuts" secondary="Cancel" warning
           onPrimary={() => {
             void send(ResetShortcuts()).catch(() => {});
             question = null;
           }}
           onEscape={() => (question = null)}>
-          <p class="sheet-message">Every Crest command will return to its default shortcut.</p>
+          <p class="sheet-message">Every Arma command will return to its default shortcut.</p>
         </Sheet>
       {/if}
     </div>

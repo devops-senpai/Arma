@@ -173,7 +173,7 @@ function scalloped(rect: Rect, scallops: number): string {
 }
 
 /**
- * The simple vocabulary's soft shapes, as Crest's brand kit draws them on its
+ * The simple vocabulary's soft shapes, as Arma's brand kit draws them on its
  * 64-unit grid, where a crest's plate spans 7 to 57.
  */
 const kitOutlines: Partial<Record<CrestBackplateKinds, string>> = {

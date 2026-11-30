@@ -41,7 +41,7 @@ export interface Session {
   readonly core: CrestCore;
   readonly workspaceId: string;
   readonly windowId: string;
-  /** The development engine's frames, outside Crest's Chromium. */
+  /** The development engine's frames, outside Arma's Chromium. */
   readonly engine: DevEngine | null;
   readonly guests: ComparisonGuests | null;
   /** Crest's Chromium, which embeds each page's own surface. */

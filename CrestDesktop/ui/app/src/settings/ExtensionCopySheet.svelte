@@ -44,7 +44,7 @@
   onEscape={onDone}>
   <div class="extension-spaces" role="group" aria-label="Spaces">
     {#if failed}
-      <p class="sheet-message">Crest couldn’t find the other Spaces.</p>
+      <p class="sheet-message">Arma couldn’t find the other Spaces.</p>
       <button type="button" class="sheet-button" onclick={() => find(space.id, item.id)}>Try Again</button>
     {:else if destinations === null}
       <p class="sheet-message">Finding Spaces…</p>

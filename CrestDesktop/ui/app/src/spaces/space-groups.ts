@@ -96,7 +96,7 @@ export async function applyGroupChange(session: Session, change: SpaceGroupChang
     if (change.formsGroup) showUpdateNoticeIfDue();
   } catch (error) {
     const reason = error instanceof CoreRejection ? messageOfRejection(error.rejection) : null;
-    notices.post(failureNotice(reason ?? "Crest couldn’t change the Space’s group."));
+    notices.post(failureNotice(reason ?? "Arma couldn’t change the Space’s group."));
   }
 }
 
@@ -110,7 +110,7 @@ export async function addSubSpace(session: Session, fromSpaceId: string) {
     await session.core.send(AddSubSpace({ workspaceId: session.workspaceId, windowId: session.windowId, spaceId, fromSpaceId }));
   } catch (error) {
     const reason = error instanceof CoreRejection ? messageOfRejection(error.rejection) : null;
-    notices.post(failureNotice(reason ?? "Crest couldn’t add the Sub-Space."));
+    notices.post(failureNotice(reason ?? "Arma couldn’t add the Sub-Space."));
     return;
   }
   showUpdateNoticeIfDue();
@@ -136,5 +136,5 @@ export function showUpdateNoticeIfDue() {
   } catch {
     return;
   }
-  notices.post({ message: "Update Crest on your other devices to share sign-ins there.", symbol: "arrow.down.circle" });
+  notices.post({ message: "Update Arma on your other devices to share sign-ins there.", symbol: "arrow.down.circle" });
 }

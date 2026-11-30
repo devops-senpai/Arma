@@ -64,14 +64,14 @@ export function deletionPlan(request: SpaceDeletionRequest, spaces: readonly Spa
   if (subSpaces.length === 0) {
     return {
       request, title: `Delete “${name}”?`, confirmation: "Delete Space and Data", successors: [],
-      message: "This permanently removes this Space’s browser data from Crest. Downloaded files you already saved are kept.",
+      message: "This permanently removes this Space’s browser data from Arma. Downloaded files you already saved are kept.",
     };
   }
   if (request.includesSubSpaces) {
     return {
       request,
       title: subSpaces.length === 1 ? `Delete “${name}” and its Sub-Space?` : `Delete “${name}” and its ${subSpaces.length} Sub-Spaces?`,
-      message: "This permanently removes their tabs and browser data from Crest. Downloaded files you already saved are kept.",
+      message: "This permanently removes their tabs and browser data from Arma. Downloaded files you already saved are kept.",
       confirmation: "Delete Spaces and Data", successors: [],
     };
   }
@@ -107,7 +107,7 @@ export async function runDeletion(session: Session, plan: SpaceDeletionPlan, spa
     await deleteSpace(session, space.id, plan.successors.length === 0 ? null : successor ?? plan.successors[0].id);
   } catch (error) {
     const reason = error instanceof CoreRejection ? messageOfRejection(error.rejection) : error instanceof Error ? error.message : null;
-    notices.post(failureNotice(`${reason ?? "Crest couldn’t delete the Space."} The Space was kept so you can try again.`));
+    notices.post(failureNotice(`${reason ?? "Arma couldn’t delete the Space."} The Space was kept so you can try again.`));
   }
 }
 
@@ -142,7 +142,7 @@ async function deletingSpace(session: Session, spaceId: string, newPrimaryId: st
   for (const profileId of deletion.erasing) {
     const requestId = crypto.randomUUID();
     await core.send(DeleteProfileData({ requestId, profileId, ephemeral }));
-    if (!(await erasure(core, requestId))) throw new Error("Crest couldn’t erase this Space’s browser data.");
+    if (!(await erasure(core, requestId))) throw new Error("Arma couldn’t erase this Space’s browser data.");
   }
   await core.send(FinishDeletingSpace({ workspaceId, windowId, spaceId, operationId }));
 }
