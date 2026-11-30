@@ -14,7 +14,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// <summary>SHA-256 of the canonical contract schema.</summary>
     public static ReadOnlySpan<byte> Fingerprint => [
-        0xdc, 0x9c, 0xa7, 0x6f, 0xda, 0x1a, 0xaa, 0xa3, 0x54, 0x5a, 0xff, 0x00, 0xc2, 0x1d, 0x60, 0x98, 0x00, 0xbe, 0x78, 0x8b, 0xfa, 0x33, 0x6c, 0x36, 0x65, 0x55, 0x1c, 0x04, 0xea, 0xcc, 0x81, 0x39
+        0xe5, 0x20, 0xa4, 0x2e, 0x4d, 0x91, 0xf3, 0xce, 0x2b, 0x3c, 0xcf, 0x26, 0x7c, 0x66, 0xdd, 0x86, 0xce, 0x56, 0xe4, 0x78, 0x7b, 0x31, 0xef, 0x9f, 0x1a, 0xe8, 0x2d, 0xa0, 0x66, 0xe8, 0x79, 0x4e
     ];
 
     /// <summary>SHA-256 of the engine contract alone, which an engine binding registers with.</summary>
@@ -16306,7 +16306,8 @@ public static class ContractCodec {
             ReadPaletteScope(reader),
             reader.ReadString(),
             reader.ReadString(),
-            reader.ReadString());
+            reader.ReadString(),
+            reader.ReadBool());
     }
 
     public static void WritePaletteChoice(WireWriter writer, PaletteChoice value) {
@@ -16317,6 +16318,7 @@ public static class ContractCodec {
         writer.WriteString(value.Name);
         writer.WriteString(value.Detail);
         writer.WriteString(value.Symbol);
+        writer.WriteBool(value.StepsInto);
     }
 
     public static PaletteCommand ReadPaletteCommand(WireReader reader) {
