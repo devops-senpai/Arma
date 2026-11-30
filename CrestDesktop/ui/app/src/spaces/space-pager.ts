@@ -859,11 +859,11 @@ export function useSpacePagerFrames(): PagerFrame {
 
 // MARK: - Swipes from the wheel
 
-/** blink::WebMouseWheelEvent's phase flags, as Crest's Chromium sends them with a touchpad's scroll. */
+/** blink::WebMouseWheelEvent's phase flags, as Arma's Chromium sends them with a touchpad's scroll. */
 const WheelPhase = { began: 1, stationary: 2, changed: 4, ended: 8, cancelled: 16, mayBegin: 32, blocked: 64 } as const;
 
 /**
- * A precision touchpad's scroll with its phases, as Crest's Chromium sends
+ * A precision touchpad's scroll with its phases, as Arma's Chromium sends
  * it beside the page's wheel events (crestWheel), for the swipe to follow.
  */
 export const touchpadPhases = {
@@ -890,7 +890,7 @@ const endHeldBack = 0.1;
  * point for point from the moment it begins, holds where it is while the
  * fingers rest, and is released only when they lift, either plainly or into
  * the system's momentum, which never moves the strip itself; the strip then
- * carries on at the fingers' speed and settles. The phases come from Crest's
+ * carries on at the fingers' speed and settles. The phases come from Arma's
  * Chromium (`phased`). Where they don't, as in a development window, a swipe
  * ends once its input goes quiet. A wheel's horizontal notches step one Space
  * per burst.

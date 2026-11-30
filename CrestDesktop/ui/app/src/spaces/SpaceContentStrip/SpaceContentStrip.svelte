@@ -169,7 +169,7 @@
    */
   let { spaces, liveId, shownPins, embedsPages, onRest, render, toolbar, children }: {
     spaces: readonly SpaceState[];
-    /** Whether cards embed their pages' surfaces, as inside Crest's own window. */
+    /** Whether cards embed their pages' surfaces, as inside Arma's own window. */
     embedsPages: boolean;
     /** The Space the window shows, whose card is the live one. */
     liveId: string;

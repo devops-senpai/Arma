@@ -83,7 +83,7 @@ export async function unlockSpace(session: Session, space: SpaceState): Promise<
   }
   if (!isAuthenticating(core, space.id)) return core.state.spaceAccess.get(space.id)?.isUnlocked === true;
   setFailure(space.id, null);
-  const verification = await session.shell.verifyOwner(`Authenticate to unlock the ${space.settings.name} Space in Crest.`);
+  const verification = await session.shell.verifyOwner(`Authenticate to unlock the ${space.settings.name} Space in Arma.`);
   const authenticated = verification === "verified";
   const answered = await core.send(FinishUnlockingSpace({ spaceId: space.id, requestId, authenticated }))
     .then(() => true, () => false);

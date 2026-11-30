@@ -188,7 +188,7 @@
     <div class="settings-build">
       <AppIcon size={40} />
       <div>
-        <div class="settings-build-name">Crest Browser</div>
+        <div class="settings-build-name">Arma Browser</div>
         <div class="settings-build-detail">Version {__CREST_VERSION__}</div>
         {#if credit.current}<div class="settings-build-detail">{credit.current}</div>{/if}
       </div>

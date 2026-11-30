@@ -17,7 +17,7 @@
   const progress = $derived(phaseProgress(phase));
 </script>
 
-<Group title="Software updates" footer={isEnabled ? channel.guidance : "Crest updates itself once it is installed."}>
+<Group title="Software updates" footer={isEnabled ? channel.guidance : "Arma updates itself once it is installed."}>
   <Toggle title="Check for updates automatically" checked={checksAutomatically} disabled={!isEnabled}
     onChange={(checks) => softwareUpdates.setChecksAutomatically(checks)} />
   <!-- Only channels with a Windows feed are offered; with one, there's nothing to choose. -->

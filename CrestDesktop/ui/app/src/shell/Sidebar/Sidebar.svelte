@@ -33,7 +33,7 @@
     readonly addressInSidebar?: boolean;
     /** The shown page's permission request waiting on the person, if any. */
     readonly permission: PermissionAsked | null;
-    /** The window's downloads, inside Crest's own window; none in development. */
+    /** The window's downloads, inside Arma's own window; none in development. */
     readonly downloads: Downloads | null;
     /** Asks a question over the page, as the Mac's sidebar asks in a dialog. */
     readonly onDialog: (dialog: SidebarDialog) => void;

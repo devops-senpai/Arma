@@ -213,8 +213,8 @@
 <!-- BrowserNativeTabHost's answer for a view this build doesn't draw. -->
 {#snippet unknownNativeView()}
   <div class="native-unknown">
-    <h2>This tab needs a newer Crest</h2>
-    <p>Its content is still saved. Update Crest to open it.</p>
+    <h2>This tab needs a newer Arma</h2>
+    <p>Its content is still saved. Update Arma to open it.</p>
   </div>
 {/snippet}
 

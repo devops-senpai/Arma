@@ -77,7 +77,7 @@ export interface WindowView {
 }
 
 /** What the person is told of a refused action whose rule says nothing of its own. */
-const unexplained = "Crest couldn’t complete that. Try again.";
+const unexplained = "Arma couldn’t complete that. Try again.";
 
 /**
  * The commands a window runs, by the core's command names, as the Mac's

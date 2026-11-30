@@ -82,16 +82,16 @@ def main():
         return
 
     commit = run("git", "-C", repo, "rev-parse", "HEAD", capture_output=True).stdout.strip()
-    with tempfile.TemporaryDirectory(prefix="crest-content-filter-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="arma-content-filter-") as temporary:
         checksum = Path(temporary) / f"{asset}.sha256"
         checksum.write_text(checksum_text, encoding="utf-8", newline="\n")
-        notes = ("Crest's content filter, Brave's adblock engine behind Crest's C interface, compiled for "
+        notes = ("Arma's content filter, Brave's adblock engine behind Arma's C interface, compiled for "
                  "each platform family's runtimes for the native core to link; each family is one archive.\n\n"
                  f"Content filter key `{key}`, computed by `Scripts/control-plane/content_filter.py` over the "
                  f"crate and its recipe at commit `{commit}`.")
         if release is None:
             run("gh", "release", "create", tag, "--repo", args.repository, "--draft", "--prerelease", "--latest=false",
-                "--title", f"Crest content filter {key[:16]}", "--notes", notes)
+                "--title", f"Arma content filter {key[:16]}", "--notes", notes)
         missing = [path for path in (archive, checksum) if path.name not in held]
         if missing:
             run("gh", "release", "upload", tag, *missing, "--repo", args.repository)

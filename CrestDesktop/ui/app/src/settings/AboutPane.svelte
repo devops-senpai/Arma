@@ -30,7 +30,7 @@
 <div class="settings-about">
   <AppIcon size={56} />
   <div>
-    <div class="settings-about-name">Crest Browser</div>
+    <div class="settings-about-name">Arma Browser</div>
     <div class="settings-about-version">Version {__CREST_VERSION__}</div>
   </div>
 </div>

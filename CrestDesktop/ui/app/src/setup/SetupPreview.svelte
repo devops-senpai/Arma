@@ -71,7 +71,7 @@
 {#if space}
   {@const look = space.settings.look}
   <div class="browser-window with-title-bar {readsLight(look) ? 'reads-light' : 'reads-dark'} sidebar-docked setup-preview-window"
-    role="img" aria-label="Preview of Crest">
+    role="img" aria-label="Preview of Arma">
     <SpaceBanner {spaces} spaceId={space.id} />
     <div class="sidebar-slot docked">
       <aside class="sidebar">
