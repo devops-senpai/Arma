@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0xdc, 0x9c, 0xa7, 0x6f, 0xda, 0x1a, 0xaa, 0xa3, 0x54, 0x5a, 0xff, 0x00, 0xc2, 0x1d, 0x60, 0x98, 0x00, 0xbe, 0x78, 0x8b, 0xfa, 0x33, 0x6c, 0x36, 0x65, 0x55, 0x1c, 0x04, 0xea, 0xcc, 0x81, 0x39
+        0xe5, 0x20, 0xa4, 0x2e, 0x4d, 0x91, 0xf3, 0xce, 0x2b, 0x3c, 0xcf, 0x26, 0x7c, 0x66, 0xdd, 0x86, 0xce, 0x56, 0xe4, 0x78, 0x7b, 0x31, 0xef, 0x9f, 0x1a, 0xe8, 0x2d, 0xa0, 0x66, 0xe8, 0x79, 0x4e
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -19420,7 +19420,8 @@ extension PaletteChoice {
         let name = try reader.readString()
         let detail = try reader.readString()
         let symbol = try reader.readString()
-        self.init(id: id, scope: scope, name: name, detail: detail, symbol: symbol)
+        let stepsInto = try reader.readBool()
+        self.init(id: id, scope: scope, name: name, detail: detail, symbol: symbol, stepsInto: stepsInto)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -19429,6 +19430,7 @@ extension PaletteChoice {
         writer.writeString(name)
         writer.writeString(detail)
         writer.writeString(symbol)
+        writer.writeBool(stepsInto)
     }
 }
 
