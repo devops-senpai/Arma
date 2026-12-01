@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0x92, 0x0b, 0xcc, 0xac, 0xf6, 0xa4, 0x87, 0xd2, 0x4c, 0xbd, 0x84, 0xf5, 0xf8, 0xe6, 0x3a, 0x4e, 0x41, 0xea, 0xbf, 0x66, 0x60, 0xe2, 0xd9, 0x3d, 0xea, 0xa1, 0xc2, 0x78, 0xf4, 0xc3, 0x23, 0xd9);
+export const fingerprint = Uint8Array.of(0xad, 0xd2, 0xe5, 0x1d, 0x12, 0x40, 0xc0, 0xb4, 0x5f, 0xd3, 0x1d, 0xc5, 0xb9, 0x8f, 0xe8, 0xe8, 0x29, 0x76, 0x57, 0xe7, 0x17, 0xb9, 0xdf, 0x1c, 0xa6, 0x73, 0x17, 0x38, 0x92, 0xf7, 0xeb, 0xc5);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0x3b, 0xd7, 0x0f, 0xc3, 0xf2, 0x54, 0x63, 0xf2, 0x7c, 0x02, 0x95, 0x48, 0x42, 0x81, 0xd7, 0x0a, 0x25, 0xd3, 0x08, 0xf9, 0x45, 0x39, 0x03, 0x7b, 0xe2, 0x49, 0x27, 0x64, 0xa7, 0x9c, 0x75, 0xf0);
 
@@ -4079,6 +4079,9 @@ export enum ShortcutCommandKinds {
     ShowPageQRCode = "ShowPageQRCode",
     OpenPageInPrivateWindow = "OpenPageInPrivateWindow",
     ReturnToSavedAddress = "ReturnToSavedAddress",
+    SaveSpaceTheme = "SaveSpaceTheme",
+    ImportTheme = "ImportTheme",
+    ExportTheme = "ExportTheme",
 }
 
 /** A member of the core's `ShortcutCommand`. Its wire tag is its index in `all`. */
@@ -4191,6 +4194,9 @@ const ShortcutCommand_CopyPageTitle: ShortcutCommand = Object.freeze({ tag: 80, 
 const ShortcutCommand_ShowPageQRCode: ShortcutCommand = Object.freeze({ tag: 81, kind: ShortcutCommandKinds.ShowPageQRCode, name: "showPageQRCode", section: ShortcutSection_Page, title: "Show QR Code", searchTerms: "qr code scan camera phone send link address", menuTitle: null, symbol: "qrcode", requiredCapability: null, selects: null, number: null, defaultShortcuts: Object.freeze([]), paletteRest: null, offersInPalette: true, isOptionAlternate: false, isReservedFromPages: false, defaultPreference: ShortcutPreference_PreferWebsite, actsOnPage: true, managesPalette: false, waitsInPaletteUntilAvailable: false, recentTabDirection: null, runsWithoutWindow: false });
 const ShortcutCommand_OpenPageInPrivateWindow: ShortcutCommand = Object.freeze({ tag: 82, kind: ShortcutCommandKinds.OpenPageInPrivateWindow, name: "openPageInPrivateWindow", section: ShortcutSection_Page, title: "Open Page in Private Window", searchTerms: "incognito private browsing open again", menuTitle: null, symbol: "eyeglasses", requiredCapability: null, selects: null, number: null, defaultShortcuts: Object.freeze([]), paletteRest: null, offersInPalette: true, isOptionAlternate: false, isReservedFromPages: false, defaultPreference: ShortcutPreference_PreferWebsite, actsOnPage: true, managesPalette: false, waitsInPaletteUntilAvailable: false, recentTabDirection: null, runsWithoutWindow: false });
 const ShortcutCommand_ReturnToSavedAddress: ShortcutCommand = Object.freeze({ tag: 83, kind: ShortcutCommandKinds.ReturnToSavedAddress, name: "returnToSavedAddress", section: ShortcutSection_Tabs, title: "Return to Saved URL", searchTerms: "reset tab original pinned saved home address", menuTitle: null, symbol: "arrow.uturn.backward", requiredCapability: null, selects: null, number: null, defaultShortcuts: Object.freeze([]), paletteRest: null, offersInPalette: true, isOptionAlternate: false, isReservedFromPages: false, defaultPreference: ShortcutPreference_UseBoth, actsOnPage: false, managesPalette: false, waitsInPaletteUntilAvailable: true, recentTabDirection: null, runsWithoutWindow: false });
+const ShortcutCommand_SaveSpaceTheme: ShortcutCommand = Object.freeze({ tag: 84, kind: ShortcutCommandKinds.SaveSpaceTheme, name: "saveSpaceTheme", section: ShortcutSection_Spaces, title: "Save Look as Theme", searchTerms: "theme save colors look appearance", menuTitle: null, symbol: "paintpalette", requiredCapability: null, selects: null, number: null, defaultShortcuts: Object.freeze([]), paletteRest: null, offersInPalette: true, isOptionAlternate: false, isReservedFromPages: false, defaultPreference: ShortcutPreference_PreferWebsite, actsOnPage: false, managesPalette: false, waitsInPaletteUntilAvailable: false, recentTabDirection: null, runsWithoutWindow: false });
+const ShortcutCommand_ImportTheme: ShortcutCommand = Object.freeze({ tag: 85, kind: ShortcutCommandKinds.ImportTheme, name: "importTheme", section: ShortcutSection_Spaces, title: "Import Theme", searchTerms: "theme load file colors look appearance", menuTitle: "Import Theme…", symbol: "square.and.arrow.down", requiredCapability: null, selects: null, number: null, defaultShortcuts: Object.freeze([]), paletteRest: null, offersInPalette: true, isOptionAlternate: false, isReservedFromPages: false, defaultPreference: ShortcutPreference_PreferWebsite, actsOnPage: false, managesPalette: false, waitsInPaletteUntilAvailable: false, recentTabDirection: null, runsWithoutWindow: false });
+const ShortcutCommand_ExportTheme: ShortcutCommand = Object.freeze({ tag: 86, kind: ShortcutCommandKinds.ExportTheme, name: "exportTheme", section: ShortcutSection_Spaces, title: "Export Theme", searchTerms: "theme save file share colors look appearance", menuTitle: "Export Theme…", symbol: "square.and.arrow.up", requiredCapability: null, selects: null, number: null, defaultShortcuts: Object.freeze([]), paletteRest: null, offersInPalette: true, isOptionAlternate: false, isReservedFromPages: false, defaultPreference: ShortcutPreference_PreferWebsite, actsOnPage: false, managesPalette: false, waitsInPaletteUntilAvailable: false, recentTabDirection: null, runsWithoutWindow: false });
 export const ShortcutCommand = Object.freeze({
     newWindow: ShortcutCommand_NewWindow,
     newBlankWindow: ShortcutCommand_NewBlankWindow,
@@ -4276,7 +4282,10 @@ export const ShortcutCommand = Object.freeze({
     showPageQRCode: ShortcutCommand_ShowPageQRCode,
     openPageInPrivateWindow: ShortcutCommand_OpenPageInPrivateWindow,
     returnToSavedAddress: ShortcutCommand_ReturnToSavedAddress,
-    all: [ShortcutCommand_NewWindow, ShortcutCommand_NewBlankWindow, ShortcutCommand_NewTab, ShortcutCommand_NewQuickWindow, ShortcutCommand_NewPrivateWindow, ShortcutCommand_CloseTabOrWindow, ShortcutCommand_CloseWindow, ShortcutCommand_OpenLocation, ShortcutCommand_Back, ShortcutCommand_Forward, ShortcutCommand_ReloadPage, ShortcutCommand_StopLoading, ShortcutCommand_ReloadFromOrigin, ShortcutCommand_ToggleSelectedTabPinned, ShortcutCommand_DuplicateTab, ShortcutCommand_ReopenClosedTab, ShortcutCommand_ClearOtherTabs, ShortcutCommand_ArchiveTab, ShortcutCommand_PreviousTab, ShortcutCommand_NextTab, ShortcutCommand_MostRecentTab, ShortcutCommand_SelectTab1, ShortcutCommand_SelectTab2, ShortcutCommand_SelectTab3, ShortcutCommand_SelectTab4, ShortcutCommand_SelectTab5, ShortcutCommand_SelectTab6, ShortcutCommand_SelectTab7, ShortcutCommand_SelectTab8, ShortcutCommand_SelectTab9, ShortcutCommand_PreviousSpace, ShortcutCommand_NextSpace, ShortcutCommand_SelectSpace1, ShortcutCommand_SelectSpace2, ShortcutCommand_SelectSpace3, ShortcutCommand_SelectSpace4, ShortcutCommand_SelectSpace5, ShortcutCommand_SelectSpace6, ShortcutCommand_SelectSpace7, ShortcutCommand_SelectSpace8, ShortcutCommand_SelectSpace9, ShortcutCommand_ToggleReaderMode, ShortcutCommand_ToggleContentBlocking, ShortcutCommand_BlockElement, ShortcutCommand_ShowBlockedElements, ShortcutCommand_FindInPage, ShortcutCommand_ZoomIn, ShortcutCommand_ZoomOut, ShortcutCommand_ActualSize, ShortcutCommand_CopyPageLink, ShortcutCommand_CopyPageLinkAsMarkdown, ShortcutCommand_SharePage, ShortcutCommand_ExportPDF, ShortcutCommand_SaveWebArchive, ShortcutCommand_PrintPage, ShortcutCommand_ToggleSidebar, ShortcutCommand_ShowHistory, ShortcutCommand_ShowArchive, ShortcutCommand_ShowDownloads, ShortcutCommand_ShowWebInspector, ShortcutCommand_SplitWithNextTab, ShortcutCommand_FocusNextSplitCard, ShortcutCommand_FocusPreviousSplitCard, ShortcutCommand_RemoveTabFromSplit, ShortcutCommand_SeparateSplitTabs, ShortcutCommand_MoveSplitCardLeft, ShortcutCommand_MoveSplitCardRight, ShortcutCommand_ToggleDeveloperToolbar, ShortcutCommand_ToggleTranslationToolbar, ShortcutCommand_OpenFile, ShortcutCommand_FindNext, ShortcutCommand_FindPrevious, ShortcutCommand_CapturePage, ShortcutCommand_MostRecentTabBackward, ShortcutCommand_ClearSiteCookies, ShortcutCommand_ClearSiteCache, ShortcutCommand_ToggleSelectedTabSaved, ShortcutCommand_OpenNextExtension, ShortcutCommand_ClearAllTabs, ShortcutCommand_CollapseAllFolders, ShortcutCommand_CopyPageTitle, ShortcutCommand_ShowPageQRCode, ShortcutCommand_OpenPageInPrivateWindow, ShortcutCommand_ReturnToSavedAddress] as readonly ShortcutCommand[],
+    saveSpaceTheme: ShortcutCommand_SaveSpaceTheme,
+    importTheme: ShortcutCommand_ImportTheme,
+    exportTheme: ShortcutCommand_ExportTheme,
+    all: [ShortcutCommand_NewWindow, ShortcutCommand_NewBlankWindow, ShortcutCommand_NewTab, ShortcutCommand_NewQuickWindow, ShortcutCommand_NewPrivateWindow, ShortcutCommand_CloseTabOrWindow, ShortcutCommand_CloseWindow, ShortcutCommand_OpenLocation, ShortcutCommand_Back, ShortcutCommand_Forward, ShortcutCommand_ReloadPage, ShortcutCommand_StopLoading, ShortcutCommand_ReloadFromOrigin, ShortcutCommand_ToggleSelectedTabPinned, ShortcutCommand_DuplicateTab, ShortcutCommand_ReopenClosedTab, ShortcutCommand_ClearOtherTabs, ShortcutCommand_ArchiveTab, ShortcutCommand_PreviousTab, ShortcutCommand_NextTab, ShortcutCommand_MostRecentTab, ShortcutCommand_SelectTab1, ShortcutCommand_SelectTab2, ShortcutCommand_SelectTab3, ShortcutCommand_SelectTab4, ShortcutCommand_SelectTab5, ShortcutCommand_SelectTab6, ShortcutCommand_SelectTab7, ShortcutCommand_SelectTab8, ShortcutCommand_SelectTab9, ShortcutCommand_PreviousSpace, ShortcutCommand_NextSpace, ShortcutCommand_SelectSpace1, ShortcutCommand_SelectSpace2, ShortcutCommand_SelectSpace3, ShortcutCommand_SelectSpace4, ShortcutCommand_SelectSpace5, ShortcutCommand_SelectSpace6, ShortcutCommand_SelectSpace7, ShortcutCommand_SelectSpace8, ShortcutCommand_SelectSpace9, ShortcutCommand_ToggleReaderMode, ShortcutCommand_ToggleContentBlocking, ShortcutCommand_BlockElement, ShortcutCommand_ShowBlockedElements, ShortcutCommand_FindInPage, ShortcutCommand_ZoomIn, ShortcutCommand_ZoomOut, ShortcutCommand_ActualSize, ShortcutCommand_CopyPageLink, ShortcutCommand_CopyPageLinkAsMarkdown, ShortcutCommand_SharePage, ShortcutCommand_ExportPDF, ShortcutCommand_SaveWebArchive, ShortcutCommand_PrintPage, ShortcutCommand_ToggleSidebar, ShortcutCommand_ShowHistory, ShortcutCommand_ShowArchive, ShortcutCommand_ShowDownloads, ShortcutCommand_ShowWebInspector, ShortcutCommand_SplitWithNextTab, ShortcutCommand_FocusNextSplitCard, ShortcutCommand_FocusPreviousSplitCard, ShortcutCommand_RemoveTabFromSplit, ShortcutCommand_SeparateSplitTabs, ShortcutCommand_MoveSplitCardLeft, ShortcutCommand_MoveSplitCardRight, ShortcutCommand_ToggleDeveloperToolbar, ShortcutCommand_ToggleTranslationToolbar, ShortcutCommand_OpenFile, ShortcutCommand_FindNext, ShortcutCommand_FindPrevious, ShortcutCommand_CapturePage, ShortcutCommand_MostRecentTabBackward, ShortcutCommand_ClearSiteCookies, ShortcutCommand_ClearSiteCache, ShortcutCommand_ToggleSelectedTabSaved, ShortcutCommand_OpenNextExtension, ShortcutCommand_ClearAllTabs, ShortcutCommand_CollapseAllFolders, ShortcutCommand_CopyPageTitle, ShortcutCommand_ShowPageQRCode, ShortcutCommand_OpenPageInPrivateWindow, ShortcutCommand_ReturnToSavedAddress, ShortcutCommand_SaveSpaceTheme, ShortcutCommand_ImportTheme, ShortcutCommand_ExportTheme] as readonly ShortcutCommand[],
     named(name: string | null | undefined): ShortcutCommand | undefined {
         return ShortcutCommand.all.find(member => member.name === name);
     },
@@ -5531,10 +5540,10 @@ export interface SpaceAccent {
     readonly swatch: BrandColor;
 }
 
-const SpaceAccent_Indigo: SpaceAccent = Object.freeze({ tag: 0, name: "indigo", legacyColors: Object.freeze([Object.freeze({ red: 0.08, green: 0.15, blue: 0.23, alpha: 1 }), Object.freeze({ red: 0.22, green: 0.42, blue: 0.64, alpha: 1 }), Object.freeze({ red: 0.88, green: 0.67, blue: 0.25, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), Object.freeze({ red: 0.914, green: 0.376, blue: 0.294, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_BrightStar, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.18, green: 0.294, blue: 0.408, alpha: 1 }), Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 })]) }), kind: null, angle: 75 })]) }) }), swatch: Object.freeze({ red: 0.29, green: 0.25, blue: 0.58, alpha: 1 }) });
-const SpaceAccent_Orange: SpaceAccent = Object.freeze({ tag: 1, name: "orange", legacyColors: Object.freeze([Object.freeze({ red: 0.85, green: 0.27, blue: 0.2, alpha: 1 }), Object.freeze({ red: 0.88, green: 0.67, blue: 0.25, alpha: 1 }), Object.freeze({ red: 0.22, green: 0.42, blue: 0.64, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.655, green: 0.227, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.975, green: 0.83, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.789, green: 0.349, blue: 0.231, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.45, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Sunburst, symbol: CrestSymbol_Sun, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.751, green: 0.392, blue: 0.124, alpha: 1 }), Object.freeze({ red: 0.792, green: 0.533, blue: 0.245, alpha: 1 })]) }), kind: null, angle: 160 })]) }) }), swatch: Object.freeze({ red: 0.85, green: 0.27, blue: 0.2, alpha: 1 }) });
-const SpaceAccent_Teal: SpaceAccent = Object.freeze({ tag: 2, name: "teal", legacyColors: Object.freeze([Object.freeze({ red: 0.12, green: 0.49, blue: 0.52, alpha: 1 }), Object.freeze({ red: 0.22, green: 0.42, blue: 0.64, alpha: 1 }), Object.freeze({ red: 0.82, green: 0.72, blue: 0.56, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.356, blue: 0.202, alpha: 1 }), Object.freeze({ red: 0.965, green: 0.78, blue: 0.603, alpha: 1 }), Object.freeze({ red: 0.238, green: 0.469, blue: 0.308, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.2, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Laurel, symbol: CrestSymbol_Rose, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.271, green: 0.468, blue: 0.251, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), swatch: Object.freeze({ red: 0.12, green: 0.49, blue: 0.52, alpha: 1 }) });
-const SpaceAccent_Rose: SpaceAccent = Object.freeze({ tag: 3, name: "rose", legacyColors: Object.freeze([Object.freeze({ red: 0.72, green: 0.25, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.29, green: 0.25, blue: 0.58, alpha: 1 }), Object.freeze({ red: 0.82, green: 0.72, blue: 0.56, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.433, green: 0.092, blue: 0.141, alpha: 1 }), Object.freeze({ red: 0.922, green: 0.776, blue: 0.411, alpha: 1 }), Object.freeze({ red: 0.56, green: 0.213, blue: 0.243, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleLine, symbol: CrestSymbol_Lion, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Sheen, ordinaryWidth: 1, trimWeight: 0.85, trimDetail: 12, chargeScale: 1.25, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Lifted, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.306, green: 0.053, blue: 0.179, alpha: 1 })]) }), kind: null, angle: 90 }), Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.88, green: 0.603, blue: 0.273, alpha: 1 })]) }), kind: null, angle: 45 })]) }) }), swatch: Object.freeze({ red: 0.72, green: 0.25, blue: 0.42, alpha: 1 }) });
+const SpaceAccent_Indigo: SpaceAccent = Object.freeze({ tag: 0, name: "indigo", legacyColors: Object.freeze([Object.freeze({ red: 0.08, green: 0.15, blue: 0.23, alpha: 1 }), Object.freeze({ red: 0.22, green: 0.42, blue: 0.64, alpha: 1 }), Object.freeze({ red: 0.88, green: 0.67, blue: 0.25, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), Object.freeze({ red: 0.914, green: 0.376, blue: 0.294, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_BrightStar, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.18, green: 0.294, blue: 0.408, alpha: 1 }), Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 })]) }), kind: null, angle: 75 })]) }), dress: null }), swatch: Object.freeze({ red: 0.29, green: 0.25, blue: 0.58, alpha: 1 }) });
+const SpaceAccent_Orange: SpaceAccent = Object.freeze({ tag: 1, name: "orange", legacyColors: Object.freeze([Object.freeze({ red: 0.85, green: 0.27, blue: 0.2, alpha: 1 }), Object.freeze({ red: 0.88, green: 0.67, blue: 0.25, alpha: 1 }), Object.freeze({ red: 0.22, green: 0.42, blue: 0.64, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.655, green: 0.227, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.975, green: 0.83, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.789, green: 0.349, blue: 0.231, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.45, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Sunburst, symbol: CrestSymbol_Sun, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.751, green: 0.392, blue: 0.124, alpha: 1 }), Object.freeze({ red: 0.792, green: 0.533, blue: 0.245, alpha: 1 })]) }), kind: null, angle: 160 })]) }), dress: null }), swatch: Object.freeze({ red: 0.85, green: 0.27, blue: 0.2, alpha: 1 }) });
+const SpaceAccent_Teal: SpaceAccent = Object.freeze({ tag: 2, name: "teal", legacyColors: Object.freeze([Object.freeze({ red: 0.12, green: 0.49, blue: 0.52, alpha: 1 }), Object.freeze({ red: 0.22, green: 0.42, blue: 0.64, alpha: 1 }), Object.freeze({ red: 0.82, green: 0.72, blue: 0.56, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.356, blue: 0.202, alpha: 1 }), Object.freeze({ red: 0.965, green: 0.78, blue: 0.603, alpha: 1 }), Object.freeze({ red: 0.238, green: 0.469, blue: 0.308, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.2, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Laurel, symbol: CrestSymbol_Rose, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.271, green: 0.468, blue: 0.251, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), swatch: Object.freeze({ red: 0.12, green: 0.49, blue: 0.52, alpha: 1 }) });
+const SpaceAccent_Rose: SpaceAccent = Object.freeze({ tag: 3, name: "rose", legacyColors: Object.freeze([Object.freeze({ red: 0.72, green: 0.25, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.29, green: 0.25, blue: 0.58, alpha: 1 }), Object.freeze({ red: 0.82, green: 0.72, blue: 0.56, alpha: 1 })]), house: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.433, green: 0.092, blue: 0.141, alpha: 1 }), Object.freeze({ red: 0.922, green: 0.776, blue: 0.411, alpha: 1 }), Object.freeze({ red: 0.56, green: 0.213, blue: 0.243, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleLine, symbol: CrestSymbol_Lion, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Sheen, ordinaryWidth: 1, trimWeight: 0.85, trimDetail: 12, chargeScale: 1.25, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Lifted, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.306, green: 0.053, blue: 0.179, alpha: 1 })]) }), kind: null, angle: 90 }), Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.88, green: 0.603, blue: 0.273, alpha: 1 })]) }), kind: null, angle: 45 })]) }), dress: null }), swatch: Object.freeze({ red: 0.72, green: 0.25, blue: 0.42, alpha: 1 }) });
 export const SpaceAccent = Object.freeze({
     indigo: SpaceAccent_Indigo,
     orange: SpaceAccent_Orange,
@@ -5852,6 +5861,7 @@ const PaletteRowKind_SettingsPage: PaletteRowKind = Object.freeze({ tag: 11, nam
 const PaletteRowKind_Calculation: PaletteRowKind = Object.freeze({ tag: 12, name: "calculation", symbol: "equal", action: "Copy", label: "Calculator", isPrimary: true });
 const PaletteRowKind_PasteAndGo: PaletteRowKind = Object.freeze({ tag: 13, name: "pasteAndGo", symbol: "doc.on.clipboard", action: null, label: "Clipboard", isPrimary: true });
 const PaletteRowKind_Scope: PaletteRowKind = Object.freeze({ tag: 14, name: "scope", symbol: "line.3.horizontal.decrease", action: "Search", label: "Scope", isPrimary: false });
+const PaletteRowKind_Theme: PaletteRowKind = Object.freeze({ tag: 15, name: "theme", symbol: "paintpalette", action: "Apply Theme", label: "Theme", isPrimary: false });
 export const PaletteRowKind = Object.freeze({
     openAddress: PaletteRowKind_OpenAddress,
     search: PaletteRowKind_Search,
@@ -5868,7 +5878,8 @@ export const PaletteRowKind = Object.freeze({
     calculation: PaletteRowKind_Calculation,
     pasteAndGo: PaletteRowKind_PasteAndGo,
     scope: PaletteRowKind_Scope,
-    all: [PaletteRowKind_OpenAddress, PaletteRowKind_Search, PaletteRowKind_SearchSuggestion, PaletteRowKind_Tab, PaletteRowKind_PinnedTab, PaletteRowKind_SavedTab, PaletteRowKind_Folder, PaletteRowKind_Command, PaletteRowKind_History, PaletteRowKind_Space, PaletteRowKind_ArchivedTab, PaletteRowKind_SettingsPage, PaletteRowKind_Calculation, PaletteRowKind_PasteAndGo, PaletteRowKind_Scope] as readonly PaletteRowKind[],
+    theme: PaletteRowKind_Theme,
+    all: [PaletteRowKind_OpenAddress, PaletteRowKind_Search, PaletteRowKind_SearchSuggestion, PaletteRowKind_Tab, PaletteRowKind_PinnedTab, PaletteRowKind_SavedTab, PaletteRowKind_Folder, PaletteRowKind_Command, PaletteRowKind_History, PaletteRowKind_Space, PaletteRowKind_ArchivedTab, PaletteRowKind_SettingsPage, PaletteRowKind_Calculation, PaletteRowKind_PasteAndGo, PaletteRowKind_Scope, PaletteRowKind_Theme] as readonly PaletteRowKind[],
     named(name: string | null | undefined): PaletteRowKind | undefined {
         return PaletteRowKind.all.find(member => member.name === name);
     },
@@ -6368,6 +6379,7 @@ const PaletteSection_TopHit: PaletteSection = Object.freeze({ tag: 7, name: "top
 const PaletteSection_Spaces: PaletteSection = Object.freeze({ tag: 8, name: "spaces", title: "Spaces", limit: 2, restingLimit: 0, scopedLimit: 30 });
 const PaletteSection_Archived: PaletteSection = Object.freeze({ tag: 9, name: "archived", title: "Archived Tabs", limit: 3, restingLimit: 0, scopedLimit: 30 });
 const PaletteSection_Results: PaletteSection = Object.freeze({ tag: 10, name: "results", title: null, limit: 12, restingLimit: 0, scopedLimit: 0 });
+const PaletteSection_Themes: PaletteSection = Object.freeze({ tag: 11, name: "themes", title: "Themes", limit: 3, restingLimit: 0, scopedLimit: 30 });
 export const PaletteSection = Object.freeze({
     intent: PaletteSection_Intent,
     searchSuggestions: PaletteSection_SearchSuggestions,
@@ -6380,7 +6392,8 @@ export const PaletteSection = Object.freeze({
     spaces: PaletteSection_Spaces,
     archived: PaletteSection_Archived,
     results: PaletteSection_Results,
-    all: [PaletteSection_Intent, PaletteSection_SearchSuggestions, PaletteSection_RecentTabs, PaletteSection_Tabs, PaletteSection_Actions, PaletteSection_Saved, PaletteSection_History, PaletteSection_TopHit, PaletteSection_Spaces, PaletteSection_Archived, PaletteSection_Results] as readonly PaletteSection[],
+    themes: PaletteSection_Themes,
+    all: [PaletteSection_Intent, PaletteSection_SearchSuggestions, PaletteSection_RecentTabs, PaletteSection_Tabs, PaletteSection_Actions, PaletteSection_Saved, PaletteSection_History, PaletteSection_TopHit, PaletteSection_Spaces, PaletteSection_Archived, PaletteSection_Results, PaletteSection_Themes] as readonly PaletteSection[],
     named(name: string | null | undefined): PaletteSection | undefined {
         return PaletteSection.all.find(member => member.name === name);
     },
@@ -6409,9 +6422,10 @@ const PaletteSource_Spaces: PaletteSource = Object.freeze({ tag: 5, name: "space
 const PaletteSource_ArchivedTabs: PaletteSource = Object.freeze({ tag: 6, name: "archivedTabs", title: "Archived Tabs", detail: null, section: PaletteSection_Archived, isSection: true, isEnabledByDefault: false, restingSection: null, defaultLimit: 3, isArranged: true });
 const PaletteSource_Suggestions: PaletteSource = Object.freeze({ tag: 7, name: "suggestions", title: "Search Suggestions", detail: null, section: PaletteSection_SearchSuggestions, isSection: true, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: false });
 const PaletteSource_SettingsPages: PaletteSource = Object.freeze({ tag: 8, name: "settingsPages", title: "Settings Pages", detail: "Finds Settings pages by name.", section: PaletteSection_Actions, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: false });
-const PaletteSource_Scopes: PaletteSource = Object.freeze({ tag: 9, name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions or @spaces, then a space or Tab, to show only that kind.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 2, isArranged: false });
+const PaletteSource_Scopes: PaletteSource = Object.freeze({ tag: 9, name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions, @spaces or @themes, then a space or Tab, to show only that kind.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 2, isArranged: false });
 const PaletteSource_Calculator: PaletteSource = Object.freeze({ tag: 10, name: "calculator", title: "Calculator", detail: "Answers arithmetic such as 24 * 7. Return copies the answer.", section: PaletteSection_TopHit, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 1, isArranged: false });
 const PaletteSource_PasteAndGo: PaletteSource = Object.freeze({ tag: 11, name: "pasteAndGo", title: "Paste and Go", detail: "Offers the address you copied when the palette opens.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: false, restingSection: null, defaultLimit: 2, isArranged: false });
+const PaletteSource_Themes: PaletteSource = Object.freeze({ tag: 12, name: "themes", title: "Themes", detail: null, section: PaletteSection_Themes, isSection: true, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: true });
 export const PaletteSource = Object.freeze({
     recentTabs: PaletteSource_RecentTabs,
     openTabs: PaletteSource_OpenTabs,
@@ -6425,7 +6439,8 @@ export const PaletteSource = Object.freeze({
     scopes: PaletteSource_Scopes,
     calculator: PaletteSource_Calculator,
     pasteAndGo: PaletteSource_PasteAndGo,
-    all: [PaletteSource_RecentTabs, PaletteSource_OpenTabs, PaletteSource_Saved, PaletteSource_History, PaletteSource_Actions, PaletteSource_Spaces, PaletteSource_ArchivedTabs, PaletteSource_Suggestions, PaletteSource_SettingsPages, PaletteSource_Scopes, PaletteSource_Calculator, PaletteSource_PasteAndGo] as readonly PaletteSource[],
+    themes: PaletteSource_Themes,
+    all: [PaletteSource_RecentTabs, PaletteSource_OpenTabs, PaletteSource_Saved, PaletteSource_History, PaletteSource_Actions, PaletteSource_Spaces, PaletteSource_ArchivedTabs, PaletteSource_Suggestions, PaletteSource_SettingsPages, PaletteSource_Scopes, PaletteSource_Calculator, PaletteSource_PasteAndGo, PaletteSource_Themes] as readonly PaletteSource[],
     named(name: string | null | undefined): PaletteSource | undefined {
         return PaletteSource.all.find(member => member.name === name);
     },
@@ -6446,13 +6461,15 @@ const PaletteScope_Saved: PaletteScope = Object.freeze({ tag: 1, name: "saved", 
 const PaletteScope_History: PaletteScope = Object.freeze({ tag: 2, name: "history", keyword: "@history", title: "History", symbol: "clock", source: PaletteSource_History });
 const PaletteScope_Actions: PaletteScope = Object.freeze({ tag: 3, name: "actions", keyword: "@actions", title: "Actions", symbol: "command", source: PaletteSource_Actions });
 const PaletteScope_Spaces: PaletteScope = Object.freeze({ tag: 4, name: "spaces", keyword: "@spaces", title: "Spaces", symbol: "square.stack", source: PaletteSource_Spaces });
+const PaletteScope_Themes: PaletteScope = Object.freeze({ tag: 5, name: "themes", keyword: "@themes", title: "Themes", symbol: "paintpalette", source: PaletteSource_Themes });
 export const PaletteScope = Object.freeze({
     tabs: PaletteScope_Tabs,
     saved: PaletteScope_Saved,
     history: PaletteScope_History,
     actions: PaletteScope_Actions,
     spaces: PaletteScope_Spaces,
-    all: [PaletteScope_Tabs, PaletteScope_Saved, PaletteScope_History, PaletteScope_Actions, PaletteScope_Spaces] as readonly PaletteScope[],
+    themes: PaletteScope_Themes,
+    all: [PaletteScope_Tabs, PaletteScope_Saved, PaletteScope_History, PaletteScope_Actions, PaletteScope_Spaces, PaletteScope_Themes] as readonly PaletteScope[],
     named(name: string | null | undefined): PaletteScope | undefined {
         return PaletteScope.all.find(member => member.name === name);
     },
@@ -8388,7 +8405,7 @@ const ShortcutMenu_File: ShortcutMenu = Object.freeze({ tag: 0, name: "file", ti
 const ShortcutMenu_View: ShortcutMenu = Object.freeze({ tag: 1, name: "view", title: "View", groups: Object.freeze([Object.freeze([ShortcutCommand_ToggleSidebar, ShortcutCommand_CollapseAllFolders, ShortcutCommand_ToggleTranslationToolbar]), Object.freeze([ShortcutCommand_ShowHistory, ShortcutCommand_ShowArchive, ShortcutCommand_ShowDownloads])]) });
 const ShortcutMenu_Navigate: ShortcutMenu = Object.freeze({ tag: 2, name: "navigate", title: "Navigate", groups: Object.freeze([Object.freeze([ShortcutCommand_OpenLocation]), Object.freeze([ShortcutCommand_Back, ShortcutCommand_Forward, ShortcutCommand_ReloadPage, ShortcutCommand_StopLoading, ShortcutCommand_ReloadFromOrigin])]) });
 const ShortcutMenu_Tabs: ShortcutMenu = Object.freeze({ tag: 3, name: "tabs", title: "Tabs", groups: Object.freeze([Object.freeze([ShortcutCommand_ToggleSelectedTabPinned, ShortcutCommand_ToggleSelectedTabSaved, ShortcutCommand_ReturnToSavedAddress, ShortcutCommand_DuplicateTab, ShortcutCommand_ReopenClosedTab, ShortcutCommand_ClearOtherTabs, ShortcutCommand_ClearAllTabs, ShortcutCommand_ArchiveTab]), Object.freeze([ShortcutCommand_PreviousTab, ShortcutCommand_NextTab, ShortcutCommand_MostRecentTab, ShortcutCommand_MostRecentTabBackward]), Object.freeze([ShortcutCommand_SplitWithNextTab, ShortcutCommand_FocusNextSplitCard, ShortcutCommand_FocusPreviousSplitCard, ShortcutCommand_MoveSplitCardLeft, ShortcutCommand_MoveSplitCardRight, ShortcutCommand_RemoveTabFromSplit, ShortcutCommand_SeparateSplitTabs]), Object.freeze([ShortcutCommand_SelectTab1, ShortcutCommand_SelectTab2, ShortcutCommand_SelectTab3, ShortcutCommand_SelectTab4, ShortcutCommand_SelectTab5, ShortcutCommand_SelectTab6, ShortcutCommand_SelectTab7, ShortcutCommand_SelectTab8, ShortcutCommand_SelectTab9])]) });
-const ShortcutMenu_Spaces: ShortcutMenu = Object.freeze({ tag: 4, name: "spaces", title: "Spaces", groups: Object.freeze([Object.freeze([ShortcutCommand_PreviousSpace, ShortcutCommand_NextSpace]), Object.freeze([ShortcutCommand_SelectSpace1, ShortcutCommand_SelectSpace2, ShortcutCommand_SelectSpace3, ShortcutCommand_SelectSpace4, ShortcutCommand_SelectSpace5, ShortcutCommand_SelectSpace6, ShortcutCommand_SelectSpace7, ShortcutCommand_SelectSpace8, ShortcutCommand_SelectSpace9])]) });
+const ShortcutMenu_Spaces: ShortcutMenu = Object.freeze({ tag: 4, name: "spaces", title: "Spaces", groups: Object.freeze([Object.freeze([ShortcutCommand_PreviousSpace, ShortcutCommand_NextSpace]), Object.freeze([ShortcutCommand_SelectSpace1, ShortcutCommand_SelectSpace2, ShortcutCommand_SelectSpace3, ShortcutCommand_SelectSpace4, ShortcutCommand_SelectSpace5, ShortcutCommand_SelectSpace6, ShortcutCommand_SelectSpace7, ShortcutCommand_SelectSpace8, ShortcutCommand_SelectSpace9]), Object.freeze([ShortcutCommand_SaveSpaceTheme, ShortcutCommand_ImportTheme, ShortcutCommand_ExportTheme])]) });
 const ShortcutMenu_Page: ShortcutMenu = Object.freeze({ tag: 5, name: "page", title: "Page", groups: Object.freeze([Object.freeze([ShortcutCommand_ToggleReaderMode, ShortcutCommand_ToggleContentBlocking, ShortcutCommand_BlockElement, ShortcutCommand_ShowBlockedElements]), Object.freeze([ShortcutCommand_OpenNextExtension]), Object.freeze([ShortcutCommand_FindInPage, ShortcutCommand_FindNext, ShortcutCommand_FindPrevious]), Object.freeze([ShortcutCommand_ZoomIn, ShortcutCommand_ZoomOut, ShortcutCommand_ActualSize]), Object.freeze([ShortcutCommand_CopyPageLink, ShortcutCommand_CopyPageLinkAsMarkdown, ShortcutCommand_CopyPageTitle, ShortcutCommand_ShowPageQRCode, ShortcutCommand_SharePage, ShortcutCommand_ExportPDF, ShortcutCommand_SaveWebArchive, ShortcutCommand_CapturePage]), Object.freeze([ShortcutCommand_ClearSiteCookies, ShortcutCommand_ClearSiteCache])]) });
 const ShortcutMenu_Develop: ShortcutMenu = Object.freeze({ tag: 6, name: "develop", title: "Develop", groups: Object.freeze([Object.freeze([ShortcutCommand_ToggleDeveloperToolbar]), Object.freeze([ShortcutCommand_ShowWebInspector])]) });
 export const ShortcutMenu = Object.freeze({
@@ -9019,21 +9036,21 @@ export interface SpaceHouse {
     readonly appIconName: string | null;
 }
 
-const SpaceHouse_Crest: SpaceHouse = Object.freeze({ tag: 0, name: "crest", title: "Crest", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), Object.freeze({ red: 0.914, green: 0.376, blue: 0.294, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_BrightStar, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.18, green: 0.294, blue: 0.408, alpha: 1 }), Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 })]) }), kind: null, angle: 75 })]) }) }), appIconName: null });
-const SpaceHouse_Moon: SpaceHouse = Object.freeze({ tag: 1, name: "moon", title: "Moon", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.161, blue: 0.271, alpha: 1 }), Object.freeze({ red: 0.984, green: 0.961, blue: 0.902, alpha: 1 }), Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Moon, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.184, green: 0.306, blue: 0.494, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: null });
-const SpaceHouse_Summit: SpaceHouse = Object.freeze({ tag: 2, name: "summit", title: "Summit", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.984, green: 0.961, blue: 0.902, alpha: 1 }), Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftHexagon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Chevrons, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.965, green: 0.878, blue: 0.627, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: null });
-const SpaceHouse_Lens: SpaceHouse = Object.freeze({ tag: 3, name: "lens", title: "Lens", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.933, green: 0.961, blue: 0.918, alpha: 1 }), Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.553, green: 0.749, blue: 0.604, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Ribbon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Lens, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.796, green: 0.886, blue: 0.812, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: null });
-const SpaceHouse_Spark: SpaceHouse = Object.freeze({ tag: 4, name: "spark", title: "Spark", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.165, green: 0.118, blue: 0.227, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), Object.freeze({ red: 0.914, green: 0.376, blue: 0.294, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Spark, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.349, green: 0.188, blue: 0.31, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: null });
-const SpaceHouse_Grove: SpaceHouse = Object.freeze({ tag: 5, name: "grove", title: "Grove", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.169, blue: 0.133, alpha: 1 }), Object.freeze({ red: 0.984, green: 0.961, blue: 0.902, alpha: 1 }), Object.freeze({ red: 0.553, green: 0.749, blue: 0.604, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Sprout, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.243, green: 0.361, blue: 0.263, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: null });
-const SpaceHouse_Winter: SpaceHouse = Object.freeze({ tag: 6, name: "winter", title: "Winter", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.198, green: 0.257, blue: 0.309, alpha: 1 }), Object.freeze({ red: 0.725, green: 0.872, blue: 0.934, alpha: 1 }), Object.freeze({ red: 0.302, green: 0.364, blue: 0.419, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_FrenchShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Direwolf, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.35, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null }), appIconName: "CrestWinter" });
-const SpaceHouse_Lion: SpaceHouse = Object.freeze({ tag: 7, name: "lion", title: "Lion", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.433, green: 0.092, blue: 0.141, alpha: 1 }), Object.freeze({ red: 0.922, green: 0.776, blue: 0.411, alpha: 1 }), Object.freeze({ red: 0.56, green: 0.213, blue: 0.243, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleLine, symbol: CrestSymbol_Lion, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Sheen, ordinaryWidth: 1, trimWeight: 0.85, trimDetail: 12, chargeScale: 1.25, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Lifted, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.306, green: 0.053, blue: 0.179, alpha: 1 })]) }), kind: null, angle: 90 }), Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.88, green: 0.603, blue: 0.273, alpha: 1 })]) }), kind: null, angle: 45 })]) }) }), appIconName: "CrestLion" });
-const SpaceHouse_Storm: SpaceHouse = Object.freeze({ tag: 8, name: "storm", title: "Storm", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.12, green: 0.18, blue: 0.278, alpha: 1 }), Object.freeze({ red: 0.871, green: 0.723, blue: 0.401, alpha: 1 }), Object.freeze({ red: 0.219, green: 0.283, blue: 0.388, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.35, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Hexagon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleLine, symbol: CrestSymbol_Stag, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.3, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.131, green: 0.303, blue: 0.386, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: "CrestStorm" });
-const SpaceHouse_Dragon: SpaceHouse = Object.freeze({ tag: 9, name: "dragon", title: "Dragon", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.214, green: 0.071, blue: 0.051, alpha: 1 }), Object.freeze({ red: 0.985, green: 0.825, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.324, green: 0.169, blue: 0.145, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.4, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Dragon, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.25, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Lifted, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.423, green: 0.043, blue: 0.016, alpha: 1 }), Object.freeze({ red: 0.651, green: 0.236, blue: 0, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: "CrestDragon" });
-const SpaceHouse_Meadow: SpaceHouse = Object.freeze({ tag: 10, name: "meadow", title: "Meadow", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.356, blue: 0.202, alpha: 1 }), Object.freeze({ red: 0.965, green: 0.78, blue: 0.603, alpha: 1 }), Object.freeze({ red: 0.238, green: 0.469, blue: 0.308, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.2, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Laurel, symbol: CrestSymbol_Rose, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.271, green: 0.468, blue: 0.251, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: "CrestMeadow" });
-const SpaceHouse_Iron: SpaceHouse = Object.freeze({ tag: 11, name: "iron", title: "Iron", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.103, green: 0.126, blue: 0.143, alpha: 1 }), Object.freeze({ red: 0.883, green: 0.72, blue: 0.36, alpha: 1 }), Object.freeze({ red: 0.198, green: 0.223, blue: 0.242, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.5, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Octagon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Beaded, symbol: CrestSymbol_Kraken, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.5, divisionCount: 4, finish: CrestFinish_Embossed, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.114, green: 0.207, blue: 0.218, alpha: 1 })]) }), kind: null, angle: 90 }), Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.411, green: 0.686, blue: 0.591, alpha: 1 })]) }), kind: null, angle: 45 })]) }) }), appIconName: "CrestIron" });
-const SpaceHouse_River: SpaceHouse = Object.freeze({ tag: 12, name: "river", title: "River", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.33, blue: 0.579, alpha: 1 }), Object.freeze({ red: 0.859, green: 0.921, blue: 0.952, alpha: 1 }), Object.freeze({ red: 0.149, green: 0.446, blue: 0.716, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Banner, fieldDivision: CrestFieldDivision_Barry, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Fish, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.2, divisionCount: 6, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.51, blue: 0.61, alpha: 1 })]) }), kind: null, angle: 90 })]) }) }), appIconName: "CrestRiver" });
-const SpaceHouse_Sun: SpaceHouse = Object.freeze({ tag: 13, name: "sun", title: "Sun", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.655, green: 0.227, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.975, green: 0.83, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.789, green: 0.349, blue: 0.231, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.45, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Sunburst, symbol: CrestSymbol_Sun, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.751, green: 0.392, blue: 0.124, alpha: 1 }), Object.freeze({ red: 0.792, green: 0.533, blue: 0.245, alpha: 1 })]) }), kind: null, angle: 160 })]) }) }), appIconName: "CrestSun" });
-const SpaceHouse_Vigil: SpaceHouse = Object.freeze({ tag: 14, name: "vigil", title: "Vigil", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.091, green: 0.095, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.894, green: 0.868, blue: 0.814, alpha: 1 }), Object.freeze({ red: 0.184, green: 0.189, blue: 0.202, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.3, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Seal, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleRing, symbol: CrestSymbol_Raven, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.45, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.9, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null }), appIconName: "CrestVigil" });
+const SpaceHouse_Crest: SpaceHouse = Object.freeze({ tag: 0, name: "crest", title: "Crest", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), Object.freeze({ red: 0.914, green: 0.376, blue: 0.294, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_BrightStar, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.18, green: 0.294, blue: 0.408, alpha: 1 }), Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 })]) }), kind: null, angle: 75 })]) }), dress: null }), appIconName: null });
+const SpaceHouse_Moon: SpaceHouse = Object.freeze({ tag: 1, name: "moon", title: "Moon", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.161, blue: 0.271, alpha: 1 }), Object.freeze({ red: 0.984, green: 0.961, blue: 0.902, alpha: 1 }), Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Moon, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.184, green: 0.306, blue: 0.494, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: null });
+const SpaceHouse_Summit: SpaceHouse = Object.freeze({ tag: 2, name: "summit", title: "Summit", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.984, green: 0.961, blue: 0.902, alpha: 1 }), Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftHexagon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Chevrons, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.965, green: 0.878, blue: 0.627, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: null });
+const SpaceHouse_Lens: SpaceHouse = Object.freeze({ tag: 3, name: "lens", title: "Lens", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.933, green: 0.961, blue: 0.918, alpha: 1 }), Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.553, green: 0.749, blue: 0.604, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Ribbon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Lens, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.796, green: 0.886, blue: 0.812, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: null });
+const SpaceHouse_Spark: SpaceHouse = Object.freeze({ tag: 4, name: "spark", title: "Spark", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.165, green: 0.118, blue: 0.227, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), Object.freeze({ red: 0.914, green: 0.376, blue: 0.294, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Spark, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.349, green: 0.188, blue: 0.31, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: null });
+const SpaceHouse_Grove: SpaceHouse = Object.freeze({ tag: 5, name: "grove", title: "Grove", style: SpaceHouseStyle_Simple, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.169, blue: 0.133, alpha: 1 }), Object.freeze({ red: 0.984, green: 0.961, blue: 0.902, alpha: 1 }), Object.freeze({ red: 0.553, green: 0.749, blue: 0.604, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_SoftShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Sprout, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.21, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Figure, paletteGradients: null }), renderingVersion: 6, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.243, green: 0.361, blue: 0.263, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: null });
+const SpaceHouse_Winter: SpaceHouse = Object.freeze({ tag: 6, name: "winter", title: "Winter", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.198, green: 0.257, blue: 0.309, alpha: 1 }), Object.freeze({ red: 0.725, green: 0.872, blue: 0.934, alpha: 1 }), Object.freeze({ red: 0.302, green: 0.364, blue: 0.419, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_FrenchShield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Direwolf, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.35, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }), appIconName: "CrestWinter" });
+const SpaceHouse_Lion: SpaceHouse = Object.freeze({ tag: 7, name: "lion", title: "Lion", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.433, green: 0.092, blue: 0.141, alpha: 1 }), Object.freeze({ red: 0.922, green: 0.776, blue: 0.411, alpha: 1 }), Object.freeze({ red: 0.56, green: 0.213, blue: 0.243, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleLine, symbol: CrestSymbol_Lion, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Sheen, ordinaryWidth: 1, trimWeight: 0.85, trimDetail: 12, chargeScale: 1.25, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Lifted, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.306, green: 0.053, blue: 0.179, alpha: 1 })]) }), kind: null, angle: 90 }), Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.88, green: 0.603, blue: 0.273, alpha: 1 })]) }), kind: null, angle: 45 })]) }), dress: null }), appIconName: "CrestLion" });
+const SpaceHouse_Storm: SpaceHouse = Object.freeze({ tag: 8, name: "storm", title: "Storm", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.12, green: 0.18, blue: 0.278, alpha: 1 }), Object.freeze({ red: 0.871, green: 0.723, blue: 0.401, alpha: 1 }), Object.freeze({ red: 0.219, green: 0.283, blue: 0.388, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.35, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Hexagon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleLine, symbol: CrestSymbol_Stag, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.3, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.131, green: 0.303, blue: 0.386, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: "CrestStorm" });
+const SpaceHouse_Dragon: SpaceHouse = Object.freeze({ tag: 9, name: "dragon", title: "Dragon", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.214, green: 0.071, blue: 0.051, alpha: 1 }), Object.freeze({ red: 0.985, green: 0.825, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.324, green: 0.169, blue: 0.145, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.4, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Dragon, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.25, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Lifted, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.423, green: 0.043, blue: 0.016, alpha: 1 }), Object.freeze({ red: 0.651, green: 0.236, blue: 0, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: "CrestDragon" });
+const SpaceHouse_Meadow: SpaceHouse = Object.freeze({ tag: 10, name: "meadow", title: "Meadow", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.356, blue: 0.202, alpha: 1 }), Object.freeze({ red: 0.965, green: 0.78, blue: 0.603, alpha: 1 }), Object.freeze({ red: 0.238, green: 0.469, blue: 0.308, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.2, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Laurel, symbol: CrestSymbol_Rose, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.271, green: 0.468, blue: 0.251, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: "CrestMeadow" });
+const SpaceHouse_Iron: SpaceHouse = Object.freeze({ tag: 11, name: "iron", title: "Iron", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.103, green: 0.126, blue: 0.143, alpha: 1 }), Object.freeze({ red: 0.883, green: 0.72, blue: 0.36, alpha: 1 }), Object.freeze({ red: 0.198, green: 0.223, blue: 0.242, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.5, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Octagon, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Beaded, symbol: CrestSymbol_Kraken, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.5, divisionCount: 4, finish: CrestFinish_Embossed, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.114, green: 0.207, blue: 0.218, alpha: 1 })]) }), kind: null, angle: 90 }), Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.411, green: 0.686, blue: 0.591, alpha: 1 })]) }), kind: null, angle: 45 })]) }), dress: null }), appIconName: "CrestIron" });
+const SpaceHouse_River: SpaceHouse = Object.freeze({ tag: 12, name: "river", title: "River", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.33, blue: 0.579, alpha: 1 }), Object.freeze({ red: 0.859, green: 0.921, blue: 0.952, alpha: 1 }), Object.freeze({ red: 0.149, green: 0.446, blue: 0.716, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Banner, fieldDivision: CrestFieldDivision_Barry, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Fish, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.2, divisionCount: 6, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.51, blue: 0.61, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: "CrestRiver" });
+const SpaceHouse_Sun: SpaceHouse = Object.freeze({ tag: 13, name: "sun", title: "Sun", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.655, green: 0.227, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.975, green: 0.83, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.789, green: 0.349, blue: 0.231, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.45, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Sunburst, symbol: CrestSymbol_Sun, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.751, green: 0.392, blue: 0.124, alpha: 1 }), Object.freeze({ red: 0.792, green: 0.533, blue: 0.245, alpha: 1 })]) }), kind: null, angle: 160 })]) }), dress: null }), appIconName: "CrestSun" });
+const SpaceHouse_Vigil: SpaceHouse = Object.freeze({ tag: 14, name: "vigil", title: "Vigil", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.091, green: 0.095, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.894, green: 0.868, blue: 0.814, alpha: 1 }), Object.freeze({ red: 0.184, green: 0.189, blue: 0.202, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.3, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Seal, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleRing, symbol: CrestSymbol_Raven, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.45, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.9, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }), appIconName: "CrestVigil" });
 export const SpaceHouse = Object.freeze({
     crest: SpaceHouse_Crest,
     moon: SpaceHouse_Moon,
@@ -9289,12 +9306,53 @@ export interface SpaceScheme {
     readonly name: string;
     readonly title: string;
     readonly look: SpaceBranding;
+    readonly darkLook: SpaceBranding | null;
 }
 
-const SpaceScheme_Neutral: SpaceScheme = Object.freeze({ tag: 0, name: "neutral", title: "Neutral", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.337, green: 0.337, blue: 0.337, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Diagonal, bannerStrength: 0.15, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 0, textureStrength: 1, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.588, green: 0.588, blue: 0.588, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 2, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_System, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null }) });
+const SpaceScheme_Neutral: SpaceScheme = Object.freeze({ tag: 0, name: "neutral", title: "Neutral", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.337, green: 0.337, blue: 0.337, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Diagonal, bannerStrength: 0.15, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 0, textureStrength: 1, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.588, green: 0.588, blue: 0.588, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 2, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_System, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }), darkLook: null });
+const SpaceScheme_CrestDefault: SpaceScheme = Object.freeze({ tag: 1, name: "crestDefault", title: "Classic", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), Object.freeze({ red: 0.18, green: 0.294, blue: 0.408, alpha: 1 }), Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 75, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.636, green: 0.648, blue: 0.669, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.169, green: 0.227, blue: 0.361, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.636, green: 0.648, blue: 0.669, alpha: 1 }), accentColor: Object.freeze({ red: 0.949, green: 0.757, blue: 0.306, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.18, green: 0.294, blue: 0.408, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.353, green: 0.608, blue: 0.784, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.18, green: 0.294, blue: 0.408, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.636, green: 0.648, blue: 0.669, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Blossom: SpaceScheme = Object.freeze({ tag: 2, name: "blossom", title: "Blossom", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.997, green: 0.814, blue: 0.864, alpha: 1 }), Object.freeze({ red: 0.998, green: 0.83, blue: 0.821, alpha: 1 }), Object.freeze({ red: 1, green: 0.846, blue: 0.778, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.779, green: 0.382, blue: 0.455, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }), accentColor: Object.freeze({ red: 0.779, green: 0.382, blue: 0.455, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.965, green: 0.933, blue: 0.859, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.779, green: 0.382, blue: 0.455, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 1, green: 1, blue: 1, alpha: 1 }), fillOpacity: 0.7, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Lagoon: SpaceScheme = Object.freeze({ tag: 3, name: "lagoon", title: "Lagoon", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.752, green: 0.929, blue: 0.876, alpha: 1 }), Object.freeze({ red: 0.741, green: 0.917, blue: 0.919, alpha: 1 }), Object.freeze({ red: 0.73, green: 0.904, blue: 0.962, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0, green: 0.537, blue: 0.628, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }), accentColor: Object.freeze({ red: 0, green: 0.537, blue: 0.628, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.965, green: 0.933, blue: 0.859, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0, green: 0.537, blue: 0.628, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 1, green: 1, blue: 1, alpha: 1 }), fillOpacity: 0.7, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Lilac: SpaceScheme = Object.freeze({ tag: 4, name: "lilac", title: "Lilac", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.876, green: 0.831, blue: 0.971, alpha: 1 }), Object.freeze({ red: 0.838, green: 0.853, blue: 0.986, alpha: 1 }), Object.freeze({ red: 0.799, green: 0.876, blue: 1, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.504, green: 0.409, blue: 0.747, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }), accentColor: Object.freeze({ red: 0.504, green: 0.409, blue: 0.747, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.965, green: 0.933, blue: 0.859, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.504, green: 0.409, blue: 0.747, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 1, green: 1, blue: 1, alpha: 1 }), fillOpacity: 0.7, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Linen: SpaceScheme = Object.freeze({ tag: 5, name: "linen", title: "Linen", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.965, green: 0.899, blue: 0.811, alpha: 1 }), Object.freeze({ red: 0.978, green: 0.883, blue: 0.812, alpha: 1 }), Object.freeze({ red: 0.991, green: 0.866, blue: 0.812, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0.5, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.749, green: 0.433, blue: 0.244, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }), accentColor: Object.freeze({ red: 0.749, green: 0.433, blue: 0.244, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.965, green: 0.933, blue: 0.859, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.749, green: 0.433, blue: 0.244, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 1, green: 1, blue: 1, alpha: 1 }), fillOpacity: 0.7, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Sunset: SpaceScheme = Object.freeze({ tag: 6, name: "sunset", title: "Sunset", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.963, green: 0.533, blue: 0.425, alpha: 1 }), Object.freeze({ red: 0.958, green: 0.608, blue: 0.385, alpha: 1 }), Object.freeze({ red: 0.953, green: 0.682, blue: 0.346, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0.2, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 1, green: 0.97, blue: 0.922, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.963, green: 0.533, blue: 0.425, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.963, green: 0.533, blue: 0.425, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.62, green: 0.3, blue: 0.22, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }), accentColor: Object.freeze({ red: 1, green: 0.97, blue: 0.922, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.62, green: 0.3, blue: 0.22, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 1, green: 0.97, blue: 0.922, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.62, green: 0.3, blue: 0.22, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Ocean: SpaceScheme = Object.freeze({ tag: 7, name: "ocean", title: "Ocean", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.207, green: 0.609, blue: 0.852, alpha: 1 }), Object.freeze({ red: 0.209, green: 0.669, blue: 0.79, alpha: 1 }), Object.freeze({ red: 0.211, green: 0.729, blue: 0.729, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.874, green: 0.987, blue: 0.992, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.207, green: 0.609, blue: 0.852, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.207, green: 0.609, blue: 0.852, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.12, green: 0.36, blue: 0.52, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }), accentColor: Object.freeze({ red: 0.874, green: 0.987, blue: 0.992, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.12, green: 0.36, blue: 0.52, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.874, green: 0.987, blue: 0.992, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.12, green: 0.36, blue: 0.52, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Orchid: SpaceScheme = Object.freeze({ tag: 8, name: "orchid", title: "Orchid", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.648, green: 0.39, blue: 0.821, alpha: 1 }), Object.freeze({ red: 0.76, green: 0.402, blue: 0.736, alpha: 1 }), Object.freeze({ red: 0.873, green: 0.415, blue: 0.651, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 1, green: 0.94, blue: 0.992, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.648, green: 0.39, blue: 0.821, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.648, green: 0.39, blue: 0.821, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.4, green: 0.22, blue: 0.52, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }), accentColor: Object.freeze({ red: 1, green: 0.94, blue: 0.992, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.4, green: 0.22, blue: 0.52, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 1, green: 0.94, blue: 0.992, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.4, green: 0.22, blue: 0.52, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Citrus: SpaceScheme = Object.freeze({ tag: 9, name: "citrus", title: "Citrus", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.707, green: 0.86, blue: 0.406, alpha: 1 }), Object.freeze({ red: 0.818, green: 0.856, blue: 0.396, alpha: 1 }), Object.freeze({ red: 0.93, green: 0.853, blue: 0.387, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.205, green: 0.386, blue: 0.164, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }), accentColor: Object.freeze({ red: 0.205, green: 0.386, blue: 0.164, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.965, green: 0.933, blue: 0.859, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.205, green: 0.386, blue: 0.164, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 1, green: 1, blue: 1, alpha: 1 }), fillOpacity: 0.7, textColor: Object.freeze({ red: 0.09, green: 0.133, blue: 0.22, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.396, blue: 0.459, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Midnight: SpaceScheme = Object.freeze({ tag: 10, name: "midnight", title: "Midnight", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.092, green: 0.152, blue: 0.295, alpha: 1 }), Object.freeze({ red: 0.152, green: 0.16, blue: 0.335, alpha: 1 }), Object.freeze({ red: 0.211, green: 0.169, blue: 0.375, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0.2, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.705, green: 0.834, blue: 0.971, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.092, green: 0.152, blue: 0.295, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.092, green: 0.152, blue: 0.295, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.211, green: 0.169, blue: 0.375, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }), accentColor: Object.freeze({ red: 0.705, green: 0.834, blue: 0.971, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.211, green: 0.169, blue: 0.375, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.705, green: 0.834, blue: 0.971, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.211, green: 0.169, blue: 0.375, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Forest: SpaceScheme = Object.freeze({ tag: 11, name: "forest", title: "Forest", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.038, green: 0.215, blue: 0.138, alpha: 1 }), Object.freeze({ red: 0.019, green: 0.242, blue: 0.198, alpha: 1 }), Object.freeze({ red: 0, green: 0.268, blue: 0.257, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0.25, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.727, green: 0.866, blue: 0.696, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.038, green: 0.215, blue: 0.138, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.038, green: 0.215, blue: 0.138, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0, green: 0.268, blue: 0.257, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }), accentColor: Object.freeze({ red: 0.727, green: 0.866, blue: 0.696, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0, green: 0.268, blue: 0.257, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.727, green: 0.866, blue: 0.696, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0, green: 0.268, blue: 0.257, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Ember: SpaceScheme = Object.freeze({ tag: 12, name: "ember", title: "Ember", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.321, green: 0.083, blue: 0.102, alpha: 1 }), Object.freeze({ red: 0.378, green: 0.094, blue: 0.076, alpha: 1 }), Object.freeze({ red: 0.434, green: 0.104, blue: 0.05, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0.35, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.954, green: 0.786, blue: 0.595, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.321, green: 0.083, blue: 0.102, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.321, green: 0.083, blue: 0.102, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.434, green: 0.104, blue: 0.05, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }), accentColor: Object.freeze({ red: 0.954, green: 0.786, blue: 0.595, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.434, green: 0.104, blue: 0.05, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.954, green: 0.786, blue: 0.595, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.434, green: 0.104, blue: 0.05, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Plum: SpaceScheme = Object.freeze({ tag: 13, name: "plum", title: "Plum", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.253, green: 0.102, blue: 0.243, alpha: 1 }), Object.freeze({ red: 0.251, green: 0.135, blue: 0.308, alpha: 1 }), Object.freeze({ red: 0.249, green: 0.168, blue: 0.372, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Gradient, gradientAngle: 90, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.923, green: 0.801, blue: 0.908, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }), folders: null, commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.253, green: 0.102, blue: 0.243, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.253, green: 0.102, blue: 0.243, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.249, green: 0.168, blue: 0.372, alpha: 1 }), textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }), accentColor: Object.freeze({ red: 0.923, green: 0.801, blue: 0.908, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.249, green: 0.168, blue: 0.372, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.923, green: 0.801, blue: 0.908, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.249, green: 0.168, blue: 0.372, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 1, green: 0.992, blue: 0.969, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.78, green: 0.792, blue: 0.812, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_ArcSky: SpaceScheme = Object.freeze({ tag: 14, name: "arcSky", title: "Arc Sky", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.894, green: 0.937, blue: 0.957, alpha: 1 }), Object.freeze({ red: 0.329, green: 0.784, blue: 0.945, alpha: 1 }), Object.freeze({ red: 0.761, green: 0.871, blue: 0.902, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 0.8, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 1, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.122, green: 0.373, blue: 0.502, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0, green: 0.118, blue: 0.165, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.482, green: 0.514, blue: 0.549, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.898, green: 0.957, blue: 0.984, alpha: 1 }), backColor: Object.freeze({ red: 0.518, green: 0.812, blue: 0.941, alpha: 1 }), outlineColor: Object.freeze({ red: 0.055, green: 0.443, blue: 0.584, alpha: 1 }), highlightColor: Object.freeze({ red: 0.518, green: 0.812, blue: 0.941, alpha: 1 }), highlightOpacity: 0.384, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.988, green: 0.992, blue: 0.996, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0, green: 0.118, blue: 0.165, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.988, green: 0.992, blue: 0.996, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0, green: 0.118, blue: 0.165, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.914, green: 0.949, blue: 0.965, alpha: 1 }), textColor: Object.freeze({ red: 0, green: 0, blue: 0, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0, green: 0, blue: 0, alpha: 1 }), accentColor: Object.freeze({ red: 0.043, green: 0.365, blue: 0.478, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.804, green: 0.835, blue: 0.851, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.757, green: 0.82, blue: 0.965, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 1, green: 1, blue: 1, alpha: 1 }), fillOpacity: 0.7, textColor: Object.freeze({ red: 0, green: 0.118, blue: 0.165, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.31, green: 0.353, blue: 0.392, alpha: 1 }) }) }) }), darkLook: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.118, blue: 0.165, alpha: 1 }), Object.freeze({ red: 0.329, green: 0.784, blue: 0.945, alpha: 1 }), Object.freeze({ red: 0.165, green: 0.545, blue: 0.655, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 0.8, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 1, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.863, green: 0.953, blue: 0.988, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.82, green: 0.902, blue: 0.925, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.482, green: 0.514, blue: 0.549, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.114, green: 0.29, blue: 0.361, alpha: 1 }), backColor: Object.freeze({ red: 0.165, green: 0.545, blue: 0.655, alpha: 1 }), outlineColor: Object.freeze({ red: 0.518, green: 0.812, blue: 0.941, alpha: 1 }), highlightColor: Object.freeze({ red: 0.114, green: 0.29, blue: 0.361, alpha: 1 }), highlightOpacity: 0.384, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0, green: 0.059, blue: 0.082, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.82, green: 0.902, blue: 0.925, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0, green: 0.059, blue: 0.082, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.82, green: 0.902, blue: 0.925, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.043, green: 0.153, blue: 0.2, alpha: 1 }), textColor: Object.freeze({ red: 0.82, green: 0.902, blue: 0.925, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.608, green: 0.737, blue: 0.784, alpha: 1 }), accentColor: Object.freeze({ red: 0.518, green: 0.812, blue: 0.941, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.071, green: 0.224, blue: 0.29, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.165, green: 0.545, blue: 0.655, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.071, green: 0.224, blue: 0.29, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 0.82, green: 0.902, blue: 0.925, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.608, green: 0.737, blue: 0.784, alpha: 1 }) }) }) }) });
+const SpaceScheme_ArcBlush: SpaceScheme = Object.freeze({ tag: 15, name: "arcBlush", title: "Arc Blush", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.976, green: 0.902, blue: 0.918, alpha: 1 }), Object.freeze({ red: 0.992, green: 0.631, blue: 0.678, alpha: 1 }), Object.freeze({ red: 0.949, green: 0.788, blue: 0.827, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 0.8, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 1, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.62, green: 0.11, blue: 0.212, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.224, green: 0, blue: 0.043, alpha: 1 }), secondaryColor: null }), folders: Object.freeze({ color: Object.freeze({ red: 1, green: 0.941, blue: 0.949, alpha: 1 }), backColor: Object.freeze({ red: 0.992, green: 0.631, blue: 0.678, alpha: 1 }), outlineColor: Object.freeze({ red: 0.761, green: 0.165, blue: 0.271, alpha: 1 }), highlightColor: Object.freeze({ red: 0.992, green: 0.631, blue: 0.678, alpha: 1 }), highlightOpacity: 0.428, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.996, green: 0.988, blue: 0.992, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.224, green: 0, blue: 0.043, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.996, green: 0.988, blue: 0.992, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.224, green: 0, blue: 0.043, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.992, green: 0.945, blue: 0.953, alpha: 1 }), textColor: Object.freeze({ red: 0.224, green: 0, blue: 0.043, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.478, green: 0.227, blue: 0.282, alpha: 1 }), accentColor: Object.freeze({ red: 0.69, green: 0.129, blue: 0.235, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.973, green: 0.843, blue: 0.871, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.992, green: 0.631, blue: 0.678, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 1, green: 0.941, blue: 0.953, alpha: 1 }), fillOpacity: 0.75, textColor: Object.freeze({ red: 0.224, green: 0, blue: 0.043, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.478, green: 0.227, blue: 0.282, alpha: 1 }) }) }) }), darkLook: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.224, green: 0, blue: 0.043, alpha: 1 }), Object.freeze({ red: 0.992, green: 0.631, blue: 0.678, alpha: 1 }), Object.freeze({ red: 0.812, green: 0.224, blue: 0.376, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 0.8, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 1, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 1, green: 0.922, blue: 0.929, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.961, green: 0.839, blue: 0.871, alpha: 1 }), secondaryColor: null }), folders: Object.freeze({ color: Object.freeze({ red: 0.353, green: 0.102, blue: 0.157, alpha: 1 }), backColor: Object.freeze({ red: 0.812, green: 0.224, blue: 0.376, alpha: 1 }), outlineColor: Object.freeze({ red: 0.992, green: 0.631, blue: 0.678, alpha: 1 }), highlightColor: Object.freeze({ red: 0.353, green: 0.102, blue: 0.157, alpha: 1 }), highlightOpacity: 0.384, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.11, green: 0, blue: 0.024, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.961, green: 0.839, blue: 0.871, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.11, green: 0, blue: 0.024, alpha: 1 }), opacity: 0.94, textColor: Object.freeze({ red: 0.961, green: 0.839, blue: 0.871, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.165, green: 0.035, blue: 0.063, alpha: 1 }), textColor: Object.freeze({ red: 0.961, green: 0.839, blue: 0.871, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.831, green: 0.604, blue: 0.659, alpha: 1 }), accentColor: Object.freeze({ red: 0.992, green: 0.631, blue: 0.678, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.29, green: 0.078, blue: 0.125, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.812, green: 0.224, blue: 0.376, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.29, green: 0.078, blue: 0.125, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 0.961, green: 0.839, blue: 0.871, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.831, green: 0.604, blue: 0.659, alpha: 1 }) }) }) }) });
+const SpaceScheme_Latte: SpaceScheme = Object.freeze({ tag: 16, name: "catppuccinLatte", title: "Catppuccin Latte", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), Object.freeze({ red: 0.533, green: 0.224, blue: 0.937, alpha: 1 }), Object.freeze({ red: 0.737, green: 0.753, blue: 0.8, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.533, green: 0.224, blue: 0.937, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.424, green: 0.435, blue: 0.522, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.016, green: 0.647, blue: 0.898, alpha: 1 }), backColor: Object.freeze({ red: 0.675, green: 0.69, blue: 0.745, alpha: 1 }), outlineColor: Object.freeze({ red: 0.447, green: 0.529, blue: 0.992, alpha: 1 }), highlightColor: Object.freeze({ red: 0.016, green: 0.647, blue: 0.898, alpha: 1 }), highlightOpacity: 0.34, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.373, blue: 0.467, alpha: 1 }), accentColor: Object.freeze({ red: 0.533, green: 0.224, blue: 0.937, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.902, green: 0.914, blue: 0.937, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.447, green: 0.529, blue: 0.992, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.902, green: 0.914, blue: 0.937, alpha: 1 }), fillOpacity: 0.85, textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.373, blue: 0.467, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_LatteMocha: SpaceScheme = Object.freeze({ tag: 17, name: "catppuccinLatteMocha", title: "Catppuccin Latte / Mocha", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), Object.freeze({ red: 0.533, green: 0.224, blue: 0.937, alpha: 1 }), Object.freeze({ red: 0.737, green: 0.753, blue: 0.8, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.533, green: 0.224, blue: 0.937, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Dark, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.424, green: 0.435, blue: 0.522, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.118, green: 0.4, blue: 0.961, alpha: 1 }), backColor: Object.freeze({ red: 0.675, green: 0.69, blue: 0.745, alpha: 1 }), outlineColor: Object.freeze({ red: 0.612, green: 0.627, blue: 0.69, alpha: 1 }), highlightColor: Object.freeze({ red: 0.118, green: 0.4, blue: 0.961, alpha: 1 }), highlightOpacity: 0.34, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.937, green: 0.945, blue: 0.961, alpha: 1 }), textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.373, blue: 0.467, alpha: 1 }), accentColor: Object.freeze({ red: 0.533, green: 0.224, blue: 0.937, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.902, green: 0.914, blue: 0.937, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.447, green: 0.529, blue: 0.992, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.902, green: 0.914, blue: 0.937, alpha: 1 }), fillOpacity: 0.85, textColor: Object.freeze({ red: 0.298, green: 0.31, blue: 0.412, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.361, green: 0.373, blue: 0.467, alpha: 1 }) }) }) }), darkLook: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), Object.freeze({ red: 0.796, green: 0.651, blue: 0.969, alpha: 1 }), Object.freeze({ red: 0.271, green: 0.278, blue: 0.353, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.796, green: 0.651, blue: 0.969, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.651, green: 0.678, blue: 0.784, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.796, green: 0.651, blue: 0.969, alpha: 1 }), backColor: Object.freeze({ red: 0.345, green: 0.357, blue: 0.439, alpha: 1 }), outlineColor: Object.freeze({ red: 0.424, green: 0.439, blue: 0.525, alpha: 1 }), highlightColor: Object.freeze({ red: 0.796, green: 0.651, blue: 0.969, alpha: 1 }), highlightOpacity: 0.34, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.651, green: 0.678, blue: 0.784, alpha: 1 }), accentColor: Object.freeze({ red: 0.796, green: 0.651, blue: 0.969, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.498, green: 0.518, blue: 0.612, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.651, green: 0.678, blue: 0.784, alpha: 1 }) }) }) }) });
+const SpaceScheme_Frappe: SpaceScheme = Object.freeze({ tag: 18, name: "catppuccinFrappe", title: "Catppuccin Frappé", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.188, green: 0.204, blue: 0.275, alpha: 1 }), Object.freeze({ red: 0.792, green: 0.62, blue: 0.902, alpha: 1 }), Object.freeze({ red: 0.318, green: 0.341, blue: 0.427, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.792, green: 0.62, blue: 0.902, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.776, green: 0.816, blue: 0.961, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.647, green: 0.678, blue: 0.808, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.506, green: 0.784, blue: 0.745, alpha: 1 }), backColor: Object.freeze({ red: 0.384, green: 0.408, blue: 0.502, alpha: 1 }), outlineColor: Object.freeze({ red: 0.18, green: 0.188, blue: 0.231, alpha: 1 }), highlightColor: Object.freeze({ red: 0.506, green: 0.784, blue: 0.745, alpha: 1 }), highlightOpacity: 0.34, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.188, green: 0.204, blue: 0.275, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.776, green: 0.816, blue: 0.961, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.188, green: 0.204, blue: 0.275, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.776, green: 0.816, blue: 0.961, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.188, green: 0.204, blue: 0.275, alpha: 1 }), textColor: Object.freeze({ red: 0.776, green: 0.816, blue: 0.961, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.647, green: 0.678, blue: 0.808, alpha: 1 }), accentColor: Object.freeze({ red: 0.506, green: 0.784, blue: 0.745, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.255, green: 0.271, blue: 0.349, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.514, green: 0.545, blue: 0.655, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.255, green: 0.271, blue: 0.349, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 0.776, green: 0.816, blue: 0.961, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.71, green: 0.749, blue: 0.886, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Macchiato: SpaceScheme = Object.freeze({ tag: 19, name: "catppuccinMacchiato", title: "Catppuccin Macchiato", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.141, green: 0.153, blue: 0.227, alpha: 1 }), Object.freeze({ red: 0.776, green: 0.627, blue: 0.965, alpha: 1 }), Object.freeze({ red: 0.286, green: 0.302, blue: 0.392, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.776, green: 0.627, blue: 0.965, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0.25, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.792, green: 0.827, blue: 0.961, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.647, green: 0.678, blue: 0.796, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.718, green: 0.741, blue: 0.973, alpha: 1 }), backColor: Object.freeze({ red: 0.486, green: 0.502, blue: 0.663, alpha: 1 }), outlineColor: Object.freeze({ red: 0, green: 0, blue: 0, alpha: 1 }), highlightColor: Object.freeze({ red: 0.718, green: 0.741, blue: 0.973, alpha: 1 }), highlightOpacity: 0.34, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.141, green: 0.153, blue: 0.227, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.792, green: 0.827, blue: 0.961, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.141, green: 0.153, blue: 0.227, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.792, green: 0.827, blue: 0.961, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.141, green: 0.153, blue: 0.227, alpha: 1 }), textColor: Object.freeze({ red: 0.792, green: 0.827, blue: 0.961, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.647, green: 0.678, blue: 0.796, alpha: 1 }), accentColor: Object.freeze({ red: 0.718, green: 0.741, blue: 0.973, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.212, green: 0.227, blue: 0.31, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.431, green: 0.451, blue: 0.553, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.212, green: 0.227, blue: 0.31, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 0.792, green: 0.827, blue: 0.961, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.647, green: 0.678, blue: 0.796, alpha: 1 }) }) }) }), darkLook: null });
+const SpaceScheme_Mocha: SpaceScheme = Object.freeze({ tag: 20, name: "catppuccinMocha", title: "Catppuccin Mocha", look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), Object.freeze({ red: 0.796, green: 0.651, blue: 0.969, alpha: 1 }), Object.freeze({ red: 0.271, green: 0.278, blue: 0.353, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0, keepsControlsReadable: false, themeMode: SpaceThemeMode_Banner, gradientAngle: 45, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: Object.freeze({ red: 0.796, green: 0.651, blue: 0.969, alpha: 1 }), crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 4, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Light, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: Object.freeze({ text: Object.freeze({ color: Object.freeze({ red: 0.961, green: 0.878, blue: 0.863, alpha: 1 }), secondaryColor: Object.freeze({ red: 0.651, green: 0.678, blue: 0.784, alpha: 1 }) }), folders: Object.freeze({ color: Object.freeze({ red: 0.98, green: 0.702, blue: 0.529, alpha: 1 }), backColor: Object.freeze({ red: 0.573, green: 0.592, blue: 0.729, alpha: 1 }), outlineColor: Object.freeze({ red: 0.067, green: 0.067, blue: 0.067, alpha: 1 }), highlightColor: Object.freeze({ red: 0.98, green: 0.702, blue: 0.529, alpha: 1 }), highlightOpacity: 0.398, overrides: null }), commandPalette: Object.freeze({ light: Object.freeze({ tint: Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), selectedTextColor: null }), dark: Object.freeze({ tint: Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), opacity: 0.92, textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), selectedTextColor: null }) }), popovers: Object.freeze({ backgroundColor: Object.freeze({ red: 0.118, green: 0.118, blue: 0.18, alpha: 1 }), textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.651, green: 0.678, blue: 0.784, alpha: 1 }), accentColor: Object.freeze({ red: 0.98, green: 0.702, blue: 0.529, alpha: 1 }), accentOpacity: 1, buttonColor: Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }), buttonOutlineColor: Object.freeze({ red: 0.498, green: 0.518, blue: 0.612, alpha: 1 }) }), controls: Object.freeze({ fillColor: Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }), fillOpacity: 0.9, textColor: Object.freeze({ red: 0.804, green: 0.839, blue: 0.957, alpha: 1 }), secondaryTextColor: Object.freeze({ red: 0.651, green: 0.678, blue: 0.784, alpha: 1 }) }) }) }), darkLook: null });
 export const SpaceScheme = Object.freeze({
     neutral: SpaceScheme_Neutral,
-    all: [SpaceScheme_Neutral] as readonly SpaceScheme[],
+    crestDefault: SpaceScheme_CrestDefault,
+    blossom: SpaceScheme_Blossom,
+    lagoon: SpaceScheme_Lagoon,
+    lilac: SpaceScheme_Lilac,
+    linen: SpaceScheme_Linen,
+    sunset: SpaceScheme_Sunset,
+    ocean: SpaceScheme_Ocean,
+    orchid: SpaceScheme_Orchid,
+    citrus: SpaceScheme_Citrus,
+    midnight: SpaceScheme_Midnight,
+    forest: SpaceScheme_Forest,
+    ember: SpaceScheme_Ember,
+    plum: SpaceScheme_Plum,
+    arcSky: SpaceScheme_ArcSky,
+    arcBlush: SpaceScheme_ArcBlush,
+    latte: SpaceScheme_Latte,
+    latteMocha: SpaceScheme_LatteMocha,
+    frappe: SpaceScheme_Frappe,
+    macchiato: SpaceScheme_Macchiato,
+    mocha: SpaceScheme_Mocha,
+    all: [SpaceScheme_Neutral, SpaceScheme_CrestDefault, SpaceScheme_Blossom, SpaceScheme_Lagoon, SpaceScheme_Lilac, SpaceScheme_Linen, SpaceScheme_Sunset, SpaceScheme_Ocean, SpaceScheme_Orchid, SpaceScheme_Citrus, SpaceScheme_Midnight, SpaceScheme_Forest, SpaceScheme_Ember, SpaceScheme_Plum, SpaceScheme_ArcSky, SpaceScheme_ArcBlush, SpaceScheme_Latte, SpaceScheme_LatteMocha, SpaceScheme_Frappe, SpaceScheme_Macchiato, SpaceScheme_Mocha] as readonly SpaceScheme[],
     named(name: string | null | undefined): SpaceScheme | undefined {
         return SpaceScheme.all.find(member => member.name === name);
     },
@@ -11318,7 +11376,7 @@ export interface AppPreferences {
     readonly floatsMutedVideo: boolean;
 }
 export const AppPreferencesStatics = Object.freeze({
-    default: Object.freeze({ startup: StartupBehavior_ShowStartPage, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false }),
+    default: Object.freeze({ startup: StartupBehavior_ShowStartPage, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false }),
 });
 
 export interface AppPreferencesChanged {
@@ -13284,6 +13342,13 @@ export function ContinueImport(): ContinueImport {
     return { $kind: "ContinueImport" };
 }
 
+export interface ControlsDress {
+    readonly fillColor: BrandColor | null;
+    readonly fillOpacity: number;
+    readonly textColor: BrandColor | null;
+    readonly secondaryTextColor: BrandColor | null;
+}
+
 export interface CopiedLink {
     readonly cleanedUrl: string;
     readonly markdown: string;
@@ -13366,6 +13431,8 @@ export interface CreateSpace {
     readonly workspaceId: string;
     readonly windowId: string;
     readonly spaceId: string;
+    readonly look: SpaceBranding | null;
+    readonly darkLook: SpaceBranding | null;
 }
 export function CreateSpace(fields: Omit<CreateSpace, "$kind">): CreateSpace {
     return { $kind: "CreateSpace", ...fields };
@@ -15506,6 +15573,21 @@ export interface FolderAppearance {
     readonly tintsTitle: boolean;
 }
 
+export interface FolderColorOverride {
+    readonly path: string;
+    readonly color: BrandColor | null;
+    readonly backColor: BrandColor | null;
+    readonly outlineColor: BrandColor | null;
+}
+
+export interface FolderColorOverrides {
+    readonly overrides: readonly FolderColorOverride[];
+}
+export const FolderColorOverridesStatics = Object.freeze({
+    maximumCount: 200,
+    maximumPathLength: 512,
+});
+
 export interface FolderContextMenu {
     readonly $kind: "FolderContextMenu";
     readonly workspaceId: string;
@@ -15541,6 +15623,15 @@ export interface FolderDepthLimitReached {
 }
 export function FolderDepthLimitReached(fields: Omit<FolderDepthLimitReached, "$kind">): FolderDepthLimitReached {
     return { $kind: "FolderDepthLimitReached", ...fields };
+}
+
+export interface FolderDress {
+    readonly color: BrandColor | null;
+    readonly backColor: BrandColor | null;
+    readonly outlineColor: BrandColor | null;
+    readonly highlightColor: BrandColor | null;
+    readonly highlightOpacity: number | null;
+    readonly overrides: FolderColorOverrides | null;
 }
 
 export interface FolderLimitReached {
@@ -18733,6 +18824,15 @@ export function PaletteArchiveTarget(fields: Omit<PaletteArchiveTarget, "$kind">
     return { $kind: "PaletteArchiveTarget", ...fields };
 }
 
+export interface PaletteChoiceMove {
+    readonly $kind: "PaletteChoiceMove";
+    readonly choiceId: string;
+    readonly stepsInto: boolean;
+}
+export function PaletteChoiceMove(fields: Omit<PaletteChoiceMove, "$kind">): PaletteChoiceMove {
+    return { $kind: "PaletteChoiceMove", ...fields };
+}
+
 export interface PaletteCommandAlias {
     readonly command: ShortcutCommand;
     readonly title: string;
@@ -18829,6 +18929,7 @@ export interface PaletteMatches {
     readonly allowsCompletion: boolean;
     readonly pasteboard: string | null;
     readonly remote: PaletteRemoteReply | null;
+    readonly themes: readonly PaletteTheme[] | null;
 }
 export function PaletteMatches(fields: Omit<PaletteMatches, "$kind">): PaletteMatches {
     return { $kind: "PaletteMatches", ...fields };
@@ -18898,7 +18999,7 @@ export interface PalettePreferences {
 export const PalettePreferencesStatics = Object.freeze({
     maximumLimit: 50,
     offeredLimits: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20]),
-    default: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }),
+    default: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }),
 });
 
 export interface PaletteProviderChip {
@@ -19071,6 +19172,20 @@ export function PaletteTabTarget(fields: Omit<PaletteTabTarget, "$kind">): Palet
 export interface PaletteTextAliases {
     readonly commands: readonly PaletteCommandAlias[];
     readonly settings: readonly PaletteSettingsAlias[];
+}
+
+export interface PaletteTheme {
+    readonly id: string;
+    readonly name: string;
+    readonly detail: string;
+}
+
+export interface PaletteThemeMove {
+    readonly $kind: "PaletteThemeMove";
+    readonly themeId: string;
+}
+export function PaletteThemeMove(fields: Omit<PaletteThemeMove, "$kind">): PaletteThemeMove {
+    return { $kind: "PaletteThemeMove", ...fields };
 }
 
 export interface PaletteTilePaint {
@@ -19449,6 +19564,16 @@ export function PlatformActionRequested(fields: Omit<PlatformActionRequested, "$
 function protectPlatformActionRequested(value: PlatformActionRequested, fields: Omit<PlatformActionRequested, "$kind">): PlatformActionRequested {
     if (value !== fields) Object.assign(value, { action: (fields.action.$kind === "BeginSpaceLockRemoval" ? protectBeginSpaceLockRemoval({ ...fields.action }, fields.action) : (fields.action.$kind === "ConfirmDeleteSpace" ? protectConfirmDeleteSpace({ ...fields.action }, fields.action) : (fields.action.$kind === "ConfirmDeleteSpaceWithSubSpaces" ? protectConfirmDeleteSpaceWithSubSpaces({ ...fields.action }, fields.action) : (fields.action.$kind === "ConfirmJoinSpaceGroup" ? protectConfirmJoinSpaceGroup({ ...fields.action }, fields.action) : (fields.action.$kind === "ConfirmSeparateSpace" ? protectConfirmSeparateSpace({ ...fields.action }, fields.action) : (fields.action.$kind === "VerifySpaceProtection" ? protectVerifySpaceProtection({ ...fields.action }, fields.action) : fields.action)))))) });
     return value;
+}
+
+export interface PopoverDress {
+    readonly backgroundColor: BrandColor | null;
+    readonly textColor: BrandColor | null;
+    readonly secondaryTextColor: BrandColor | null;
+    readonly accentColor: BrandColor | null;
+    readonly accentOpacity: number;
+    readonly buttonColor: BrandColor | null;
+    readonly buttonOutlineColor: BrandColor | null;
 }
 
 export interface PopupBlocked {
@@ -21303,7 +21428,7 @@ export interface SetFolderColor {
     readonly workspaceId: string;
     readonly spaceId: string;
     readonly folderId: string;
-    readonly color: BrandColor;
+    readonly color: BrandColor | null;
 }
 export function SetFolderColor(fields: Omit<SetFolderColor, "$kind">): SetFolderColor {
     return { $kind: "SetFolderColor", ...fields };
@@ -21478,6 +21603,16 @@ export interface SetSpaceBranding {
 }
 export function SetSpaceBranding(fields: Omit<SetSpaceBranding, "$kind">): SetSpaceBranding {
     return { $kind: "SetSpaceBranding", ...fields };
+}
+
+export interface SetSpaceDarkBranding {
+    readonly $kind: "SetSpaceDarkBranding";
+    readonly workspaceId: string;
+    readonly spaceId: string;
+    readonly branding: SpaceBranding | null;
+}
+export function SetSpaceDarkBranding(fields: Omit<SetSpaceDarkBranding, "$kind">): SetSpaceDarkBranding {
+    return { $kind: "SetSpaceDarkBranding", ...fields };
 }
 
 export interface SetSpaceDownloads {
@@ -22512,6 +22647,11 @@ export function SidebarTabCentre(fields: Omit<SidebarTabCentre, "$kind">): Sideb
     return { $kind: "SidebarTabCentre", ...fields };
 }
 
+export interface SidebarTextDress {
+    readonly color: BrandColor | null;
+    readonly secondaryColor: BrandColor | null;
+}
+
 export interface SignInForm {
     readonly purpose: FormPurpose;
     readonly username: number | null;
@@ -22871,11 +23011,12 @@ export interface SpaceBranding {
     readonly gradientKind: SpaceGradientKind | null;
     readonly symbolGradient: BrandGradient | null;
     readonly colorGradients: PaletteGradients | null;
+    readonly dress: SpaceDress | null;
 }
 export const SpaceBrandingStatics = Object.freeze({
     baselineRenderingVersion: 2,
     legacyReadabilityFade: 0.25,
-    neutral: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.24, green: 0.25, blue: 0.27, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.34, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 2, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: null, gradientKind: null, symbolGradient: null, colorGradients: null }),
+    neutral: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.24, green: 0.25, blue: 0.27, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.34, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_SimpleSymbol, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Shield, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_None, symbol: CrestSymbol_Mountain, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 1, secondaryFieldColorIndex: 1, ordinaryColorIndex: 2, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 1, palette: null, charge: null, plateScale: 1, edgeWidth: 0, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 1, trimDetail: 12, chargeScale: 1, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 2, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: null, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }),
 });
 
 export interface SpaceCrest {
@@ -22989,6 +23130,14 @@ export interface SpaceDownloadPreferences {
     readonly folder: DownloadFolder | null;
 }
 
+export interface SpaceDress {
+    readonly text: SidebarTextDress | null;
+    readonly folders: FolderDress | null;
+    readonly commandPalette: SpacePaletteLook | null;
+    readonly popovers: PopoverDress | null;
+    readonly controls: ControlsDress | null;
+}
+
 export interface SpaceGroupCrestMenu {
     readonly $kind: "SpaceGroupCrestMenu";
     readonly workspaceId: string;
@@ -23095,6 +23244,25 @@ export interface SpacePaint {
     readonly charge: CrestCharge;
 }
 
+export interface SpacePaletteLook {
+    readonly light: SpacePaletteSurface;
+    readonly dark: SpacePaletteSurface;
+}
+export const SpacePaletteLookStatics = Object.freeze({
+    neutral: Object.freeze({ light: Object.freeze({ tint: null, opacity: 0, textColor: null, selectedTextColor: null }), dark: Object.freeze({ tint: null, opacity: 0, textColor: null, selectedTextColor: null }) }),
+});
+
+export interface SpacePaletteSurface {
+    readonly tint: BrandColor | null;
+    readonly opacity: number;
+    readonly textColor: BrandColor | null;
+    readonly selectedTextColor: BrandColor | null;
+}
+export const SpacePaletteSurfaceStatics = Object.freeze({
+    defaultOpacity: 0.6,
+    neutral: Object.freeze({ tint: null, opacity: 0, textColor: null, selectedTextColor: null }),
+});
+
 export interface SpaceProfileChanged {
     readonly $kind: "SpaceProfileChanged";
     readonly spaceId: string;
@@ -23136,9 +23304,11 @@ export interface SpaceSettings {
     readonly separatesPinnedTabs: boolean;
     readonly separatesPinnedTabsModifiedAt: Date | null;
     readonly protectionModifiedAt: Date | null;
+    readonly darkBranding: SpaceBranding | null;
     readonly look: SpaceBranding;
     readonly paint: SpacePaint;
     readonly requiresAuthentication: boolean;
+    readonly darkLook: SpaceBranding;
 }
 /** What the interface sends of a `SpaceSettings`: its fields, without the values the core resolves. */
 export interface SpaceSettingsSeed {
@@ -23156,6 +23326,7 @@ export interface SpaceSettingsSeed {
     readonly separatesPinnedTabs: boolean;
     readonly separatesPinnedTabsModifiedAt: Date | null;
     readonly protectionModifiedAt: Date | null;
+    readonly darkBranding: SpaceBranding | null;
 }
 
 export interface SpaceSettingsChanged {
@@ -25182,6 +25353,7 @@ export type Intent =
     | SetSiteZoom
     | SetSpaceAccess
     | SetSpaceBranding
+    | SetSpaceDarkBranding
     | SetSpaceDownloads
     | SetSpaceIdentity
     | SetSpaceRecordRetention
@@ -27636,6 +27808,7 @@ export function visitMenuRow<T>(value: MenuRow, visitor: MenuRowVisitor<T>): T {
 
 export type PaletteMove =
     | PaletteAcceptMove
+    | PaletteChoiceMove
     | PaletteCommandMove
     | PaletteCommitMove
     | PaletteCopyMove
@@ -27644,11 +27817,13 @@ export type PaletteMove =
     | PaletteProviderMove
     | PaletteScopeMove
     | PaletteSettingsMove
-    | PaletteSpaceMove;
+    | PaletteSpaceMove
+    | PaletteThemeMove;
 
 /** Performs each member of `PaletteMove`, one method per case. */
 export interface PaletteMovePerformer {
     paletteAcceptMove(value: PaletteAcceptMove): void;
+    paletteChoiceMove(value: PaletteChoiceMove): void;
     paletteCommandMove(value: PaletteCommandMove): void;
     paletteCommitMove(value: PaletteCommitMove): void;
     paletteCopyMove(value: PaletteCopyMove): void;
@@ -27658,11 +27833,13 @@ export interface PaletteMovePerformer {
     paletteScopeMove(value: PaletteScopeMove): void;
     paletteSettingsMove(value: PaletteSettingsMove): void;
     paletteSpaceMove(value: PaletteSpaceMove): void;
+    paletteThemeMove(value: PaletteThemeMove): void;
 }
 const paletteMovePerformers: Readonly<{
     [K in PaletteMove["$kind"]]: (performer: PaletteMovePerformer, value: Extract<PaletteMove, { $kind: K }>) => void;
 }> = Object.freeze({
     PaletteAcceptMove: (performer, value) => { performer.paletteAcceptMove(value); },
+    PaletteChoiceMove: (performer, value) => { performer.paletteChoiceMove(value); },
     PaletteCommandMove: (performer, value) => { performer.paletteCommandMove(value); },
     PaletteCommitMove: (performer, value) => { performer.paletteCommitMove(value); },
     PaletteCopyMove: (performer, value) => { performer.paletteCopyMove(value); },
@@ -27672,6 +27849,7 @@ const paletteMovePerformers: Readonly<{
     PaletteScopeMove: (performer, value) => { performer.paletteScopeMove(value); },
     PaletteSettingsMove: (performer, value) => { performer.paletteSettingsMove(value); },
     PaletteSpaceMove: (performer, value) => { performer.paletteSpaceMove(value); },
+    PaletteThemeMove: (performer, value) => { performer.paletteThemeMove(value); },
 });
 /** Forwards `value` to the matching method on `performer`. */
 export function performPaletteMove(value: PaletteMove, performer: PaletteMovePerformer): void {
@@ -28600,6 +28778,7 @@ export type SessionIntent =
     | SetSeparatePinnedTabs
     | SetSpaceAccess
     | SetSpaceBranding
+    | SetSpaceDarkBranding
     | SetSpaceIdentity
     | SetSpaceRecordRetention
     | SetSpaceSearch
@@ -29091,41 +29270,42 @@ export function readIntent(reader: WireReader): Intent {
         case 316: return readSetSiteZoom(reader);
         case 317: return readSetSpaceAccess(reader);
         case 318: return readSetSpaceBranding(reader);
-        case 319: return readSetSpaceDownloads(reader);
-        case 320: return readSetSpaceIdentity(reader);
-        case 321: return readSetSpaceRecordRetention(reader);
-        case 322: return readSetSpaceSearch(reader);
-        case 323: return readSetSplitIcon(reader);
-        case 324: return readSetTranslationRule(reader);
-        case 325: return readSettleCloudOverwrite(reader);
-        case 326: return readShowAdjacentSpace(reader);
-        case 327: return readShowAdjacentTab(reader);
-        case 328: return readShowHistoryEntry(reader);
-        case 329: return readShowImportSpace(reader);
-        case 330: return readShowLeastRecentTab(reader);
-        case 331: return readShowMostRecentTab(reader);
-        case 332: return readShowSamplePeek(reader);
-        case 333: return readShowSetupPlace(reader);
-        case 334: return readShowSpace(reader);
-        case 335: return readShowStartPage(reader);
-        case 336: return readShowTab(reader);
-        case 337: return readSplitTabs(reader);
-        case 338: return readStageLink(reader);
-        case 339: return readStartCloudSync(reader);
-        case 340: return readStartSetup(reader);
-        case 341: return readStepHistory(reader);
-        case 342: return readStepSplitMember(reader);
-        case 343: return readStopAgentTab(reader);
-        case 344: return readStopAllAgents(reader);
-        case 345: return readSwapSplitMembers(reader);
-        case 346: return readSweepExpiredRecords(reader);
-        case 347: return readTakeReleaseNotes(reader);
-        case 348: return readTidyTabs(reader);
-        case 349: return readTintSplit(reader);
-        case 350: return readToggleImportSource(reader);
-        case 351: return readTogglePin(reader);
-        case 352: return readUnassignShortcut(reader);
-        case 353: return readUnblockElements(reader);
+        case 319: return readSetSpaceDarkBranding(reader);
+        case 320: return readSetSpaceDownloads(reader);
+        case 321: return readSetSpaceIdentity(reader);
+        case 322: return readSetSpaceRecordRetention(reader);
+        case 323: return readSetSpaceSearch(reader);
+        case 324: return readSetSplitIcon(reader);
+        case 325: return readSetTranslationRule(reader);
+        case 326: return readSettleCloudOverwrite(reader);
+        case 327: return readShowAdjacentSpace(reader);
+        case 328: return readShowAdjacentTab(reader);
+        case 329: return readShowHistoryEntry(reader);
+        case 330: return readShowImportSpace(reader);
+        case 331: return readShowLeastRecentTab(reader);
+        case 332: return readShowMostRecentTab(reader);
+        case 333: return readShowSamplePeek(reader);
+        case 334: return readShowSetupPlace(reader);
+        case 335: return readShowSpace(reader);
+        case 336: return readShowStartPage(reader);
+        case 337: return readShowTab(reader);
+        case 338: return readSplitTabs(reader);
+        case 339: return readStageLink(reader);
+        case 340: return readStartCloudSync(reader);
+        case 341: return readStartSetup(reader);
+        case 342: return readStepHistory(reader);
+        case 343: return readStepSplitMember(reader);
+        case 344: return readStopAgentTab(reader);
+        case 345: return readStopAllAgents(reader);
+        case 346: return readSwapSplitMembers(reader);
+        case 347: return readSweepExpiredRecords(reader);
+        case 348: return readTakeReleaseNotes(reader);
+        case 349: return readTidyTabs(reader);
+        case 350: return readTintSplit(reader);
+        case 351: return readToggleImportSource(reader);
+        case 352: return readTogglePin(reader);
+        case 353: return readUnassignShortcut(reader);
+        case 354: return readUnblockElements(reader);
         default: throw new Error(`Unknown Intent tag ${tag}.`);
     }
 }
@@ -29451,41 +29631,42 @@ export function writeIntent(writer: WireWriter, value: Intent): void {
         case "SetSiteZoom": writer.writeTag(316); writeSetSiteZoom(writer, value); break;
         case "SetSpaceAccess": writer.writeTag(317); writeSetSpaceAccess(writer, value); break;
         case "SetSpaceBranding": writer.writeTag(318); writeSetSpaceBranding(writer, value); break;
-        case "SetSpaceDownloads": writer.writeTag(319); writeSetSpaceDownloads(writer, value); break;
-        case "SetSpaceIdentity": writer.writeTag(320); writeSetSpaceIdentity(writer, value); break;
-        case "SetSpaceRecordRetention": writer.writeTag(321); writeSetSpaceRecordRetention(writer, value); break;
-        case "SetSpaceSearch": writer.writeTag(322); writeSetSpaceSearch(writer, value); break;
-        case "SetSplitIcon": writer.writeTag(323); writeSetSplitIcon(writer, value); break;
-        case "SetTranslationRule": writer.writeTag(324); writeSetTranslationRule(writer, value); break;
-        case "SettleCloudOverwrite": writer.writeTag(325); writeSettleCloudOverwrite(writer, value); break;
-        case "ShowAdjacentSpace": writer.writeTag(326); writeShowAdjacentSpace(writer, value); break;
-        case "ShowAdjacentTab": writer.writeTag(327); writeShowAdjacentTab(writer, value); break;
-        case "ShowHistoryEntry": writer.writeTag(328); writeShowHistoryEntry(writer, value); break;
-        case "ShowImportSpace": writer.writeTag(329); writeShowImportSpace(writer, value); break;
-        case "ShowLeastRecentTab": writer.writeTag(330); writeShowLeastRecentTab(writer, value); break;
-        case "ShowMostRecentTab": writer.writeTag(331); writeShowMostRecentTab(writer, value); break;
-        case "ShowSamplePeek": writer.writeTag(332); writeShowSamplePeek(writer, value); break;
-        case "ShowSetupPlace": writer.writeTag(333); writeShowSetupPlace(writer, value); break;
-        case "ShowSpace": writer.writeTag(334); writeShowSpace(writer, value); break;
-        case "ShowStartPage": writer.writeTag(335); writeShowStartPage(writer, value); break;
-        case "ShowTab": writer.writeTag(336); writeShowTab(writer, value); break;
-        case "SplitTabs": writer.writeTag(337); writeSplitTabs(writer, value); break;
-        case "StageLink": writer.writeTag(338); writeStageLink(writer, value); break;
-        case "StartCloudSync": writer.writeTag(339); writeStartCloudSync(writer, value); break;
-        case "StartSetup": writer.writeTag(340); writeStartSetup(writer, value); break;
-        case "StepHistory": writer.writeTag(341); writeStepHistory(writer, value); break;
-        case "StepSplitMember": writer.writeTag(342); writeStepSplitMember(writer, value); break;
-        case "StopAgentTab": writer.writeTag(343); writeStopAgentTab(writer, value); break;
-        case "StopAllAgents": writer.writeTag(344); writeStopAllAgents(writer, value); break;
-        case "SwapSplitMembers": writer.writeTag(345); writeSwapSplitMembers(writer, value); break;
-        case "SweepExpiredRecords": writer.writeTag(346); writeSweepExpiredRecords(writer, value); break;
-        case "TakeReleaseNotes": writer.writeTag(347); writeTakeReleaseNotes(writer, value); break;
-        case "TidyTabs": writer.writeTag(348); writeTidyTabs(writer, value); break;
-        case "TintSplit": writer.writeTag(349); writeTintSplit(writer, value); break;
-        case "ToggleImportSource": writer.writeTag(350); writeToggleImportSource(writer, value); break;
-        case "TogglePin": writer.writeTag(351); writeTogglePin(writer, value); break;
-        case "UnassignShortcut": writer.writeTag(352); writeUnassignShortcut(writer, value); break;
-        case "UnblockElements": writer.writeTag(353); writeUnblockElements(writer, value); break;
+        case "SetSpaceDarkBranding": writer.writeTag(319); writeSetSpaceDarkBranding(writer, value); break;
+        case "SetSpaceDownloads": writer.writeTag(320); writeSetSpaceDownloads(writer, value); break;
+        case "SetSpaceIdentity": writer.writeTag(321); writeSetSpaceIdentity(writer, value); break;
+        case "SetSpaceRecordRetention": writer.writeTag(322); writeSetSpaceRecordRetention(writer, value); break;
+        case "SetSpaceSearch": writer.writeTag(323); writeSetSpaceSearch(writer, value); break;
+        case "SetSplitIcon": writer.writeTag(324); writeSetSplitIcon(writer, value); break;
+        case "SetTranslationRule": writer.writeTag(325); writeSetTranslationRule(writer, value); break;
+        case "SettleCloudOverwrite": writer.writeTag(326); writeSettleCloudOverwrite(writer, value); break;
+        case "ShowAdjacentSpace": writer.writeTag(327); writeShowAdjacentSpace(writer, value); break;
+        case "ShowAdjacentTab": writer.writeTag(328); writeShowAdjacentTab(writer, value); break;
+        case "ShowHistoryEntry": writer.writeTag(329); writeShowHistoryEntry(writer, value); break;
+        case "ShowImportSpace": writer.writeTag(330); writeShowImportSpace(writer, value); break;
+        case "ShowLeastRecentTab": writer.writeTag(331); writeShowLeastRecentTab(writer, value); break;
+        case "ShowMostRecentTab": writer.writeTag(332); writeShowMostRecentTab(writer, value); break;
+        case "ShowSamplePeek": writer.writeTag(333); writeShowSamplePeek(writer, value); break;
+        case "ShowSetupPlace": writer.writeTag(334); writeShowSetupPlace(writer, value); break;
+        case "ShowSpace": writer.writeTag(335); writeShowSpace(writer, value); break;
+        case "ShowStartPage": writer.writeTag(336); writeShowStartPage(writer, value); break;
+        case "ShowTab": writer.writeTag(337); writeShowTab(writer, value); break;
+        case "SplitTabs": writer.writeTag(338); writeSplitTabs(writer, value); break;
+        case "StageLink": writer.writeTag(339); writeStageLink(writer, value); break;
+        case "StartCloudSync": writer.writeTag(340); writeStartCloudSync(writer, value); break;
+        case "StartSetup": writer.writeTag(341); writeStartSetup(writer, value); break;
+        case "StepHistory": writer.writeTag(342); writeStepHistory(writer, value); break;
+        case "StepSplitMember": writer.writeTag(343); writeStepSplitMember(writer, value); break;
+        case "StopAgentTab": writer.writeTag(344); writeStopAgentTab(writer, value); break;
+        case "StopAllAgents": writer.writeTag(345); writeStopAllAgents(writer, value); break;
+        case "SwapSplitMembers": writer.writeTag(346); writeSwapSplitMembers(writer, value); break;
+        case "SweepExpiredRecords": writer.writeTag(347); writeSweepExpiredRecords(writer, value); break;
+        case "TakeReleaseNotes": writer.writeTag(348); writeTakeReleaseNotes(writer, value); break;
+        case "TidyTabs": writer.writeTag(349); writeTidyTabs(writer, value); break;
+        case "TintSplit": writer.writeTag(350); writeTintSplit(writer, value); break;
+        case "ToggleImportSource": writer.writeTag(351); writeToggleImportSource(writer, value); break;
+        case "TogglePin": writer.writeTag(352); writeTogglePin(writer, value); break;
+        case "UnassignShortcut": writer.writeTag(353); writeUnassignShortcut(writer, value); break;
+        case "UnblockElements": writer.writeTag(354); writeUnblockElements(writer, value); break;
         default: throw new Error(`Not a contract Intent: ${(value as { $kind: string }).$kind}.`);
     }
 }
@@ -32344,15 +32525,17 @@ export function readPaletteMove(reader: WireReader): PaletteMove {
     const tag = reader.readTag();
     switch (tag) {
         case 0: return readPaletteAcceptMove(reader);
-        case 1: return readPaletteCommandMove(reader);
-        case 2: return readPaletteCommitMove(reader);
-        case 3: return readPaletteCopyMove(reader);
-        case 4: return readPaletteNativeOpenMove(reader);
-        case 5: return readPaletteNextMove(reader);
-        case 6: return readPaletteProviderMove(reader);
-        case 7: return readPaletteScopeMove(reader);
-        case 8: return readPaletteSettingsMove(reader);
-        case 9: return readPaletteSpaceMove(reader);
+        case 1: return readPaletteChoiceMove(reader);
+        case 2: return readPaletteCommandMove(reader);
+        case 3: return readPaletteCommitMove(reader);
+        case 4: return readPaletteCopyMove(reader);
+        case 5: return readPaletteNativeOpenMove(reader);
+        case 6: return readPaletteNextMove(reader);
+        case 7: return readPaletteProviderMove(reader);
+        case 8: return readPaletteScopeMove(reader);
+        case 9: return readPaletteSettingsMove(reader);
+        case 10: return readPaletteSpaceMove(reader);
+        case 11: return readPaletteThemeMove(reader);
         default: throw new Error(`Unknown PaletteMove tag ${tag}.`);
     }
 }
@@ -32360,15 +32543,17 @@ export function readPaletteMove(reader: WireReader): PaletteMove {
 export function writePaletteMove(writer: WireWriter, value: PaletteMove): void {
     switch (value.$kind) {
         case "PaletteAcceptMove": writer.writeTag(0); writePaletteAcceptMove(writer, value); break;
-        case "PaletteCommandMove": writer.writeTag(1); writePaletteCommandMove(writer, value); break;
-        case "PaletteCommitMove": writer.writeTag(2); writePaletteCommitMove(writer, value); break;
-        case "PaletteCopyMove": writer.writeTag(3); writePaletteCopyMove(writer, value); break;
-        case "PaletteNativeOpenMove": writer.writeTag(4); writePaletteNativeOpenMove(writer, value); break;
-        case "PaletteNextMove": writer.writeTag(5); writePaletteNextMove(writer, value); break;
-        case "PaletteProviderMove": writer.writeTag(6); writePaletteProviderMove(writer, value); break;
-        case "PaletteScopeMove": writer.writeTag(7); writePaletteScopeMove(writer, value); break;
-        case "PaletteSettingsMove": writer.writeTag(8); writePaletteSettingsMove(writer, value); break;
-        case "PaletteSpaceMove": writer.writeTag(9); writePaletteSpaceMove(writer, value); break;
+        case "PaletteChoiceMove": writer.writeTag(1); writePaletteChoiceMove(writer, value); break;
+        case "PaletteCommandMove": writer.writeTag(2); writePaletteCommandMove(writer, value); break;
+        case "PaletteCommitMove": writer.writeTag(3); writePaletteCommitMove(writer, value); break;
+        case "PaletteCopyMove": writer.writeTag(4); writePaletteCopyMove(writer, value); break;
+        case "PaletteNativeOpenMove": writer.writeTag(5); writePaletteNativeOpenMove(writer, value); break;
+        case "PaletteNextMove": writer.writeTag(6); writePaletteNextMove(writer, value); break;
+        case "PaletteProviderMove": writer.writeTag(7); writePaletteProviderMove(writer, value); break;
+        case "PaletteScopeMove": writer.writeTag(8); writePaletteScopeMove(writer, value); break;
+        case "PaletteSettingsMove": writer.writeTag(9); writePaletteSettingsMove(writer, value); break;
+        case "PaletteSpaceMove": writer.writeTag(10); writePaletteSpaceMove(writer, value); break;
+        case "PaletteThemeMove": writer.writeTag(11); writePaletteThemeMove(writer, value); break;
         default: throw new Error(`Not a contract PaletteMove: ${(value as { $kind: string }).$kind}.`);
     }
 }
@@ -33223,19 +33408,20 @@ export function readSessionIntent(reader: WireReader): SessionIntent {
         case 313: return readSetSeparatePinnedTabs(reader);
         case 317: return readSetSpaceAccess(reader);
         case 318: return readSetSpaceBranding(reader);
-        case 320: return readSetSpaceIdentity(reader);
-        case 321: return readSetSpaceRecordRetention(reader);
-        case 322: return readSetSpaceSearch(reader);
-        case 323: return readSetSplitIcon(reader);
-        case 324: return readSetTranslationRule(reader);
-        case 335: return readShowStartPage(reader);
-        case 337: return readSplitTabs(reader);
-        case 342: return readStepSplitMember(reader);
-        case 345: return readSwapSplitMembers(reader);
-        case 346: return readSweepExpiredRecords(reader);
-        case 348: return readTidyTabs(reader);
-        case 349: return readTintSplit(reader);
-        case 351: return readTogglePin(reader);
+        case 319: return readSetSpaceDarkBranding(reader);
+        case 321: return readSetSpaceIdentity(reader);
+        case 322: return readSetSpaceRecordRetention(reader);
+        case 323: return readSetSpaceSearch(reader);
+        case 324: return readSetSplitIcon(reader);
+        case 325: return readSetTranslationRule(reader);
+        case 336: return readShowStartPage(reader);
+        case 338: return readSplitTabs(reader);
+        case 343: return readStepSplitMember(reader);
+        case 346: return readSwapSplitMembers(reader);
+        case 347: return readSweepExpiredRecords(reader);
+        case 349: return readTidyTabs(reader);
+        case 350: return readTintSplit(reader);
+        case 352: return readTogglePin(reader);
         default: throw new Error(`Intent tag ${tag} is not a SessionIntent.`);
     }
 }
@@ -36874,6 +37060,35 @@ export function readContinueImport(reader: WireReader): ContinueImport {
 export function writeContinueImport(writer: WireWriter, _value: ContinueImport): void {
 }
 
+export function readControlsDress(reader: WireReader): ControlsDress {
+    const fillColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const fillOpacity = reader.readDouble();
+    const textColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const secondaryTextColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    return { fillColor, fillOpacity, textColor, secondaryTextColor };
+}
+export function writeControlsDress(writer: WireWriter, value: ControlsDress): void {
+    if (value.fillColor !== null && value.fillColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.fillColor);
+    } else {
+        writer.writePresence(false);
+    }
+    writer.writeDouble(value.fillOpacity);
+    if (value.textColor !== null && value.textColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.textColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.secondaryTextColor !== null && value.secondaryTextColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.secondaryTextColor);
+    } else {
+        writer.writePresence(false);
+    }
+}
+
 export function readCopiedLink(reader: WireReader): CopiedLink {
     const cleanedUrl = reader.readString();
     const markdown = reader.readString();
@@ -37015,12 +37230,26 @@ export function readCreateSpace(reader: WireReader): CreateSpace {
     const workspaceId = reader.readGuid();
     const windowId = reader.readGuid();
     const spaceId = reader.readGuid();
-    return { $kind: "CreateSpace", workspaceId, windowId, spaceId };
+    const look = (reader.readPresence() ? readSpaceBranding(reader) : null);
+    const darkLook = (reader.readPresence() ? readSpaceBranding(reader) : null);
+    return { $kind: "CreateSpace", workspaceId, windowId, spaceId, look, darkLook };
 }
 export function writeCreateSpace(writer: WireWriter, value: CreateSpace): void {
     writer.writeGuid(value.workspaceId);
     writer.writeGuid(value.windowId);
     writer.writeGuid(value.spaceId);
+    if (value.look !== null && value.look !== undefined) {
+        writer.writePresence(true);
+        writeSpaceBranding(writer, value.look);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.darkLook !== null && value.darkLook !== undefined) {
+        writer.writePresence(true);
+        writeSpaceBranding(writer, value.darkLook);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readCredentialAccess(reader: WireReader): CredentialAccess {
@@ -40556,6 +40785,46 @@ export function writeFolderAppearance(writer: WireWriter, value: FolderAppearanc
     writer.writeBool(value.tintsTitle);
 }
 
+export function readFolderColorOverride(reader: WireReader): FolderColorOverride {
+    const path = reader.readString();
+    const color = (reader.readPresence() ? readBrandColor(reader) : null);
+    const backColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const outlineColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    return { path, color, backColor, outlineColor };
+}
+export function writeFolderColorOverride(writer: WireWriter, value: FolderColorOverride): void {
+    writer.writeString(value.path);
+    if (value.color !== null && value.color !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.color);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.backColor !== null && value.backColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.backColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.outlineColor !== null && value.outlineColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.outlineColor);
+    } else {
+        writer.writePresence(false);
+    }
+}
+
+export function readFolderColorOverrides(reader: WireReader): FolderColorOverrides {
+    const overrides = reader.readList(() => readFolderColorOverride(reader));
+    return { overrides };
+}
+export function writeFolderColorOverrides(writer: WireWriter, value: FolderColorOverrides): void {
+    writer.writeCount(value.overrides.length);
+    for (const overridesItem of value.overrides) {
+        writeFolderColorOverride(writer, overridesItem);
+    }
+}
+
 export function readFolderContextMenu(reader: WireReader): FolderContextMenu {
     const workspaceId = reader.readGuid();
     const windowId = reader.readGuid();
@@ -40596,6 +40865,54 @@ export function readFolderDepthLimitReached(reader: WireReader): FolderDepthLimi
 }
 export function writeFolderDepthLimitReached(writer: WireWriter, value: FolderDepthLimitReached): void {
     writer.writeInt32(value.limit);
+}
+
+export function readFolderDress(reader: WireReader): FolderDress {
+    const color = (reader.readPresence() ? readBrandColor(reader) : null);
+    const backColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const outlineColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const highlightColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const highlightOpacity = (reader.readPresence() ? reader.readDouble() : null);
+    const overrides = (reader.readPresence() ? readFolderColorOverrides(reader) : null);
+    return { color, backColor, outlineColor, highlightColor, highlightOpacity, overrides };
+}
+export function writeFolderDress(writer: WireWriter, value: FolderDress): void {
+    if (value.color !== null && value.color !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.color);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.backColor !== null && value.backColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.backColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.outlineColor !== null && value.outlineColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.outlineColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.highlightColor !== null && value.highlightColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.highlightColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.highlightOpacity !== null && value.highlightOpacity !== undefined) {
+        writer.writePresence(true);
+        writer.writeDouble(value.highlightOpacity);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.overrides !== null && value.overrides !== undefined) {
+        writer.writePresence(true);
+        writeFolderColorOverrides(writer, value.overrides);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readFolderLimitReached(reader: WireReader): FolderLimitReached {
@@ -45412,6 +45729,16 @@ export function writePaletteArchiveTarget(writer: WireWriter, value: PaletteArch
     writer.writeGuid(value.tabId);
 }
 
+export function readPaletteChoiceMove(reader: WireReader): PaletteChoiceMove {
+    const choiceId = reader.readGuid();
+    const stepsInto = reader.readBool();
+    return { $kind: "PaletteChoiceMove", choiceId, stepsInto };
+}
+export function writePaletteChoiceMove(writer: WireWriter, value: PaletteChoiceMove): void {
+    writer.writeGuid(value.choiceId);
+    writer.writeBool(value.stepsInto);
+}
+
 export function readPaletteCommandAlias(reader: WireReader): PaletteCommandAlias {
     const command = readShortcutCommand(reader);
     const title = reader.readString();
@@ -45586,7 +45913,8 @@ export function readPaletteMatches(reader: WireReader): PaletteMatches {
     const allowsCompletion = reader.readBool();
     const pasteboard = (reader.readPresence() ? reader.readString() : null);
     const remote = (reader.readPresence() ? readPaletteRemoteReply(reader) : null);
-    return { $kind: "PaletteMatches", origin, text, narrowing, allowsCompletion, pasteboard, remote };
+    const themes = (reader.readPresence() ? reader.readList(() => readPaletteTheme(reader)) : null);
+    return { $kind: "PaletteMatches", origin, text, narrowing, allowsCompletion, pasteboard, remote, themes };
 }
 export function writePaletteMatches(writer: WireWriter, value: PaletteMatches): void {
     writePaletteOrigin(writer, value.origin);
@@ -45602,6 +45930,15 @@ export function writePaletteMatches(writer: WireWriter, value: PaletteMatches): 
     if (value.remote !== null && value.remote !== undefined) {
         writer.writePresence(true);
         writePaletteRemoteReply(writer, value.remote);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.themes !== null && value.themes !== undefined) {
+        writer.writePresence(true);
+        writer.writeCount(value.themes.length);
+        for (const themesValueItem of value.themes) {
+            writePaletteTheme(writer, themesValueItem);
+        }
     } else {
         writer.writePresence(false);
     }
@@ -46049,6 +46386,26 @@ export function writePaletteTextAliases(writer: WireWriter, value: PaletteTextAl
     for (const settingsItem of value.settings) {
         writePaletteSettingsAlias(writer, settingsItem);
     }
+}
+
+export function readPaletteTheme(reader: WireReader): PaletteTheme {
+    const id = reader.readGuid();
+    const name = reader.readString();
+    const detail = reader.readString();
+    return { id, name, detail };
+}
+export function writePaletteTheme(writer: WireWriter, value: PaletteTheme): void {
+    writer.writeGuid(value.id);
+    writer.writeString(value.name);
+    writer.writeString(value.detail);
+}
+
+export function readPaletteThemeMove(reader: WireReader): PaletteThemeMove {
+    const themeId = reader.readGuid();
+    return { $kind: "PaletteThemeMove", themeId };
+}
+export function writePaletteThemeMove(writer: WireWriter, value: PaletteThemeMove): void {
+    writer.writeGuid(value.themeId);
 }
 
 export function readPaletteTilePaint(reader: WireReader): PaletteTilePaint {
@@ -46512,6 +46869,56 @@ export function readPlatformActionRequested(reader: WireReader): PlatformActionR
     const action = readPlatformAction(reader);
     const decoded: PlatformActionRequested = { $kind: "PlatformActionRequested", windowId, action };
     return protectPlatformActionRequested(decoded, decoded);
+}
+
+export function readPopoverDress(reader: WireReader): PopoverDress {
+    const backgroundColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const textColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const secondaryTextColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const accentColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const accentOpacity = reader.readDouble();
+    const buttonColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const buttonOutlineColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    return { backgroundColor, textColor, secondaryTextColor, accentColor, accentOpacity, buttonColor, buttonOutlineColor };
+}
+export function writePopoverDress(writer: WireWriter, value: PopoverDress): void {
+    if (value.backgroundColor !== null && value.backgroundColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.backgroundColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.textColor !== null && value.textColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.textColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.secondaryTextColor !== null && value.secondaryTextColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.secondaryTextColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.accentColor !== null && value.accentColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.accentColor);
+    } else {
+        writer.writePresence(false);
+    }
+    writer.writeDouble(value.accentOpacity);
+    if (value.buttonColor !== null && value.buttonColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.buttonColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.buttonOutlineColor !== null && value.buttonOutlineColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.buttonOutlineColor);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readPopupBlocked(reader: WireReader): PopupBlocked {
@@ -48980,14 +49387,19 @@ export function readSetFolderColor(reader: WireReader): SetFolderColor {
     const workspaceId = reader.readGuid();
     const spaceId = reader.readGuid();
     const folderId = reader.readGuid();
-    const color = readBrandColor(reader);
+    const color = (reader.readPresence() ? readBrandColor(reader) : null);
     return { $kind: "SetFolderColor", workspaceId, spaceId, folderId, color };
 }
 export function writeSetFolderColor(writer: WireWriter, value: SetFolderColor): void {
     writer.writeGuid(value.workspaceId);
     writer.writeGuid(value.spaceId);
     writer.writeGuid(value.folderId);
-    writeBrandColor(writer, value.color);
+    if (value.color !== null && value.color !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.color);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readSetFolderGroup(reader: WireReader): SetFolderGroup {
@@ -49209,6 +49621,23 @@ export function writeSetSpaceBranding(writer: WireWriter, value: SetSpaceBrandin
     writer.writeGuid(value.workspaceId);
     writer.writeGuid(value.spaceId);
     writeSpaceBranding(writer, value.branding);
+}
+
+export function readSetSpaceDarkBranding(reader: WireReader): SetSpaceDarkBranding {
+    const workspaceId = reader.readGuid();
+    const spaceId = reader.readGuid();
+    const branding = (reader.readPresence() ? readSpaceBranding(reader) : null);
+    return { $kind: "SetSpaceDarkBranding", workspaceId, spaceId, branding };
+}
+export function writeSetSpaceDarkBranding(writer: WireWriter, value: SetSpaceDarkBranding): void {
+    writer.writeGuid(value.workspaceId);
+    writer.writeGuid(value.spaceId);
+    if (value.branding !== null && value.branding !== undefined) {
+        writer.writePresence(true);
+        writeSpaceBranding(writer, value.branding);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readSetSpaceDownloads(reader: WireReader): SetSpaceDownloads {
@@ -50689,6 +51118,26 @@ export function writeSidebarTabCentre(writer: WireWriter, value: SidebarTabCentr
     writer.writeGuid(value.tabId);
 }
 
+export function readSidebarTextDress(reader: WireReader): SidebarTextDress {
+    const color = (reader.readPresence() ? readBrandColor(reader) : null);
+    const secondaryColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    return { color, secondaryColor };
+}
+export function writeSidebarTextDress(writer: WireWriter, value: SidebarTextDress): void {
+    if (value.color !== null && value.color !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.color);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.secondaryColor !== null && value.secondaryColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.secondaryColor);
+    } else {
+        writer.writePresence(false);
+    }
+}
+
 export function readSignInForm(reader: WireReader): SignInForm {
     const purpose = readFormPurpose(reader);
     const username = (reader.readPresence() ? reader.readInt32() : null);
@@ -51171,7 +51620,8 @@ export function readSpaceBranding(reader: WireReader): SpaceBranding {
     const gradientKind = (reader.readPresence() ? readSpaceGradientKind(reader) : null);
     const symbolGradient = (reader.readPresence() ? readBrandGradient(reader) : null);
     const colorGradients = (reader.readPresence() ? readPaletteGradients(reader) : null);
-    return { colors, bannerPattern, bannerStrength, readabilityFade, keepsControlsReadable, themeMode, gradientAngle, textureStrength, iconStyle, symbolColor, crest, renderingVersion, folderColorIntensity, textColorMode, hasCustomAppearance, gradientKind, symbolGradient, colorGradients };
+    const dress = (reader.readPresence() ? readSpaceDress(reader) : null);
+    return { colors, bannerPattern, bannerStrength, readabilityFade, keepsControlsReadable, themeMode, gradientAngle, textureStrength, iconStyle, symbolColor, crest, renderingVersion, folderColorIntensity, textColorMode, hasCustomAppearance, gradientKind, symbolGradient, colorGradients, dress };
 }
 export function writeSpaceBranding(writer: WireWriter, value: SpaceBranding): void {
     writeColorPalette(writer, value.colors);
@@ -51214,6 +51664,12 @@ export function writeSpaceBranding(writer: WireWriter, value: SpaceBranding): vo
     if (value.colorGradients !== null && value.colorGradients !== undefined) {
         writer.writePresence(true);
         writePaletteGradients(writer, value.colorGradients);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.dress !== null && value.dress !== undefined) {
+        writer.writePresence(true);
+        writeSpaceDress(writer, value.dress);
     } else {
         writer.writePresence(false);
     }
@@ -51443,6 +51899,47 @@ export function writeSpaceDownloadPreferences(writer: WireWriter, value: SpaceDo
     }
 }
 
+export function readSpaceDress(reader: WireReader): SpaceDress {
+    const text = (reader.readPresence() ? readSidebarTextDress(reader) : null);
+    const folders = (reader.readPresence() ? readFolderDress(reader) : null);
+    const commandPalette = (reader.readPresence() ? readSpacePaletteLook(reader) : null);
+    const popovers = (reader.readPresence() ? readPopoverDress(reader) : null);
+    const controls = (reader.readPresence() ? readControlsDress(reader) : null);
+    return { text, folders, commandPalette, popovers, controls };
+}
+export function writeSpaceDress(writer: WireWriter, value: SpaceDress): void {
+    if (value.text !== null && value.text !== undefined) {
+        writer.writePresence(true);
+        writeSidebarTextDress(writer, value.text);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.folders !== null && value.folders !== undefined) {
+        writer.writePresence(true);
+        writeFolderDress(writer, value.folders);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.commandPalette !== null && value.commandPalette !== undefined) {
+        writer.writePresence(true);
+        writeSpacePaletteLook(writer, value.commandPalette);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.popovers !== null && value.popovers !== undefined) {
+        writer.writePresence(true);
+        writePopoverDress(writer, value.popovers);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.controls !== null && value.controls !== undefined) {
+        writer.writePresence(true);
+        writeControlsDress(writer, value.controls);
+    } else {
+        writer.writePresence(false);
+    }
+}
+
 export function readSpaceGroupCrestMenu(reader: WireReader): SpaceGroupCrestMenu {
     const workspaceId = reader.readGuid();
     const windowId = (reader.readPresence() ? reader.readGuid() : null);
@@ -51596,6 +52093,45 @@ export function writeSpacePaint(writer: WireWriter, value: SpacePaint): void {
     writeCrestCharge(writer, value.charge);
 }
 
+export function readSpacePaletteLook(reader: WireReader): SpacePaletteLook {
+    const light = readSpacePaletteSurface(reader);
+    const dark = readSpacePaletteSurface(reader);
+    return { light, dark };
+}
+export function writeSpacePaletteLook(writer: WireWriter, value: SpacePaletteLook): void {
+    writeSpacePaletteSurface(writer, value.light);
+    writeSpacePaletteSurface(writer, value.dark);
+}
+
+export function readSpacePaletteSurface(reader: WireReader): SpacePaletteSurface {
+    const tint = (reader.readPresence() ? readBrandColor(reader) : null);
+    const opacity = reader.readDouble();
+    const textColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    const selectedTextColor = (reader.readPresence() ? readBrandColor(reader) : null);
+    return { tint, opacity, textColor, selectedTextColor };
+}
+export function writeSpacePaletteSurface(writer: WireWriter, value: SpacePaletteSurface): void {
+    if (value.tint !== null && value.tint !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.tint);
+    } else {
+        writer.writePresence(false);
+    }
+    writer.writeDouble(value.opacity);
+    if (value.textColor !== null && value.textColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.textColor);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.selectedTextColor !== null && value.selectedTextColor !== undefined) {
+        writer.writePresence(true);
+        writeBrandColor(writer, value.selectedTextColor);
+    } else {
+        writer.writePresence(false);
+    }
+}
+
 export function readSpaceProfileChanged(reader: WireReader): SpaceProfileChanged {
     const spaceId = reader.readGuid();
     return { $kind: "SpaceProfileChanged", spaceId };
@@ -51639,10 +52175,12 @@ export function readSpaceSettings(reader: WireReader): SpaceSettings {
     const separatesPinnedTabs = reader.readBool();
     const separatesPinnedTabsModifiedAt = (reader.readPresence() ? reader.readDate() : null);
     const protectionModifiedAt = (reader.readPresence() ? reader.readDate() : null);
+    const darkBranding = (reader.readPresence() ? readSpaceBranding(reader) : null);
     const look = readSpaceBranding(reader);
     const paint = readSpacePaint(reader);
     const requiresAuthentication = reader.readBool();
-    return { name, symbol, accent, branding, browsingPreferences, credentialPreferences, accessPolicy, isSavedTabsExpanded, savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt, accessPolicyModifiedAt, separatesPinnedTabs, separatesPinnedTabsModifiedAt, protectionModifiedAt, look, paint, requiresAuthentication };
+    const darkLook = readSpaceBranding(reader);
+    return { name, symbol, accent, branding, browsingPreferences, credentialPreferences, accessPolicy, isSavedTabsExpanded, savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt, accessPolicyModifiedAt, separatesPinnedTabs, separatesPinnedTabsModifiedAt, protectionModifiedAt, darkBranding, look, paint, requiresAuthentication, darkLook };
 }
 export function writeSpaceSettings(writer: WireWriter, value: SpaceSettings): void {
     writer.writeString(value.name);
@@ -51689,9 +52227,16 @@ export function writeSpaceSettings(writer: WireWriter, value: SpaceSettings): vo
     } else {
         writer.writePresence(false);
     }
+    if (value.darkBranding !== null && value.darkBranding !== undefined) {
+        writer.writePresence(true);
+        writeSpaceBranding(writer, value.darkBranding);
+    } else {
+        writer.writePresence(false);
+    }
     writeSpaceBranding(writer, value.look);
     writeSpacePaint(writer, value.paint);
     writer.writeBool(value.requiresAuthentication);
+    writeSpaceBranding(writer, value.darkLook);
 }
 
 export function readSpaceSettingsSeed(reader: WireReader): SpaceSettingsSeed {
@@ -51709,7 +52254,8 @@ export function readSpaceSettingsSeed(reader: WireReader): SpaceSettingsSeed {
     const separatesPinnedTabs = reader.readBool();
     const separatesPinnedTabsModifiedAt = (reader.readPresence() ? reader.readDate() : null);
     const protectionModifiedAt = (reader.readPresence() ? reader.readDate() : null);
-    return { name, symbol, accent, branding, browsingPreferences, credentialPreferences, accessPolicy, isSavedTabsExpanded, savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt, accessPolicyModifiedAt, separatesPinnedTabs, separatesPinnedTabsModifiedAt, protectionModifiedAt };
+    const darkBranding = (reader.readPresence() ? readSpaceBranding(reader) : null);
+    return { name, symbol, accent, branding, browsingPreferences, credentialPreferences, accessPolicy, isSavedTabsExpanded, savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt, accessPolicyModifiedAt, separatesPinnedTabs, separatesPinnedTabsModifiedAt, protectionModifiedAt, darkBranding };
 }
 export function writeSpaceSettingsSeed(writer: WireWriter, value: SpaceSettingsSeed): void {
     writer.writeString(value.name);
@@ -51753,6 +52299,12 @@ export function writeSpaceSettingsSeed(writer: WireWriter, value: SpaceSettingsS
     if (value.protectionModifiedAt !== null && value.protectionModifiedAt !== undefined) {
         writer.writePresence(true);
         writer.writeDate(value.protectionModifiedAt);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.darkBranding !== null && value.darkBranding !== undefined) {
+        writer.writePresence(true);
+        writeSpaceBranding(writer, value.darkBranding);
     } else {
         writer.writePresence(false);
     }

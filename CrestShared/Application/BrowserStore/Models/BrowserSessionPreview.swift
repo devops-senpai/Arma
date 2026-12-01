@@ -86,7 +86,7 @@ extension SpaceSettings {
             isSavedTabsExpanded: isSavedTabsExpanded, savedTabsExpansionModifiedAt: savedTabsExpansionModifiedAt,
             credentialsEnabledModifiedAt: credentialsEnabledModifiedAt, accessPolicyModifiedAt: accessPolicyModifiedAt,
             separatesPinnedTabs: separatesPinnedTabs, separatesPinnedTabsModifiedAt: separatesPinnedTabsModifiedAt,
-            protectionModifiedAt: protectionModifiedAt, look: customization.branding, paint: paint,
-            requiresAuthentication: requiresAuthentication)
+            protectionModifiedAt: protectionModifiedAt, darkBranding: darkBranding, look: customization.branding,
+            paint: paint, requiresAuthentication: requiresAuthentication, darkLook: darkLook)
     }
 }
