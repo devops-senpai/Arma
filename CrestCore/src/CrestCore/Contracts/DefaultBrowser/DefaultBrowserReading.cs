@@ -14,7 +14,7 @@ public sealed class DefaultBrowserReading {
         symbol: "circle.dotted", tone: null, detail: null, offersRequest: true);
 
     /// Crest opens links.
-    public static readonly DefaultBrowserReading IsDefault = new(name: "isDefault", title: "Crest",
+    public static readonly DefaultBrowserReading IsDefault = new(name: "isDefault", title: "Arma",
         symbol: "checkmark.circle.fill", tone: StatusTone.Success, detail: null, offersRequest: false);
 
     /// Another app opens links.

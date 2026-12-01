@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0xe8, 0x2d, 0xae, 0x75, 0xf9, 0x67, 0x14, 0x6e, 0x0a, 0xd8, 0xbf, 0x92, 0x30, 0x46, 0xad, 0xcb, 0x9d, 0xe1, 0x70, 0x72, 0x1b, 0xbe, 0xae, 0x8d, 0x9a, 0x69, 0x6d, 0xae, 0xa9, 0xc6, 0x97, 0xb8
+        0xd2, 0x0a, 0x97, 0xa5, 0x5f, 0x65, 0x63, 0x8c, 0x71, 0xa9, 0x6a, 0xbf, 0x7d, 0x4f, 0x33, 0xb4, 0x05, 0x0b, 0x0f, 0x5a, 0xcb, 0x09, 0xc1, 0x3c, 0x3f, 0x66, 0xe0, 0x11, 0xdc, 0xe1, 0x74, 0x50
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -3039,8 +3039,9 @@ extension SidebarLandingPlace {
         switch tag {
         case 0: self = .sidebarListGap(try SidebarListGap(from: &reader))
         case 1: self = .sidebarSpaceTile(try SidebarSpaceTile(from: &reader))
-        case 2: self = .sidebarSplitSlot(try SidebarSplitSlot(from: &reader))
-        case 3: self = .sidebarTabCentre(try SidebarTabCentre(from: &reader))
+        case 2: self = .sidebarSplitCard(try SidebarSplitCard(from: &reader))
+        case 3: self = .sidebarSplitSlot(try SidebarSplitSlot(from: &reader))
+        case 4: self = .sidebarTabCentre(try SidebarTabCentre(from: &reader))
         default: throw WireError.malformed("Unknown SidebarLandingPlace tag \(tag)")
         }
     }
@@ -3053,11 +3054,14 @@ extension SidebarLandingPlace {
         case .sidebarSpaceTile(let value):
             writer.writeTag(1)
             value.encode(into: &writer)
-        case .sidebarSplitSlot(let value):
+        case .sidebarSplitCard(let value):
             writer.writeTag(2)
             value.encode(into: &writer)
-        case .sidebarTabCentre(let value):
+        case .sidebarSplitSlot(let value):
             writer.writeTag(3)
+            value.encode(into: &writer)
+        case .sidebarTabCentre(let value):
+            writer.writeTag(4)
             value.encode(into: &writer)
         }
     }
@@ -33447,16 +33451,40 @@ extension SidebarSpaceTile {
     }
 }
 
+extension SidebarSplitCard {
+    init(from reader: inout WireReader) throws(WireError) {
+        let tabID = try reader.readUUID()
+        self.init(tabID: tabID)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeUUID(tabID)
+    }
+}
+
 extension SidebarSplitSlot {
     init(from reader: inout WireReader) throws(WireError) {
         let targetTabID = try reader.readUUID()
         let index = try reader.readInt()
-        self.init(targetTabID: targetTabID, index: index)
+        let shape: SplitShape?
+        if try reader.readPresence() {
+            let shapeValue = try SplitShape(from: &reader)
+            shape = shapeValue
+        } else {
+            shape = nil
+        }
+        self.init(targetTabID: targetTabID, index: index, shape: shape)
     }
 
     func encode(into writer: inout WireWriter) {
         writer.writeUUID(targetTabID)
         writer.writeInt(index)
+        if let present0 = shape {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
     }
 }
 

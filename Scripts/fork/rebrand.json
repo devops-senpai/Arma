@@ -1,0 +1,124 @@
+{
+  "comment": "Rules for Scripts/fork/rebrand.py. `keep` lists the phrases where Crest names the heraldic crest a Space wears, never the app; they are never changed. `strings` renames Crest to Arma inside the quoted strings and markup text of the files it names (identifiers and paths are left alone). `exact` replaces literal text in the files it names, for build and published names that are not prose. Excluded paths are never touched; generated files are regenerated from their sources, so they are excluded. Never rename the content filter's test-only host library: the core's tests load it by the name the C# DllImport uses (crest_content_filter), so fetch-content-filter.py stays as upstream wrote it.",
+  "word": "Crest",
+  "name": "Arma",
+  "keep": [
+    "^Crest$",
+    "Crest Studio",
+    "Layered Crest",
+    "Edit Crest",
+    "Crest colors",
+    "Crest preview",
+    "Crest branding",
+    "Choose Crest under Emblem",
+    "Add Current Crest",
+    "Rename Crest"
+  ],
+  "strings": [
+    {
+      "include": [
+        "CrestDesktop/**/*.ts",
+        "CrestDesktop/**/*.svelte",
+        "CrestDesktop/**/*.cs",
+        "CrestDesktop/**/*.html"
+      ],
+      "exclude": [
+        "**/*.generated.ts",
+        "**/node_modules/**",
+        "**/*.test.ts",
+        "**/*.spec.ts"
+      ]
+    }
+  ],
+  "exact": [
+    {
+      "include": [
+        "Scripts/control-plane/content_filter.py"
+      ],
+      "replace": [
+        [
+          "libcrest_content_filter",
+          "libarma_content_filter"
+        ],
+        [
+          "\"crest_content_filter.lib\"",
+          "\"arma_content_filter.lib\""
+        ],
+        [
+          "include/crest_content_filter.h",
+          "include/arma_content_filter.h"
+        ],
+        [
+          "Crest-Content-Filter-",
+          "Arma-Content-Filter-"
+        ],
+        [
+          "=/crest-content-filter\"",
+          "=/arma-content-filter\""
+        ],
+        [
+          "name != \"crest-content-filter\"",
+          "name != \"arma-content-filter\""
+        ],
+        [
+          "prefix=\"crest-content-filter-\"",
+          "prefix=\"arma-content-filter-\""
+        ],
+        [
+          "heading = (\"Crest's content filter",
+          "heading = (\"Arma's content filter"
+        ]
+      ]
+    },
+    {
+      "include": [
+        "Scripts/control-plane/publish-content-filter.py"
+      ],
+      "replace": [
+        [
+          "Crest's content filter, Brave's adblock engine behind Crest's C interface",
+          "Arma's content filter, Brave's adblock engine behind Arma's C interface"
+        ],
+        [
+          "f\"Crest content filter {key[:16]}\"",
+          "f\"Arma content filter {key[:16]}\""
+        ],
+        [
+          "prefix=\"crest-content-filter-\"",
+          "prefix=\"arma-content-filter-\""
+        ]
+      ]
+    },
+    {
+      "include": [
+        "Scripts/control-plane/chromium_engine.py",
+        "Scripts/control-plane/chromium_fork.py"
+      ],
+      "replace": [
+        [
+          "Crest-Chromium-Engine-",
+          "Arma-Chromium-Engine-"
+        ]
+      ]
+    },
+    {
+      "include": [
+        "Scripts/control-plane/publish-chromium-engine.py"
+      ],
+      "replace": [
+        [
+          "\"Crest's native host\" if mac else f\"Crest's desktop host, for {host}\"",
+          "\"Arma's native host\" if mac else f\"Arma's desktop host, for {host}\""
+        ],
+        [
+          "releases package it with Crest's UI and sign it",
+          "releases package it with Arma's UI and sign it"
+        ],
+        [
+          "title = f\"Crest Chromium engine",
+          "title = f\"Arma Chromium engine"
+        ]
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// SHA-256 of the canonical contract schema.
     public static ReadOnlySpan<byte> Fingerprint => [
-        0xe8, 0x2d, 0xae, 0x75, 0xf9, 0x67, 0x14, 0x6e, 0x0a, 0xd8, 0xbf, 0x92, 0x30, 0x46, 0xad, 0xcb, 0x9d, 0xe1, 0x70, 0x72, 0x1b, 0xbe, 0xae, 0x8d, 0x9a, 0x69, 0x6d, 0xae, 0xa9, 0xc6, 0x97, 0xb8
+        0xd2, 0x0a, 0x97, 0xa5, 0x5f, 0x65, 0x63, 0x8c, 0x71, 0xa9, 0x6a, 0xbf, 0x7d, 0x4f, 0x33, 0xb4, 0x05, 0x0b, 0x0f, 0x5a, 0xcb, 0x09, 0xc1, 0x3c, 0x3f, 0x66, 0xe0, 0x11, 0xdc, 0xe1, 0x74, 0x50
     ];
 
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
@@ -6250,8 +6250,9 @@ public static class ContractCodec {
         switch (tag) {
             case 0: return ReadSidebarListGap(reader);
             case 1: return ReadSidebarSpaceTile(reader);
-            case 2: return ReadSidebarSplitSlot(reader);
-            case 3: return ReadSidebarTabCentre(reader);
+            case 2: return ReadSidebarSplitCard(reader);
+            case 3: return ReadSidebarSplitSlot(reader);
+            case 4: return ReadSidebarTabCentre(reader);
             default: throw new WireFormatException($"Unknown SidebarLandingPlace tag {tag}.");
         }
     }
@@ -6268,12 +6269,16 @@ public static class ContractCodec {
                 writer.WriteTag(1);
                 WriteSidebarSpaceTile(writer, member);
                 break;
-            case SidebarSplitSlot member:
+            case SidebarSplitCard member:
                 writer.WriteTag(2);
+                WriteSidebarSplitCard(writer, member);
+                break;
+            case SidebarSplitSlot member:
+                writer.WriteTag(3);
                 WriteSidebarSplitSlot(writer, member);
                 break;
             case SidebarTabCentre member:
-                writer.WriteTag(3);
+                writer.WriteTag(4);
                 WriteSidebarTabCentre(writer, member);
                 break;
             default: throw new ArgumentOutOfRangeException(nameof(value), value.GetType().Name, "Not a contract SidebarLandingPlace.");
@@ -30411,11 +30416,24 @@ public static class ContractCodec {
         writer.WriteGuid(value.SpaceId);
     }
 
+    public static SidebarSplitCard ReadSidebarSplitCard(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new SidebarSplitCard(
+            reader.ReadGuid());
+    }
+
+    public static void WriteSidebarSplitCard(WireWriter writer, SidebarSplitCard value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteGuid(value.TabId);
+    }
+
     public static SidebarSplitSlot ReadSidebarSplitSlot(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new SidebarSplitSlot(
             reader.ReadGuid(),
-            reader.ReadInt32());
+            reader.ReadInt32(),
+            reader.ReadPresence() ? (SplitShape?)ReadSplitShape(reader) : null);
     }
 
     public static void WriteSidebarSplitSlot(WireWriter writer, SidebarSplitSlot value) {
@@ -30423,6 +30441,12 @@ public static class ContractCodec {
         ArgumentNullException.ThrowIfNull(value);
         writer.WriteGuid(value.TargetTabId);
         writer.WriteInt32(value.Index);
+        if (value.Shape is { } presentShape) {
+            writer.WritePresence(true);
+            WriteSplitShape(writer, presentShape);
+        } else {
+            writer.WritePresence(false);
+        }
     }
 
     public static SidebarTabCentre ReadSidebarTabCentre(WireReader reader) {
