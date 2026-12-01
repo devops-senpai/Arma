@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.141</title>
+            <pubDate>Mon, 30 Nov 2026 21:27:22 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1100141</sparkle:version>
+            <sparkle:shortVersionString>0.11.141</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. The Mac asks for cameras and microphones only where it should.
+
+### Fixed
+- Only the Mac asks the system for capture devices, so a page's camera or microphone request is answered the platform's own way.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.141/Arma-0.11.141.dmg" length="328029414" type="application/octet-stream" sparkle:edSignature="EcUal57bAB7avsGA3FEkjzSUezgHoNZVn0QWnmr18/xN8q9HnkTVK/ckXHkT9hKSYMbDfDKQ48lGYYGGocUzAg=="/>
+        </item>
+        <item>
             <title>0.11.140</title>
             <pubDate>Mon, 30 Nov 2026 21:21:25 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1428,6 +1442,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: iweMVtRqq4S4Y8XAMpIHJfB4ExduDHmgTn+qLg9hHeW3hpZpsKcSokDzXjD1JqJ2Wun6zrPGC1cNJqqVNteuAg==
-length: 110259
+edSignature: 7RMTOPqcgVZ45mAafcln4wBg/fE5CmbzTuEE1qDBZYXSOnHJCpzOUA/pcAj5ZPJjwodLaLQ7tzh/UAeLTHlWBA==
+length: 111235
 -->
