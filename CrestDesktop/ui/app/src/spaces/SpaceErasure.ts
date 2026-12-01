@@ -87,7 +87,7 @@ export class SpaceErasure {
             const requestId = crypto.randomUUID();
             await core.send(DeleteProfileData({ requestId, profileId, ephemeral }));
             if (!(await new SiteDataAnswers(core).deletion(requestId)))
-                throw new Error("Crest couldn’t erase this Space’s browser data.");
+                throw new Error("Arma couldn’t erase this Space’s browser data.");
         }
         await core.send(FinishDeletingSpace({ workspaceId, windowId, spaceId: entry.spaceId, operationId: entry.id }));
     }

@@ -7,16 +7,16 @@ namespace CrestCore.Contracts;
 public sealed class SupportLink {
     #region Static Variables
 
-    /// The community forum where people share feedback on Crest.
-    public static readonly SupportLink Feedback = new(name: "feedback", url: "https://www.reddit.com/r/CrestBrowser");
+    /// Where people share feedback on Arma, which has no forum: its GitHub Issues.
+    public static readonly SupportLink Feedback = new(name: "feedback", url: "https://github.com/devops-senpai/Arma/issues");
 
     /// The issue tracker where people report problems with Crest.
     public static readonly SupportLink Issues = new(name: "issues",
-        url: "https://github.com/crest-browser/Crest/issues/new/choose");
+        url: "https://github.com/devops-senpai/Arma/issues/new/choose");
 
-    /// The public roadmap of planned Crest work.
+    /// Arma has no roadmap board: its open issues stand in.
     public static readonly SupportLink Roadmap = new(name: "roadmap",
-        url: "https://github.com/orgs/crest-browser/projects/1");
+        url: "https://github.com/devops-senpai/Arma/issues");
 
     public static IReadOnlyList<SupportLink> All { get; } = [Feedback, Issues, Roadmap];
 

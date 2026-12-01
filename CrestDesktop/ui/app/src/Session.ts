@@ -37,7 +37,7 @@ interface SessionSource extends CoreConnection {
     readonly paints: SpacePaints;
     readonly workspaceId: string;
     readonly windowId: string;
-    /** The development engine's frames, outside Crest's Chromium. */
+    /** The development engine's frames, outside Arma's Chromium. */
     readonly engine: DevEngine | null;
     readonly guests: ComparisonGuests | null;
     /** Set once the window is closing, when it opens no more pages. */

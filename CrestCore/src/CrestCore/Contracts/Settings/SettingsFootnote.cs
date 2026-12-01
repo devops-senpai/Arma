@@ -39,7 +39,7 @@ public sealed class SettingsFootnote {
         text: "Routes apply to links from other apps. The first matching route wins.", platforms: DevicePlatform.All);
 
     public static readonly SettingsFootnote RedditIsPublic = new(name: "redditIsPublic",
-        text: "Reddit is public. Leave out private details.", platforms: DevicePlatform.All);
+        text: "GitHub is public. Leave out private details.", platforms: DevicePlatform.All);
 
     public static readonly SettingsFootnote DataPortabilityExclusions = new(name: "dataPortabilityExclusions",
         text: "Exports never include passwords, cookies, website data or extensions.", platforms: DevicePlatform.All);

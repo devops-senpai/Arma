@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0xf4, 0xb1, 0x24, 0x5b, 0xeb, 0x03, 0x95, 0x02, 0x3b, 0xec, 0xb4, 0x44, 0xc7, 0x2c, 0xdd, 0xea, 0x68, 0x90, 0x9f, 0xec, 0x80, 0x2f, 0xf1, 0xbd, 0xc9, 0x4c, 0x1b, 0x3f, 0x3f, 0x2c, 0x70, 0x33);
+export const fingerprint = Uint8Array.of(0xd2, 0x0a, 0x97, 0xa5, 0x5f, 0x65, 0x63, 0x8c, 0x71, 0xa9, 0x6a, 0xbf, 0x7d, 0x4f, 0x33, 0xb4, 0x05, 0x0b, 0x0f, 0x5a, 0xcb, 0x09, 0xc1, 0x3c, 0x3f, 0x66, 0xe0, 0x11, 0xdc, 0xe1, 0x74, 0x50);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0x3b, 0xd7, 0x0f, 0xc3, 0xf2, 0x54, 0x63, 0xf2, 0x7c, 0x02, 0x95, 0x48, 0x42, 0x81, 0xd7, 0x0a, 0x25, 0xd3, 0x08, 0xf9, 0x45, 0x39, 0x03, 0x7b, 0xe2, 0x49, 0x27, 0x64, 0xa7, 0x9c, 0x75, 0xf0);
 
@@ -2005,6 +2005,29 @@ export const CornerRadiusPreset = Object.freeze({
     },
 });
 
+/** A member of the core's `CredentialAuthentication`. Its wire tag is its index in `all`. */
+export interface CredentialAuthentication {
+    readonly tag: number;
+    readonly name: string;
+    readonly title: string;
+    readonly asksAtAll: boolean;
+    readonly asksAgainAfterSeconds: number;
+    readonly confirmsChoosing: boolean;
+}
+
+const CredentialAuthentication_EachTime: CredentialAuthentication = Object.freeze({ tag: 0, name: "eachTime", title: "Ask Each Time", asksAtAll: true, asksAgainAfterSeconds: 0, confirmsChoosing: false });
+const CredentialAuthentication_Every15Minutes: CredentialAuthentication = Object.freeze({ tag: 1, name: "every15Minutes", title: "Ask Every 15 Minutes", asksAtAll: true, asksAgainAfterSeconds: 900, confirmsChoosing: false });
+const CredentialAuthentication_Never: CredentialAuthentication = Object.freeze({ tag: 2, name: "never", title: "Don’t Ask", asksAtAll: false, asksAgainAfterSeconds: 0, confirmsChoosing: true });
+export const CredentialAuthentication = Object.freeze({
+    eachTime: CredentialAuthentication_EachTime,
+    every15Minutes: CredentialAuthentication_Every15Minutes,
+    never: CredentialAuthentication_Never,
+    all: [CredentialAuthentication_EachTime, CredentialAuthentication_Every15Minutes, CredentialAuthentication_Never] as readonly CredentialAuthentication[],
+    named(name: string | null | undefined): CredentialAuthentication | undefined {
+        return CredentialAuthentication.all.find(member => member.name === name);
+    },
+});
+
 /** A member of the core's `CredentialCaptureEvent`. Its wire tag is its index in `all`. */
 export interface CredentialCaptureEvent {
     readonly tag: number;
@@ -2293,6 +2316,7 @@ export enum CrestBackplateKinds {
     SoftShield = "SoftShield",
     SoftHexagon = "SoftHexagon",
     Ribbon = "Ribbon",
+    Flag = "Flag",
 }
 
 /** A member of the core's `CrestBackplate`. Its wire tag is its index in `all`. */
@@ -2322,6 +2346,7 @@ const CrestBackplate_Badge: CrestBackplate = Object.freeze({ tag: 11, kind: Cres
 const CrestBackplate_SoftShield: CrestBackplate = Object.freeze({ tag: 12, kind: CrestBackplateKinds.SoftShield, name: "softShield", title: "Soft Shield", drawnSince: CrestVocabulary_Simple, hasPlate: true, hasTeeth: false, unitPath: "M0.18 0.1H0.82Q0.9 0.1 0.9 0.18V0.48C0.9 0.74 0.72 0.88 0.5 0.96C0.28 0.88 0.1 0.74 0.1 0.48V0.18Q0.1 0.1 0.18 0.1Z" });
 const CrestBackplate_SoftHexagon: CrestBackplate = Object.freeze({ tag: 13, kind: CrestBackplateKinds.SoftHexagon, name: "softHexagon", title: "Soft Hexagon", drawnSince: CrestVocabulary_Simple, hasPlate: true, hasTeeth: false, unitPath: "M0.4134 0.0898Q0.5 0.04 0.5866 0.0898L0.8134 0.2202Q0.9 0.27 0.9 0.37L0.9 0.63Q0.9 0.73 0.8134 0.7798L0.5866 0.9102Q0.5 0.96 0.4134 0.9102L0.1866 0.7798Q0.1 0.73 0.1 0.63L0.1 0.37Q0.1 0.27 0.1866 0.2202Z" });
 const CrestBackplate_Ribbon: CrestBackplate = Object.freeze({ tag: 14, kind: CrestBackplateKinds.Ribbon, name: "ribbon", title: "Ribbon", drawnSince: CrestVocabulary_Simple, hasPlate: true, hasTeeth: false, unitPath: "M0.14 0.16Q0.14 0.06 0.24 0.06L0.76 0.06Q0.86 0.06 0.86 0.16L0.86 0.84Q0.86 0.94 0.7726 0.8914L0.5874 0.7886Q0.5 0.74 0.4126 0.7886L0.2274 0.8914Q0.14 0.94 0.14 0.84Z" });
+const CrestBackplate_Flag: CrestBackplate = Object.freeze({ tag: 15, kind: CrestBackplateKinds.Flag, name: "flag", title: "Guidon", drawnSince: CrestVocabulary_Studio, hasPlate: true, hasTeeth: false, unitPath: "M0.11 0.02L0.89 0.02L0.89 0.98L0.5 0.755L0.11 0.98Z" });
 export const CrestBackplate = Object.freeze({
     scallopInnerRatio: 0.9,
     scallopControlRatio: 1.08,
@@ -2341,7 +2366,8 @@ export const CrestBackplate = Object.freeze({
     softShield: CrestBackplate_SoftShield,
     softHexagon: CrestBackplate_SoftHexagon,
     ribbon: CrestBackplate_Ribbon,
-    all: [CrestBackplate_None, CrestBackplate_Circle, CrestBackplate_Shield, CrestBackplate_FrenchShield, CrestBackplate_Diamond, CrestBackplate_Seal, CrestBackplate_Hexagon, CrestBackplate_Octagon, CrestBackplate_RoundedSquare, CrestBackplate_Oval, CrestBackplate_Banner, CrestBackplate_Badge, CrestBackplate_SoftShield, CrestBackplate_SoftHexagon, CrestBackplate_Ribbon] as readonly CrestBackplate[],
+    flag: CrestBackplate_Flag,
+    all: [CrestBackplate_None, CrestBackplate_Circle, CrestBackplate_Shield, CrestBackplate_FrenchShield, CrestBackplate_Diamond, CrestBackplate_Seal, CrestBackplate_Hexagon, CrestBackplate_Octagon, CrestBackplate_RoundedSquare, CrestBackplate_Oval, CrestBackplate_Banner, CrestBackplate_Badge, CrestBackplate_SoftShield, CrestBackplate_SoftHexagon, CrestBackplate_Ribbon, CrestBackplate_Flag] as readonly CrestBackplate[],
     named(name: string | null | undefined): CrestBackplate | undefined {
         return CrestBackplate.all.find(member => member.name === name);
     },
@@ -2364,6 +2390,7 @@ export interface CrestBackplateVisitor<T> {
     softShield(): T;
     softHexagon(): T;
     ribbon(): T;
+    flag(): T;
 }
 const crestBackplateVisitors: readonly (<T>(visitor: CrestBackplateVisitor<T>) => T)[] = Object.freeze([
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.none(),
@@ -2381,6 +2408,7 @@ const crestBackplateVisitors: readonly (<T>(visitor: CrestBackplateVisitor<T>) =
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.softShield(),
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.softHexagon(),
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.ribbon(),
+    <T>(visitor: CrestBackplateVisitor<T>): T => visitor.flag(),
 ]);
 /** Forwards `value` to the matching method on `visitor`. */
 export function visitCrestBackplate<T>(value: CrestBackplate, visitor: CrestBackplateVisitor<T>): T {
@@ -3075,6 +3103,8 @@ const CrestSymbol_Chevrons: CrestSymbol = Object.freeze({ tag: 66, name: "chevro
 const CrestSymbol_Lens: CrestSymbol = Object.freeze({ tag: 67, name: "lens", title: "Lens", drawnSince: CrestVocabulary_Simple, systemImage: "smallcircle.filled.circle", assetName: "CrestCharge-lens", isOffered: true });
 const CrestSymbol_Spark: CrestSymbol = Object.freeze({ tag: 68, name: "spark", title: "Spark", drawnSince: CrestVocabulary_Simple, systemImage: "bolt.fill", assetName: "CrestCharge-spark", isOffered: true });
 const CrestSymbol_Sprout: CrestSymbol = Object.freeze({ tag: 69, name: "sprout", title: "Sprout", drawnSince: CrestVocabulary_Simple, systemImage: "leaf.fill", assetName: "CrestCharge-sprout", isOffered: true });
+const CrestSymbol_Sparrow: CrestSymbol = Object.freeze({ tag: 70, name: "sparrow", title: "Sparrow", drawnSince: CrestVocabulary_Studio, systemImage: "bird.fill", assetName: "CrestCharge-sparrow", isOffered: true });
+const CrestSymbol_Crane: CrestSymbol = Object.freeze({ tag: 71, name: "crane", title: "Crane", drawnSince: CrestVocabulary_Studio, systemImage: "bird.fill", assetName: "CrestCharge-crane", isOffered: true });
 export const CrestSymbol = Object.freeze({
     dragon: CrestSymbol_Dragon,
     direwolf: CrestSymbol_Direwolf,
@@ -3146,7 +3176,9 @@ export const CrestSymbol = Object.freeze({
     lens: CrestSymbol_Lens,
     spark: CrestSymbol_Spark,
     sprout: CrestSymbol_Sprout,
-    all: [CrestSymbol_Dragon, CrestSymbol_Direwolf, CrestSymbol_Lion, CrestSymbol_Stag, CrestSymbol_Raven, CrestSymbol_Griffin, CrestSymbol_Eagle, CrestSymbol_Bear, CrestSymbol_Boar, CrestSymbol_Fox, CrestSymbol_Horse, CrestSymbol_Unicorn, CrestSymbol_Wyvern, CrestSymbol_Hydra, CrestSymbol_Serpent, CrestSymbol_Kraken, CrestSymbol_Seahorse, CrestSymbol_Scorpion, CrestSymbol_Bat, CrestSymbol_Falcon, CrestSymbol_Rose, CrestSymbol_Lily, CrestSymbol_Pine, CrestSymbol_Willow, CrestSymbol_Swords, CrestSymbol_Axes, CrestSymbol_Sword, CrestSymbol_Trident, CrestSymbol_Anchor, CrestSymbol_Castle, CrestSymbol_Scales, CrestSymbol_DragonHead, CrestSymbol_Hound, CrestSymbol_Paw, CrestSymbol_Hare, CrestSymbol_Bird, CrestSymbol_Fish, CrestSymbol_Bee, CrestSymbol_Shell, CrestSymbol_Sun, CrestSymbol_RisingSun, CrestSymbol_Crescent, CrestSymbol_Star, CrestSymbol_Sparkles, CrestSymbol_Lightning, CrestSymbol_Flame, CrestSymbol_Snowflake, CrestSymbol_Drop, CrestSymbol_Mountain, CrestSymbol_Tree, CrestSymbol_Oak, CrestSymbol_Leaf, CrestSymbol_Fern, CrestSymbol_Flower, CrestSymbol_Waves, CrestSymbol_Tower, CrestSymbol_Book, CrestSymbol_Key, CrestSymbol_Hammer, CrestSymbol_Compass, CrestSymbol_Sailboat, CrestSymbol_Crown, CrestSymbol_Horn, CrestSymbol_CrossedBanners, CrestSymbol_BrightStar, CrestSymbol_Moon, CrestSymbol_Chevrons, CrestSymbol_Lens, CrestSymbol_Spark, CrestSymbol_Sprout] as readonly CrestSymbol[],
+    sparrow: CrestSymbol_Sparrow,
+    crane: CrestSymbol_Crane,
+    all: [CrestSymbol_Dragon, CrestSymbol_Direwolf, CrestSymbol_Lion, CrestSymbol_Stag, CrestSymbol_Raven, CrestSymbol_Griffin, CrestSymbol_Eagle, CrestSymbol_Bear, CrestSymbol_Boar, CrestSymbol_Fox, CrestSymbol_Horse, CrestSymbol_Unicorn, CrestSymbol_Wyvern, CrestSymbol_Hydra, CrestSymbol_Serpent, CrestSymbol_Kraken, CrestSymbol_Seahorse, CrestSymbol_Scorpion, CrestSymbol_Bat, CrestSymbol_Falcon, CrestSymbol_Rose, CrestSymbol_Lily, CrestSymbol_Pine, CrestSymbol_Willow, CrestSymbol_Swords, CrestSymbol_Axes, CrestSymbol_Sword, CrestSymbol_Trident, CrestSymbol_Anchor, CrestSymbol_Castle, CrestSymbol_Scales, CrestSymbol_DragonHead, CrestSymbol_Hound, CrestSymbol_Paw, CrestSymbol_Hare, CrestSymbol_Bird, CrestSymbol_Fish, CrestSymbol_Bee, CrestSymbol_Shell, CrestSymbol_Sun, CrestSymbol_RisingSun, CrestSymbol_Crescent, CrestSymbol_Star, CrestSymbol_Sparkles, CrestSymbol_Lightning, CrestSymbol_Flame, CrestSymbol_Snowflake, CrestSymbol_Drop, CrestSymbol_Mountain, CrestSymbol_Tree, CrestSymbol_Oak, CrestSymbol_Leaf, CrestSymbol_Fern, CrestSymbol_Flower, CrestSymbol_Waves, CrestSymbol_Tower, CrestSymbol_Book, CrestSymbol_Key, CrestSymbol_Hammer, CrestSymbol_Compass, CrestSymbol_Sailboat, CrestSymbol_Crown, CrestSymbol_Horn, CrestSymbol_CrossedBanners, CrestSymbol_BrightStar, CrestSymbol_Moon, CrestSymbol_Chevrons, CrestSymbol_Lens, CrestSymbol_Spark, CrestSymbol_Sprout, CrestSymbol_Sparrow, CrestSymbol_Crane] as readonly CrestSymbol[],
     named(name: string | null | undefined): CrestSymbol | undefined {
         return CrestSymbol.all.find(member => member.name === name);
     },
@@ -3374,7 +3406,7 @@ export interface DefaultBrowserReading {
 }
 
 const DefaultBrowserReading_Unchecked: DefaultBrowserReading = Object.freeze({ tag: 0, name: "unchecked", title: "Not checked", symbol: "circle.dotted", tone: null, detail: null });
-const DefaultBrowserReading_IsDefault: DefaultBrowserReading = Object.freeze({ tag: 1, name: "isDefault", title: "Crest", symbol: "checkmark.circle.fill", tone: StatusTone_Success, detail: null });
+const DefaultBrowserReading_IsDefault: DefaultBrowserReading = Object.freeze({ tag: 1, name: "isDefault", title: "Arma", symbol: "checkmark.circle.fill", tone: StatusTone_Success, detail: null });
 const DefaultBrowserReading_AnotherBrowser: DefaultBrowserReading = Object.freeze({ tag: 2, name: "notDefault", title: "Another browser", symbol: "circle", tone: null, detail: null });
 const DefaultBrowserReading_Unregistered: DefaultBrowserReading = Object.freeze({ tag: 3, name: "unregistered", title: "Unavailable", symbol: "exclamationmark.circle", tone: StatusTone_Warning, detail: "Install Crest to make it your default browser." });
 const DefaultBrowserReading_Indeterminate: DefaultBrowserReading = Object.freeze({ tag: 4, name: "unknown", title: "Unavailable", symbol: "exclamationmark.circle", tone: StatusTone_Warning, detail: "The system could not determine the default browser." });
@@ -4574,8 +4606,8 @@ export interface ExportFormat {
     readonly savedMessage: string;
 }
 
-const ExportFormat_BrowserData: ExportFormat = Object.freeze({ tag: 0, name: "browserData", fileName: "Crest Browser Data.json", contentType: "public.json", preparingMessage: "Preparing browser data…", savedMessage: "Browser data exported." });
-const ExportFormat_Bookmarks: ExportFormat = Object.freeze({ tag: 1, name: "bookmarks", fileName: "Crest Bookmarks.html", contentType: "public.html", preparingMessage: "Preparing bookmarks…", savedMessage: "Bookmarks exported." });
+const ExportFormat_BrowserData: ExportFormat = Object.freeze({ tag: 0, name: "browserData", fileName: "Arma Browser Data.json", contentType: "public.json", preparingMessage: "Preparing browser data…", savedMessage: "Browser data exported." });
+const ExportFormat_Bookmarks: ExportFormat = Object.freeze({ tag: 1, name: "bookmarks", fileName: "Arma Bookmarks.html", contentType: "public.html", preparingMessage: "Preparing bookmarks…", savedMessage: "Bookmarks exported." });
 export const ExportFormat = Object.freeze({
     browserData: ExportFormat_BrowserData,
     bookmarks: ExportFormat_Bookmarks,
@@ -5863,6 +5895,7 @@ const PaletteRowKind_PasteAndGo: PaletteRowKind = Object.freeze({ tag: 13, name:
 const PaletteRowKind_Scope: PaletteRowKind = Object.freeze({ tag: 14, name: "scope", symbol: "line.3.horizontal.decrease", action: "Search", label: "Scope", isPrimary: false });
 const PaletteRowKind_Theme: PaletteRowKind = Object.freeze({ tag: 15, name: "theme", symbol: "paintpalette", action: "Apply Theme", label: "Theme", isPrimary: false });
 const PaletteRowKind_Choice: PaletteRowKind = Object.freeze({ tag: 16, name: "choice", symbol: "sparkles", action: "Open", label: "Choice", isPrimary: false });
+const PaletteRowKind_ChoiceStep: PaletteRowKind = Object.freeze({ tag: 17, name: "choiceStep", symbol: "chevron.right", action: "Show", label: "Choice", isPrimary: false });
 export const PaletteRowKind = Object.freeze({
     openAddress: PaletteRowKind_OpenAddress,
     search: PaletteRowKind_Search,
@@ -5881,7 +5914,8 @@ export const PaletteRowKind = Object.freeze({
     scope: PaletteRowKind_Scope,
     theme: PaletteRowKind_Theme,
     choice: PaletteRowKind_Choice,
-    all: [PaletteRowKind_OpenAddress, PaletteRowKind_Search, PaletteRowKind_SearchSuggestion, PaletteRowKind_Tab, PaletteRowKind_PinnedTab, PaletteRowKind_SavedTab, PaletteRowKind_Folder, PaletteRowKind_Command, PaletteRowKind_History, PaletteRowKind_Space, PaletteRowKind_ArchivedTab, PaletteRowKind_SettingsPage, PaletteRowKind_Calculation, PaletteRowKind_PasteAndGo, PaletteRowKind_Scope, PaletteRowKind_Theme, PaletteRowKind_Choice] as readonly PaletteRowKind[],
+    choiceStep: PaletteRowKind_ChoiceStep,
+    all: [PaletteRowKind_OpenAddress, PaletteRowKind_Search, PaletteRowKind_SearchSuggestion, PaletteRowKind_Tab, PaletteRowKind_PinnedTab, PaletteRowKind_SavedTab, PaletteRowKind_Folder, PaletteRowKind_Command, PaletteRowKind_History, PaletteRowKind_Space, PaletteRowKind_ArchivedTab, PaletteRowKind_SettingsPage, PaletteRowKind_Calculation, PaletteRowKind_PasteAndGo, PaletteRowKind_Scope, PaletteRowKind_Theme, PaletteRowKind_Choice, PaletteRowKind_ChoiceStep] as readonly PaletteRowKind[],
     named(name: string | null | undefined): PaletteRowKind | undefined {
         return PaletteRowKind.all.find(member => member.name === name);
     },
@@ -6387,6 +6421,7 @@ const PaletteSection_Engine: PaletteSection = Object.freeze({ tag: 13, name: "en
 const PaletteSection_Developer: PaletteSection = Object.freeze({ tag: 14, name: "developer", title: "Developer", limit: 0, restingLimit: 0, scopedLimit: 30 });
 const PaletteSection_CommandLine: PaletteSection = Object.freeze({ tag: 15, name: "commandLine", title: "Command Line", limit: 0, restingLimit: 0, scopedLimit: 30 });
 const PaletteSection_Update: PaletteSection = Object.freeze({ tag: 16, name: "update", title: "Software Update", limit: 0, restingLimit: 0, scopedLimit: 30 });
+const PaletteSection_Passwords: PaletteSection = Object.freeze({ tag: 17, name: "passwords", title: "Passwords", limit: 0, restingLimit: 0, scopedLimit: 50 });
 export const PaletteSection = Object.freeze({
     intent: PaletteSection_Intent,
     searchSuggestions: PaletteSection_SearchSuggestions,
@@ -6405,7 +6440,8 @@ export const PaletteSection = Object.freeze({
     developer: PaletteSection_Developer,
     commandLine: PaletteSection_CommandLine,
     update: PaletteSection_Update,
-    all: [PaletteSection_Intent, PaletteSection_SearchSuggestions, PaletteSection_RecentTabs, PaletteSection_Tabs, PaletteSection_Actions, PaletteSection_Saved, PaletteSection_History, PaletteSection_TopHit, PaletteSection_Spaces, PaletteSection_Archived, PaletteSection_Results, PaletteSection_Themes, PaletteSection_Extensions, PaletteSection_Engine, PaletteSection_Developer, PaletteSection_CommandLine, PaletteSection_Update] as readonly PaletteSection[],
+    passwords: PaletteSection_Passwords,
+    all: [PaletteSection_Intent, PaletteSection_SearchSuggestions, PaletteSection_RecentTabs, PaletteSection_Tabs, PaletteSection_Actions, PaletteSection_Saved, PaletteSection_History, PaletteSection_TopHit, PaletteSection_Spaces, PaletteSection_Archived, PaletteSection_Results, PaletteSection_Themes, PaletteSection_Extensions, PaletteSection_Engine, PaletteSection_Developer, PaletteSection_CommandLine, PaletteSection_Update, PaletteSection_Passwords] as readonly PaletteSection[],
     named(name: string | null | undefined): PaletteSection | undefined {
         return PaletteSection.all.find(member => member.name === name);
     },
@@ -6434,7 +6470,7 @@ const PaletteSource_Spaces: PaletteSource = Object.freeze({ tag: 5, name: "space
 const PaletteSource_ArchivedTabs: PaletteSource = Object.freeze({ tag: 6, name: "archivedTabs", title: "Archived Tabs", detail: null, section: PaletteSection_Archived, isSection: true, isEnabledByDefault: false, restingSection: null, defaultLimit: 3, isArranged: true });
 const PaletteSource_Suggestions: PaletteSource = Object.freeze({ tag: 7, name: "suggestions", title: "Search Suggestions", detail: null, section: PaletteSection_SearchSuggestions, isSection: true, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: false });
 const PaletteSource_SettingsPages: PaletteSource = Object.freeze({ tag: 8, name: "settingsPages", title: "Settings Pages", detail: "Finds Settings pages by name.", section: PaletteSection_Actions, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: false });
-const PaletteSource_Scopes: PaletteSource = Object.freeze({ tag: 9, name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions, @spaces, @themes, @extensions, @engine, @developer, @cli or @update, then a space or Tab, to show only that kind.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 2, isArranged: false });
+const PaletteSource_Scopes: PaletteSource = Object.freeze({ tag: 9, name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions, @spaces, @themes, @extensions, @engine, @developer, @cli, @update or @passwords, then a space or Tab, to show only that kind.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 2, isArranged: false });
 const PaletteSource_Calculator: PaletteSource = Object.freeze({ tag: 10, name: "calculator", title: "Calculator", detail: "Answers arithmetic such as 24 * 7. Return copies the answer.", section: PaletteSection_TopHit, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 1, isArranged: false });
 const PaletteSource_PasteAndGo: PaletteSource = Object.freeze({ tag: 11, name: "pasteAndGo", title: "Paste and Go", detail: "Offers the address you copied when the palette opens.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: false, restingSection: null, defaultLimit: 2, isArranged: false });
 const PaletteSource_Themes: PaletteSource = Object.freeze({ tag: 12, name: "themes", title: "Themes", detail: null, section: PaletteSection_Themes, isSection: true, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: true });
@@ -6443,6 +6479,7 @@ const PaletteSource_Engine: PaletteSource = Object.freeze({ tag: 14, name: "engi
 const PaletteSource_Developer: PaletteSource = Object.freeze({ tag: 15, name: "developer", title: "Developer Tools", detail: "Type @developer to open the page's developer tools.", section: PaletteSection_Developer, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
 const PaletteSource_CommandLine: PaletteSource = Object.freeze({ tag: 16, name: "commandLine", title: "Command Line", detail: "Type @cli to set up the arma command for your terminal.", section: PaletteSection_CommandLine, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
 const PaletteSource_Update: PaletteSource = Object.freeze({ tag: 17, name: "update", title: "Software Update", detail: "Type @update to check for a new version.", section: PaletteSection_Update, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
+const PaletteSource_Passwords: PaletteSource = Object.freeze({ tag: 18, name: "passwords", title: "Passwords", detail: "Type @passwords to find a saved login and copy or fill it.", section: PaletteSection_Passwords, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
 export const PaletteSource = Object.freeze({
     recentTabs: PaletteSource_RecentTabs,
     openTabs: PaletteSource_OpenTabs,
@@ -6462,7 +6499,8 @@ export const PaletteSource = Object.freeze({
     developer: PaletteSource_Developer,
     commandLine: PaletteSource_CommandLine,
     update: PaletteSource_Update,
-    all: [PaletteSource_RecentTabs, PaletteSource_OpenTabs, PaletteSource_Saved, PaletteSource_History, PaletteSource_Actions, PaletteSource_Spaces, PaletteSource_ArchivedTabs, PaletteSource_Suggestions, PaletteSource_SettingsPages, PaletteSource_Scopes, PaletteSource_Calculator, PaletteSource_PasteAndGo, PaletteSource_Themes, PaletteSource_Extensions, PaletteSource_Engine, PaletteSource_Developer, PaletteSource_CommandLine, PaletteSource_Update] as readonly PaletteSource[],
+    passwords: PaletteSource_Passwords,
+    all: [PaletteSource_RecentTabs, PaletteSource_OpenTabs, PaletteSource_Saved, PaletteSource_History, PaletteSource_Actions, PaletteSource_Spaces, PaletteSource_ArchivedTabs, PaletteSource_Suggestions, PaletteSource_SettingsPages, PaletteSource_Scopes, PaletteSource_Calculator, PaletteSource_PasteAndGo, PaletteSource_Themes, PaletteSource_Extensions, PaletteSource_Engine, PaletteSource_Developer, PaletteSource_CommandLine, PaletteSource_Update, PaletteSource_Passwords] as readonly PaletteSource[],
     named(name: string | null | undefined): PaletteSource | undefined {
         return PaletteSource.all.find(member => member.name === name);
     },
@@ -6489,6 +6527,7 @@ const PaletteScope_Engine: PaletteScope = Object.freeze({ tag: 7, name: "engine"
 const PaletteScope_Developer: PaletteScope = Object.freeze({ tag: 8, name: "developer", keyword: "@developer", title: "Developer", symbol: "hammer", source: PaletteSource_Developer });
 const PaletteScope_CommandLine: PaletteScope = Object.freeze({ tag: 9, name: "cli", keyword: "@cli", title: "Command Line", symbol: "terminal", source: PaletteSource_CommandLine });
 const PaletteScope_Update: PaletteScope = Object.freeze({ tag: 10, name: "update", keyword: "@update", title: "Software Update", symbol: "arrow.down.circle", source: PaletteSource_Update });
+const PaletteScope_Passwords: PaletteScope = Object.freeze({ tag: 11, name: "passwords", keyword: "@passwords", title: "Passwords", symbol: "key", source: PaletteSource_Passwords });
 export const PaletteScope = Object.freeze({
     tabs: PaletteScope_Tabs,
     saved: PaletteScope_Saved,
@@ -6501,7 +6540,8 @@ export const PaletteScope = Object.freeze({
     developer: PaletteScope_Developer,
     commandLine: PaletteScope_CommandLine,
     update: PaletteScope_Update,
-    all: [PaletteScope_Tabs, PaletteScope_Saved, PaletteScope_History, PaletteScope_Actions, PaletteScope_Spaces, PaletteScope_Themes, PaletteScope_Extensions, PaletteScope_Engine, PaletteScope_Developer, PaletteScope_CommandLine, PaletteScope_Update] as readonly PaletteScope[],
+    passwords: PaletteScope_Passwords,
+    all: [PaletteScope_Tabs, PaletteScope_Saved, PaletteScope_History, PaletteScope_Actions, PaletteScope_Spaces, PaletteScope_Themes, PaletteScope_Extensions, PaletteScope_Engine, PaletteScope_Developer, PaletteScope_CommandLine, PaletteScope_Update, PaletteScope_Passwords] as readonly PaletteScope[],
     named(name: string | null | undefined): PaletteScope | undefined {
         return PaletteScope.all.find(member => member.name === name);
     },
@@ -7165,6 +7205,8 @@ const SettingsDestination_Advanced: SettingsDestination = Object.freeze({ tag: 1
 const SettingsDestination_FeatureFlags: SettingsDestination = Object.freeze({ tag: 15, name: "featureFlags", accessibilityIdentifier: "settings-featureFlags", formAccessibilityIdentifier: "settings-form-featureFlags", title: "Feature Flags", navigationTitle: "Feature Flags", subtitle: "Engine experiments", searchTerms: "WebKit Chromium experimental preview testable developer stable runtime flags features", symbol: "flag.2.crossed.fill", color: Object.freeze({ red: 0.9137254901960784, green: 0.3764705882352941, blue: 0.29411764705882354, alpha: 1 }), placement: SettingsSidebarPlacement_Subpage, parent: SettingsDestination_Advanced, requiredCapability: EngineCapability_FeatureFlags });
 const SettingsDestination_About: SettingsDestination = Object.freeze({ tag: 16, name: "about", accessibilityIdentifier: "settings-about", formAccessibilityIdentifier: "settings-form-about", title: "About", navigationTitle: "About", subtitle: "Version, updates, and support", searchTerms: "version build updates changelog what's new feedback Reddit GitHub issues roadmap support community", symbol: "info.circle.fill", color: Object.freeze({ red: 0.3843137254901961, green: 0.6627450980392157, blue: 0.8470588235294118, alpha: 1 }), placement: SettingsSidebarPlacement_Trailing, parent: null, requiredCapability: null });
 const SettingsDestination_MoreCustomization: SettingsDestination = Object.freeze({ tag: 17, name: "moreCustomization", accessibilityIdentifier: "settings-moreCustomization", formAccessibilityIdentifier: "settings-form-moreCustomization", title: "More Customization", navigationTitle: "More Customization", subtitle: "Fills, borders and highlights", searchTerms: "fine tune window border material color dim sidebar hover area stretch pins color borders accent outline selected tab opacity tint glow hover fill address field folder group highlights", symbol: "slider.horizontal.3", color: Object.freeze({ red: 0.9137254901960784, green: 0.3764705882352941, blue: 0.29411764705882354, alpha: 1 }), placement: SettingsSidebarPlacement_Subpage, parent: SettingsDestination_LookAndFeel, requiredCapability: null });
+const SettingsDestination_Themes: SettingsDestination = Object.freeze({ tag: 18, name: "themes", accessibilityIdentifier: "settings-themes", formAccessibilityIdentifier: "settings-form-themes", title: "Themes", navigationTitle: "Themes", subtitle: "Saved themes for Spaces", searchTerms: "themes saved theme new duplicate rename delete import export colors look dark light background image picture tab backing Catppuccin", symbol: "swatchpalette", color: Object.freeze({ red: 0.9490196078431372, green: 0.7568627450980392, blue: 0.3058823529411765, alpha: 1 }), placement: SettingsSidebarPlacement_Leading, parent: null, requiredCapability: null });
+const SettingsDestination_Automation: SettingsDestination = Object.freeze({ tag: 19, name: "automation", accessibilityIdentifier: "settings-automation", formAccessibilityIdentifier: "settings-form-automation", title: "Automation", navigationTitle: "Automation", subtitle: "Testing frameworks", searchTerms: "automation testing frameworks Playwright Puppeteer Selenium WebdriverIO Katalon TestCafe Cypress ChromeDriver DevTools CDP remote debugging port", symbol: "testtube.2", color: Object.freeze({ red: 0.9137254901960784, green: 0.3764705882352941, blue: 0.29411764705882354, alpha: 1 }), placement: SettingsSidebarPlacement_Trailing, parent: null, requiredCapability: null });
 export const SettingsDestination = Object.freeze({
     general: SettingsDestination_General,
     tabs: SettingsDestination_Tabs,
@@ -7184,7 +7226,9 @@ export const SettingsDestination = Object.freeze({
     featureFlags: SettingsDestination_FeatureFlags,
     about: SettingsDestination_About,
     moreCustomization: SettingsDestination_MoreCustomization,
-    all: [SettingsDestination_General, SettingsDestination_Tabs, SettingsDestination_Search, SettingsDestination_LookAndFeel, SettingsDestination_Links, SettingsDestination_Engines, SettingsDestination_Shortcuts, SettingsDestination_Spaces, SettingsDestination_Sync, SettingsDestination_Privacy, SettingsDestination_AdBlocking, SettingsDestination_Passwords, SettingsDestination_Extensions, SettingsDestination_Agents, SettingsDestination_Advanced, SettingsDestination_FeatureFlags, SettingsDestination_About, SettingsDestination_MoreCustomization] as readonly SettingsDestination[],
+    themes: SettingsDestination_Themes,
+    automation: SettingsDestination_Automation,
+    all: [SettingsDestination_General, SettingsDestination_Tabs, SettingsDestination_Search, SettingsDestination_LookAndFeel, SettingsDestination_Links, SettingsDestination_Engines, SettingsDestination_Shortcuts, SettingsDestination_Spaces, SettingsDestination_Sync, SettingsDestination_Privacy, SettingsDestination_AdBlocking, SettingsDestination_Passwords, SettingsDestination_Extensions, SettingsDestination_Agents, SettingsDestination_Advanced, SettingsDestination_FeatureFlags, SettingsDestination_About, SettingsDestination_MoreCustomization, SettingsDestination_Themes, SettingsDestination_Automation] as readonly SettingsDestination[],
     named(name: string | null | undefined): SettingsDestination | undefined {
         return SettingsDestination.all.find(member => member.name === name);
     },
@@ -7205,7 +7249,7 @@ const SettingsFootnote_PeekClicksAndDrags: SettingsFootnote = Object.freeze({ ta
 const SettingsFootnote_PeekClicks: SettingsFootnote = Object.freeze({ tag: 5, name: "peekClicks", text: "Command-click opens a new tab, or Option-click when Command opens Peek." });
 const SettingsFootnote_PeekClicksWithCtrl: SettingsFootnote = Object.freeze({ tag: 6, name: "peekClicksWithCtrl", text: "Ctrl-click opens a new tab, or Alt-click when Ctrl opens Peek." });
 const SettingsFootnote_LinkRoutes: SettingsFootnote = Object.freeze({ tag: 7, name: "linkRoutes", text: "Routes apply to links from other apps. The first matching route wins." });
-const SettingsFootnote_RedditIsPublic: SettingsFootnote = Object.freeze({ tag: 8, name: "redditIsPublic", text: "Reddit is public. Leave out private details." });
+const SettingsFootnote_RedditIsPublic: SettingsFootnote = Object.freeze({ tag: 8, name: "redditIsPublic", text: "GitHub is public. Leave out private details." });
 const SettingsFootnote_DataPortabilityExclusions: SettingsFootnote = Object.freeze({ tag: 9, name: "dataPortabilityExclusions", text: "Exports never include passwords, cookies, website data or extensions." });
 const SettingsFootnote_DefaultSearchPerDevice: SettingsFootnote = Object.freeze({ tag: 10, name: "defaultSearchPerDevice", text: "Each device keeps its own default search. Search suggestions send what you type to the search engine." });
 const SettingsFootnote_DragsPaletteSections: SettingsFootnote = Object.freeze({ tag: 11, name: "dragsPaletteSections", text: "Drag to change the order." });
@@ -7309,7 +7353,7 @@ const SettingsItem_LinkRoutes: SettingsItem = Object.freeze({ tag: 42, name: "li
 const SettingsItem_AppIdentity: SettingsItem = Object.freeze({ tag: 43, name: "appIdentity", title: "Crest Browser", subtitle: null, accessibilityIdentifier: null });
 const SettingsItem_SoftwareUpdates: SettingsItem = Object.freeze({ tag: 44, name: "softwareUpdates", title: "Software updates", subtitle: null, accessibilityIdentifier: null });
 const SettingsItem_ReleaseNotes: SettingsItem = Object.freeze({ tag: 45, name: "releaseNotes", title: "What's New", subtitle: null, accessibilityIdentifier: "about-whats-new-link" });
-const SettingsItem_ShareFeedback: SettingsItem = Object.freeze({ tag: 46, name: "shareFeedback", title: "Share Feedback on r/CrestBrowser", subtitle: null, accessibilityIdentifier: "about-feedback-link" });
+const SettingsItem_ShareFeedback: SettingsItem = Object.freeze({ tag: 46, name: "shareFeedback", title: "Share Feedback on GitHub", subtitle: null, accessibilityIdentifier: "about-feedback-link" });
 const SettingsItem_ReportIssue: SettingsItem = Object.freeze({ tag: 47, name: "reportIssue", title: "Report an Issue", subtitle: null, accessibilityIdentifier: "about-issues-link" });
 const SettingsItem_ViewRoadmap: SettingsItem = Object.freeze({ tag: 48, name: "viewRoadmap", title: "View the Roadmap", subtitle: null, accessibilityIdentifier: "about-roadmap-link" });
 const SettingsItem_RerunOnboarding: SettingsItem = Object.freeze({ tag: 49, name: "rerunOnboarding", title: "Rerun onboarding", subtitle: null, accessibilityIdentifier: null });
@@ -8018,7 +8062,7 @@ export interface SettingsSpaceTab {
     readonly requiredCapability: EngineCapability | null;
 }
 
-const SettingsSpaceTab_Appearance: SettingsSpaceTab = Object.freeze({ tag: 0, name: "appearance", title: "Appearance", searchTerms: "crest studio name icon emblem colors theme banner background sidebar pattern gradient accent", destination: SettingsDestination_Spaces, requiredCapability: null });
+const SettingsSpaceTab_Appearance: SettingsSpaceTab = Object.freeze({ tag: 0, name: "appearance", title: "Appearance", searchTerms: "crest studio name icon emblem colors theme banner background image picture tab backing sidebar pattern gradient accent", destination: SettingsDestination_Spaces, requiredCapability: null });
 const SettingsSpaceTab_Browsing: SettingsSpaceTab = Object.freeze({ tag: 1, name: "browsing", title: "Browsing", searchTerms: "search engine suggestions archive tabs cleanup downloads folder save location delete Space", destination: null, requiredCapability: null });
 const SettingsSpaceTab_Privacy: SettingsSpaceTab = Object.freeze({ tag: 2, name: "privacy", title: "Privacy", searchTerms: "privacy lock Touch ID password private history retention archive downloads records content blocking ads trackers site permissions camera microphone location notifications", destination: null, requiredCapability: null });
 const SettingsSpaceTab_Extensions: SettingsSpaceTab = Object.freeze({ tag: 3, name: "extensions", title: "Extensions", searchTerms: "extensions add-ons Chrome Web Store install remove", destination: SettingsDestination_Extensions, requiredCapability: EngineCapability_Extensions });
@@ -9083,6 +9127,7 @@ const SpaceHouse_Iron: SpaceHouse = Object.freeze({ tag: 11, name: "iron", title
 const SpaceHouse_River: SpaceHouse = Object.freeze({ tag: 12, name: "river", title: "River", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.33, blue: 0.579, alpha: 1 }), Object.freeze({ red: 0.859, green: 0.921, blue: 0.952, alpha: 1 }), Object.freeze({ red: 0.149, green: 0.446, blue: 0.716, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Banner, fieldDivision: CrestFieldDivision_Barry, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Fish, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.2, divisionCount: 6, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.51, blue: 0.61, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: "CrestRiver" });
 const SpaceHouse_Sun: SpaceHouse = Object.freeze({ tag: 13, name: "sun", title: "Sun", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.655, green: 0.227, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.975, green: 0.83, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.789, green: 0.349, blue: 0.231, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.45, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Sunburst, symbol: CrestSymbol_Sun, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.751, green: 0.392, blue: 0.124, alpha: 1 }), Object.freeze({ red: 0.792, green: 0.533, blue: 0.245, alpha: 1 })]) }), kind: null, angle: 160 })]) }), dress: null }), appIconName: "CrestSun" });
 const SpaceHouse_Vigil: SpaceHouse = Object.freeze({ tag: 14, name: "vigil", title: "Vigil", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.091, green: 0.095, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.894, green: 0.868, blue: 0.814, alpha: 1 }), Object.freeze({ red: 0.184, green: 0.189, blue: 0.202, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.3, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Seal, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleRing, symbol: CrestSymbol_Raven, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.45, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.9, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }), appIconName: "CrestVigil" });
+const SpaceHouse_Arma: SpaceHouse = Object.freeze({ tag: 15, name: "arma", title: "Arma", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }), Object.freeze({ red: 0.725, green: 0.608, blue: 0.376, alpha: 1 }), Object.freeze({ red: 0.843, green: 0.216, blue: 0.263, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Flag, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_Pale, trim: CrestTrim_Laurel, symbol: CrestSymbol_Sparrow, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 0, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.2, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.15, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }), appIconName: null });
 export const SpaceHouse = Object.freeze({
     crest: SpaceHouse_Crest,
     moon: SpaceHouse_Moon,
@@ -9099,7 +9144,8 @@ export const SpaceHouse = Object.freeze({
     river: SpaceHouse_River,
     sun: SpaceHouse_Sun,
     vigil: SpaceHouse_Vigil,
-    all: [SpaceHouse_Crest, SpaceHouse_Moon, SpaceHouse_Summit, SpaceHouse_Lens, SpaceHouse_Spark, SpaceHouse_Grove, SpaceHouse_Winter, SpaceHouse_Lion, SpaceHouse_Storm, SpaceHouse_Dragon, SpaceHouse_Meadow, SpaceHouse_Iron, SpaceHouse_River, SpaceHouse_Sun, SpaceHouse_Vigil] as readonly SpaceHouse[],
+    arma: SpaceHouse_Arma,
+    all: [SpaceHouse_Crest, SpaceHouse_Moon, SpaceHouse_Summit, SpaceHouse_Lens, SpaceHouse_Spark, SpaceHouse_Grove, SpaceHouse_Winter, SpaceHouse_Lion, SpaceHouse_Storm, SpaceHouse_Dragon, SpaceHouse_Meadow, SpaceHouse_Iron, SpaceHouse_River, SpaceHouse_Sun, SpaceHouse_Vigil, SpaceHouse_Arma] as readonly SpaceHouse[],
     named(name: string | null | undefined): SpaceHouse | undefined {
         return SpaceHouse.all.find(member => member.name === name);
     },
@@ -9606,9 +9652,9 @@ export interface SupportLink {
     readonly url: string;
 }
 
-const SupportLink_Feedback: SupportLink = Object.freeze({ tag: 0, name: "feedback", url: "https://www.reddit.com/r/CrestBrowser" });
-const SupportLink_Issues: SupportLink = Object.freeze({ tag: 1, name: "issues", url: "https://github.com/crest-browser/Crest/issues/new/choose" });
-const SupportLink_Roadmap: SupportLink = Object.freeze({ tag: 2, name: "roadmap", url: "https://github.com/orgs/crest-browser/projects/1" });
+const SupportLink_Feedback: SupportLink = Object.freeze({ tag: 0, name: "feedback", url: "https://github.com/devops-senpai/Arma/issues" });
+const SupportLink_Issues: SupportLink = Object.freeze({ tag: 1, name: "issues", url: "https://github.com/devops-senpai/Arma/issues/new/choose" });
+const SupportLink_Roadmap: SupportLink = Object.freeze({ tag: 2, name: "roadmap", url: "https://github.com/devops-senpai/Arma/issues" });
 export const SupportLink = Object.freeze({
     feedback: SupportLink_Feedback,
     issues: SupportLink_Issues,
@@ -10135,6 +10181,15 @@ const Tincture_SparkTwilight: Tincture = Object.freeze({ tag: 73, name: "sparkTw
 const Tincture_SparkMulberry: Tincture = Object.freeze({ tag: 74, name: "sparkMulberry", title: "Mulberry", color: Object.freeze({ red: 0.349, green: 0.188, blue: 0.31, alpha: 1 }) });
 const Tincture_GroveDeep: Tincture = Object.freeze({ tag: 75, name: "groveDeep", title: "Deep Forest", color: Object.freeze({ red: 0.118, green: 0.169, blue: 0.133, alpha: 1 }) });
 const Tincture_GroveMoss: Tincture = Object.freeze({ tag: 76, name: "groveMoss", title: "Grove Moss", color: Object.freeze({ red: 0.243, green: 0.361, blue: 0.263, alpha: 1 }) });
+const Tincture_ArmaNavy: Tincture = Object.freeze({ tag: 77, name: "armaNavy", title: "Arma Navy", color: Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }) });
+const Tincture_ArmaRed: Tincture = Object.freeze({ tag: 78, name: "armaRed", title: "Arma Red", color: Object.freeze({ red: 0.843, green: 0.216, blue: 0.263, alpha: 1 }) });
+const Tincture_ArmaGold: Tincture = Object.freeze({ tag: 79, name: "armaGold", title: "Arma Gold", color: Object.freeze({ red: 0.725, green: 0.608, blue: 0.376, alpha: 1 }) });
+const Tincture_ArmaWhite: Tincture = Object.freeze({ tag: 80, name: "armaWhite", title: "Arma White", color: Object.freeze({ red: 0.97, green: 0.97, blue: 0.96, alpha: 1 }) });
+const Tincture_ArmaGrey: Tincture = Object.freeze({ tag: 81, name: "armaGrey", title: "Arma Grey", color: Object.freeze({ red: 0.286, green: 0.302, blue: 0.392, alpha: 1 }) });
+const Tincture_MacchiatoBase: Tincture = Object.freeze({ tag: 82, name: "macchiatoBase", title: "Macchiato Base", color: Object.freeze({ red: 0.141, green: 0.153, blue: 0.227, alpha: 1 }) });
+const Tincture_MacchiatoMauve: Tincture = Object.freeze({ tag: 83, name: "macchiatoMauve", title: "Macchiato Mauve", color: Object.freeze({ red: 0.776, green: 0.627, blue: 0.965, alpha: 1 }) });
+const Tincture_MacchiatoLavender: Tincture = Object.freeze({ tag: 84, name: "macchiatoLavender", title: "Macchiato Lavender", color: Object.freeze({ red: 0.718, green: 0.741, blue: 0.973, alpha: 1 }) });
+const Tincture_MacchiatoText: Tincture = Object.freeze({ tag: 85, name: "macchiatoText", title: "Macchiato Text", color: Object.freeze({ red: 0.792, green: 0.827, blue: 0.961, alpha: 1 }) });
 export const Tincture = Object.freeze({
     ink: Tincture_Ink,
     indigo: Tincture_Indigo,
@@ -10213,7 +10268,16 @@ export const Tincture = Object.freeze({
     sparkMulberry: Tincture_SparkMulberry,
     groveDeep: Tincture_GroveDeep,
     groveMoss: Tincture_GroveMoss,
-    all: [Tincture_Ink, Tincture_Indigo, Tincture_Ocean, Tincture_Sky, Tincture_Teal, Tincture_Sage, Tincture_Gold, Tincture_Ember, Tincture_Rose, Tincture_Sand, Tincture_WinterSlate, Tincture_WinterSteel, Tincture_WinterIce, Tincture_LionOxblood, Tincture_LionCrimson, Tincture_LionGold, Tincture_StormMidnight, Tincture_StormGunmetal, Tincture_StormBrass, Tincture_DragonChar, Tincture_DragonBlood, Tincture_DragonScarlet, Tincture_MeadowForest, Tincture_MeadowMoss, Tincture_MeadowWheat, Tincture_IronBlack, Tincture_IronPewter, Tincture_IronPatina, Tincture_RiverNavy, Tincture_RiverLapis, Tincture_RiverRust, Tincture_SunUmber, Tincture_SunTerracotta, Tincture_SunDune, Tincture_VigilOnyx, Tincture_VigilCharcoal, Tincture_VigilAsh, Tincture_WinterArgent, Tincture_WinterWolf, Tincture_LionGules, Tincture_LionOr, Tincture_StormOr, Tincture_StormSable, Tincture_DragonSable, Tincture_DragonFire, Tincture_MeadowVert, Tincture_MeadowRose, Tincture_IronOr, Tincture_RiverAzure, Tincture_RiverGules, Tincture_RiverArgent, Tincture_SunTenne, Tincture_SunGules, Tincture_SunOr, Tincture_VigilBone, Tincture_NeutralSmoke, Tincture_NeutralGray, Tincture_DragonFlame, Tincture_StormSlate, Tincture_DragonCinder, Tincture_IronTide, Tincture_CrestInk, Tincture_CrestDusk, Tincture_CrestSky, Tincture_CrestButter, Tincture_CrestCoral, Tincture_CrestCream, Tincture_CrestSage, Tincture_MoonNight, Tincture_MoonTide, Tincture_SummitButter, Tincture_LensMist, Tincture_LensFern, Tincture_SparkTwilight, Tincture_SparkMulberry, Tincture_GroveDeep, Tincture_GroveMoss] as readonly Tincture[],
+    armaNavy: Tincture_ArmaNavy,
+    armaRed: Tincture_ArmaRed,
+    armaGold: Tincture_ArmaGold,
+    armaWhite: Tincture_ArmaWhite,
+    armaGrey: Tincture_ArmaGrey,
+    macchiatoBase: Tincture_MacchiatoBase,
+    macchiatoMauve: Tincture_MacchiatoMauve,
+    macchiatoLavender: Tincture_MacchiatoLavender,
+    macchiatoText: Tincture_MacchiatoText,
+    all: [Tincture_Ink, Tincture_Indigo, Tincture_Ocean, Tincture_Sky, Tincture_Teal, Tincture_Sage, Tincture_Gold, Tincture_Ember, Tincture_Rose, Tincture_Sand, Tincture_WinterSlate, Tincture_WinterSteel, Tincture_WinterIce, Tincture_LionOxblood, Tincture_LionCrimson, Tincture_LionGold, Tincture_StormMidnight, Tincture_StormGunmetal, Tincture_StormBrass, Tincture_DragonChar, Tincture_DragonBlood, Tincture_DragonScarlet, Tincture_MeadowForest, Tincture_MeadowMoss, Tincture_MeadowWheat, Tincture_IronBlack, Tincture_IronPewter, Tincture_IronPatina, Tincture_RiverNavy, Tincture_RiverLapis, Tincture_RiverRust, Tincture_SunUmber, Tincture_SunTerracotta, Tincture_SunDune, Tincture_VigilOnyx, Tincture_VigilCharcoal, Tincture_VigilAsh, Tincture_WinterArgent, Tincture_WinterWolf, Tincture_LionGules, Tincture_LionOr, Tincture_StormOr, Tincture_StormSable, Tincture_DragonSable, Tincture_DragonFire, Tincture_MeadowVert, Tincture_MeadowRose, Tincture_IronOr, Tincture_RiverAzure, Tincture_RiverGules, Tincture_RiverArgent, Tincture_SunTenne, Tincture_SunGules, Tincture_SunOr, Tincture_VigilBone, Tincture_NeutralSmoke, Tincture_NeutralGray, Tincture_DragonFlame, Tincture_StormSlate, Tincture_DragonCinder, Tincture_IronTide, Tincture_CrestInk, Tincture_CrestDusk, Tincture_CrestSky, Tincture_CrestButter, Tincture_CrestCoral, Tincture_CrestCream, Tincture_CrestSage, Tincture_MoonNight, Tincture_MoonTide, Tincture_SummitButter, Tincture_LensMist, Tincture_LensFern, Tincture_SparkTwilight, Tincture_SparkMulberry, Tincture_GroveDeep, Tincture_GroveMoss, Tincture_ArmaNavy, Tincture_ArmaRed, Tincture_ArmaGold, Tincture_ArmaWhite, Tincture_ArmaGrey, Tincture_MacchiatoBase, Tincture_MacchiatoMauve, Tincture_MacchiatoLavender, Tincture_MacchiatoText] as readonly Tincture[],
     named(name: string | null | undefined): Tincture | undefined {
         return Tincture.all.find(member => member.name === name);
     },
@@ -11408,7 +11472,7 @@ export interface AppPreferences {
     readonly floatsMutedVideo: boolean;
 }
 export const AppPreferencesStatics = Object.freeze({
-    default: Object.freeze({ startup: StartupBehavior_ShowStartPage, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false }),
+    default: Object.freeze({ startup: StartupBehavior_LastActiveTab, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ReturnToSavedUrl, savedTabClose: SavedTabClosePolicy_ReturnToSavedUrl, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Passwords, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false }),
 });
 
 export interface AppPreferencesChanged {
@@ -13496,6 +13560,19 @@ export interface CredentialAccessAnswer {
     readonly vaults: readonly string[];
 }
 
+export interface CredentialAuthenticationCheck {
+    readonly $kind: "CredentialAuthenticationCheck";
+    readonly authentication: CredentialAuthentication;
+    readonly secondsSinceLastAuthenticated: number | null;
+}
+export function CredentialAuthenticationCheck(fields: Omit<CredentialAuthenticationCheck, "$kind">): CredentialAuthenticationCheck {
+    return { $kind: "CredentialAuthenticationCheck", ...fields };
+}
+
+export interface CredentialAuthenticationDecision {
+    readonly asks: boolean;
+}
+
 export interface CredentialCapture {
     readonly $kind: "CredentialCapture";
     readonly facts: CredentialFormFacts;
@@ -13636,9 +13713,16 @@ export interface CredentialPreferences {
     readonly syncsCrestPasswordsWithICloud: boolean;
     readonly alsoOffersSaveToSystemPasswords: boolean;
     readonly neverSavedSites: readonly CredentialOrigin[];
+    readonly authentication: CredentialAuthentication;
+    readonly savePromptSeconds: number;
+    readonly suggestsInPrivateWindows: boolean;
+    readonly allowsCommandLine: boolean;
 }
 export const CredentialPreferencesStatics = Object.freeze({
     maximumNeverSavedSites: 1000,
+    defaultSavePromptSeconds: 10,
+    minimumSavePromptSeconds: 3,
+    maximumSavePromptSeconds: 60,
 });
 
 export interface CredentialRecord {
@@ -13723,6 +13807,14 @@ export interface CredentialStoredComparison {
     readonly passwordMatches: boolean;
 }
 
+export interface CredentialSubdomainReach {
+    readonly $kind: "CredentialSubdomainReach";
+    readonly origin: CredentialOrigin;
+}
+export function CredentialSubdomainReach(fields: Omit<CredentialSubdomainReach, "$kind">): CredentialSubdomainReach {
+    return { $kind: "CredentialSubdomainReach", ...fields };
+}
+
 export interface CredentialUsernameHint {
     readonly origin: CredentialOrigin;
     readonly topLevelOrigin: CredentialOrigin;
@@ -13733,6 +13825,7 @@ export interface CredentialsFillingPage {
     readonly $kind: "CredentialsFillingPage";
     readonly page: CredentialOrigin;
     readonly saved: readonly CredentialOrigin[];
+    readonly reachingSubdomains: readonly number[] | null;
 }
 export function CredentialsFillingPage(fields: Omit<CredentialsFillingPage, "$kind">): CredentialsFillingPage {
     return { $kind: "CredentialsFillingPage", ...fields };
@@ -19042,7 +19135,7 @@ export interface PalettePreferences {
 export const PalettePreferencesStatics = Object.freeze({
     maximumLimit: 50,
     offeredLimits: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20]),
-    default: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }),
+    default: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Passwords, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }),
 });
 
 export interface PaletteProviderChip {
@@ -19294,6 +19387,19 @@ export function PasskeyAccess(fields: Omit<PasskeyAccess, "$kind">): PasskeyAcce
 export interface PasskeyAccessVerdict {
     readonly status: PasskeyAccessStatus;
 }
+
+export interface PasswordGeneration {
+    readonly length: number;
+    readonly lowercase: boolean;
+    readonly uppercase: boolean;
+    readonly numbers: boolean;
+    readonly symbols: boolean;
+}
+export const PasswordGenerationStatics = Object.freeze({
+    defaultLength: 20,
+    minimumLength: 8,
+    maximumLength: 64,
+});
 
 export interface PasswordHealth {
     readonly $kind: "PasswordHealth";
@@ -22098,6 +22204,7 @@ export interface SetupDraftSpace {
     readonly isNew: boolean;
     readonly customization: SpaceCustomization;
     readonly primaryId: string | null;
+    readonly folderId: string | null;
     readonly shownName: string;
     readonly paint: SpacePaint;
 }
@@ -22692,10 +22799,19 @@ export function SidebarSpaceTile(fields: Omit<SidebarSpaceTile, "$kind">): Sideb
     return { $kind: "SidebarSpaceTile", ...fields };
 }
 
+export interface SidebarSplitCard {
+    readonly $kind: "SidebarSplitCard";
+    readonly tabId: string;
+}
+export function SidebarSplitCard(fields: Omit<SidebarSplitCard, "$kind">): SidebarSplitCard {
+    return { $kind: "SidebarSplitCard", ...fields };
+}
+
 export interface SidebarSplitSlot {
     readonly $kind: "SidebarSplitSlot";
     readonly targetTabId: string;
     readonly index: number;
+    readonly shape: SplitShape | null;
 }
 export function SidebarSplitSlot(fields: Omit<SidebarSplitSlot, "$kind">): SidebarSplitSlot {
     return { $kind: "SidebarSplitSlot", ...fields };
@@ -23852,6 +23968,7 @@ export interface StrongPassword {
     readonly $kind: "StrongPassword";
     readonly requirements: PasswordRequirements;
     readonly style: PasswordStyle;
+    readonly generation: PasswordGeneration | null;
 }
 export function StrongPassword(fields: Omit<StrongPassword, "$kind">): StrongPassword {
     return { $kind: "StrongPassword", ...fields };
@@ -23869,6 +23986,18 @@ export interface StrongPasswordRecipe {
     readonly siteSymbols: string | null;
     readonly hasRandomAlternative: boolean;
 }
+
+export interface SubdomainsOfPublicSuffix {
+    readonly $kind: "SubdomainsOfPublicSuffix";
+    readonly host: string;
+}
+export function SubdomainsOfPublicSuffix(fields: Omit<SubdomainsOfPublicSuffix, "$kind">): SubdomainsOfPublicSuffix {
+    return { $kind: "SubdomainsOfPublicSuffix", ...fields };
+}
+/** The English texts of a `SubdomainsOfPublicSuffix`; `%lld` stands for the field each names. */
+export const SubdomainsOfPublicSuffixTexts = Object.freeze({
+    message: Object.freeze({ text: "This website's subdomains belong to different owners, so they can't be included." }),
+});
 
 export interface SwapSplitMembers {
     readonly $kind: "SwapSplitMembers";
@@ -26047,6 +26176,7 @@ export type Rejection =
     | StorageRestoreInterrupted
     | StorageUnreadable
     | StoredSessionClosed
+    | SubdomainsOfPublicSuffix
     | SyncStagingRefused
     | TabAlreadyExists
     | TabAlreadyHasPage
@@ -26147,6 +26277,7 @@ export function messageOfRejection(value: Rejection): string | null {
         case "SpaceProfileChanged": return "That Space is no longer available.";
         case "SplitLimitReached": return "Split View needs 2 to %lld tabs. Select fewer tabs or use a smaller split.".replace("%lld", value.limit.toLocaleString());
         case "SplitNeedsTwoTabs": return "Split View needs 2 to %lld tabs. Select at least 2 tabs to make a split.".replace("%lld", value.limit.toLocaleString());
+        case "SubdomainsOfPublicSuffix": return "This website's subdomains belong to different owners, so they can't be included.";
         case "UnknownAgentSession": return "This agent is no longer connected to Crest.";
         case "UnknownCloudMerge": return "Crest lost track of an iCloud download it was applying.";
         case "UnknownExtension": return "That extension is no longer installed.";
@@ -26328,6 +26459,7 @@ export interface RejectionResponder<TContext = void, TResult = void> {
     storageRestoreInterrupted?(value: StorageRestoreInterrupted, context: TContext): TResult | undefined;
     storageUnreadable?(value: StorageUnreadable, context: TContext): TResult | undefined;
     storedSessionClosed?(value: StoredSessionClosed, context: TContext): TResult | undefined;
+    subdomainsOfPublicSuffix?(value: SubdomainsOfPublicSuffix, context: TContext): TResult | undefined;
     syncStagingRefused?(value: SyncStagingRefused, context: TContext): TResult | undefined;
     tabAlreadyExists?(value: TabAlreadyExists, context: TContext): TResult | undefined;
     tabAlreadyHasPage?(value: TabAlreadyHasPage, context: TContext): TResult | undefined;
@@ -26534,6 +26666,7 @@ export abstract class RejectionResponder<TContext = void, TResult = void> {
             case "StorageRestoreInterrupted": return this.storageRestoreInterrupted?.(value, context);
             case "StorageUnreadable": return this.storageUnreadable?.(value, context);
             case "StoredSessionClosed": return this.storedSessionClosed?.(value, context);
+            case "SubdomainsOfPublicSuffix": return this.subdomainsOfPublicSuffix?.(value, context);
             case "SyncStagingRefused": return this.syncStagingRefused?.(value, context);
             case "TabAlreadyExists": return this.tabAlreadyExists?.(value, context);
             case "TabAlreadyHasPage": return this.tabAlreadyHasPage?.(value, context);
@@ -26604,6 +26737,7 @@ export type Query =
     | ContentRuleListSource
     | ContentRuleLists
     | CredentialAccess
+    | CredentialAuthenticationCheck
     | CredentialCapture
     | CredentialExport
     | CredentialFill
@@ -26611,6 +26745,7 @@ export type Query =
     | CredentialSave
     | CredentialSaveCheck
     | CredentialSaveMatch
+    | CredentialSubdomainReach
     | CredentialsFillingPage
     | CredentialsToRespell
     | DefaultBrowserPresentation
@@ -26787,6 +26922,7 @@ export interface QueryAnswers {
     ContentRuleListSource: ContentRuleList;
     ContentRuleLists: ContentRuleListSet;
     CredentialAccess: CredentialAccessAnswer;
+    CredentialAuthenticationCheck: CredentialAuthenticationDecision;
     CredentialCapture: CredentialCaptureDecision;
     CredentialExport: CredentialExportFile;
     CredentialFill: CredentialFillDecision;
@@ -26794,6 +26930,7 @@ export interface QueryAnswers {
     CredentialSave: CredentialSavePlan;
     CredentialSaveCheck: CredentialSaveVerdict;
     CredentialSaveMatch: CredentialChoice;
+    CredentialSubdomainReach: CredentialFillDecision;
     CredentialsFillingPage: CredentialFills;
     CredentialsToRespell: CredentialRespellings;
     DefaultBrowserPresentation: DefaultBrowserDisplay;
@@ -26974,6 +27111,7 @@ const queryRefreshedBy: Readonly<Record<Query["$kind"], Readonly<Partial<Record<
     ContentRuleListSource: null,
     ContentRuleLists: null,
     CredentialAccess: null,
+    CredentialAuthenticationCheck: null,
     CredentialCapture: null,
     CredentialExport: null,
     CredentialFill: null,
@@ -26981,6 +27119,7 @@ const queryRefreshedBy: Readonly<Record<Query["$kind"], Readonly<Partial<Record<
     CredentialSave: null,
     CredentialSaveCheck: null,
     CredentialSaveMatch: null,
+    CredentialSubdomainReach: null,
     CredentialsFillingPage: null,
     CredentialsToRespell: null,
     DefaultBrowserPresentation: noQueryRefreshChanges,
@@ -28425,6 +28564,7 @@ export function visitShortcutAssignment<T>(value: ShortcutAssignment, visitor: S
 export type SidebarLandingPlace =
     | SidebarListGap
     | SidebarSpaceTile
+    | SidebarSplitCard
     | SidebarSplitSlot
     | SidebarTabCentre;
 
@@ -29999,39 +30139,40 @@ export function readRejection(reader: WireReader): Rejection {
         case 165: return readStorageRestoreInterrupted(reader);
         case 166: return readStorageUnreadable(reader);
         case 167: return readStoredSessionClosed(reader);
-        case 168: return readSyncStagingRefused(reader);
-        case 169: return readTabAlreadyExists(reader);
-        case 170: return readTabAlreadyHasPage(reader);
-        case 171: return readTabCannotBeTidied(reader);
-        case 172: return readTabLimitReached(reader);
-        case 173: return readTidyTopicNeedsTwoTabs(reader);
-        case 174: return readTransientAlreadyCompleted(reader);
-        case 175: return readTranslationRuleLimitReached(reader);
-        case 176: return readUnknownAgentSession(reader);
-        case 177: return readUnknownArchivedTab(reader);
-        case 178: return readUnknownCloudMerge(reader);
-        case 179: return readUnknownExtension(reader);
-        case 180: return readUnknownFolder(reader);
-        case 181: return readUnknownLinkRoute(reader);
-        case 182: return readUnknownPage(reader);
-        case 183: return readUnknownPrompt(reader);
-        case 184: return readUnknownSearchEngine(reader);
-        case 185: return readUnknownSearchOption(reader);
-        case 186: return readUnknownSpace(reader);
-        case 187: return readUnknownSplitGroup(reader);
-        case 188: return readUnknownTab(reader);
-        case 189: return readUnknownWorkspace(reader);
-        case 190: return readUnpreparedImport(reader);
-        case 191: return readUnregisteredEngine(reader);
-        case 192: return readUnrelatedWorkspaces(reader);
-        case 193: return readUnsavedWorkspace(reader);
-        case 194: return readUnsuitableDefaultSearch(reader);
-        case 195: return readUnsupportedAddress(reader);
-        case 196: return readUnsupportedArchiveVersion(reader);
-        case 197: return readWebPagesOnly(reader);
-        case 198: return readWindowNotOpen(reader);
-        case 199: return readWorkspaceBusy(reader);
-        case 200: return readWrongDeletionOperation(reader);
+        case 168: return readSubdomainsOfPublicSuffix(reader);
+        case 169: return readSyncStagingRefused(reader);
+        case 170: return readTabAlreadyExists(reader);
+        case 171: return readTabAlreadyHasPage(reader);
+        case 172: return readTabCannotBeTidied(reader);
+        case 173: return readTabLimitReached(reader);
+        case 174: return readTidyTopicNeedsTwoTabs(reader);
+        case 175: return readTransientAlreadyCompleted(reader);
+        case 176: return readTranslationRuleLimitReached(reader);
+        case 177: return readUnknownAgentSession(reader);
+        case 178: return readUnknownArchivedTab(reader);
+        case 179: return readUnknownCloudMerge(reader);
+        case 180: return readUnknownExtension(reader);
+        case 181: return readUnknownFolder(reader);
+        case 182: return readUnknownLinkRoute(reader);
+        case 183: return readUnknownPage(reader);
+        case 184: return readUnknownPrompt(reader);
+        case 185: return readUnknownSearchEngine(reader);
+        case 186: return readUnknownSearchOption(reader);
+        case 187: return readUnknownSpace(reader);
+        case 188: return readUnknownSplitGroup(reader);
+        case 189: return readUnknownTab(reader);
+        case 190: return readUnknownWorkspace(reader);
+        case 191: return readUnpreparedImport(reader);
+        case 192: return readUnregisteredEngine(reader);
+        case 193: return readUnrelatedWorkspaces(reader);
+        case 194: return readUnsavedWorkspace(reader);
+        case 195: return readUnsuitableDefaultSearch(reader);
+        case 196: return readUnsupportedAddress(reader);
+        case 197: return readUnsupportedArchiveVersion(reader);
+        case 198: return readWebPagesOnly(reader);
+        case 199: return readWindowNotOpen(reader);
+        case 200: return readWorkspaceBusy(reader);
+        case 201: return readWrongDeletionOperation(reader);
         default: throw new Error(`Unknown Rejection tag ${tag}.`);
     }
 }
@@ -30206,39 +30347,40 @@ export function writeRejection(writer: WireWriter, value: Rejection): void {
         case "StorageRestoreInterrupted": writer.writeTag(165); writeStorageRestoreInterrupted(writer, value); break;
         case "StorageUnreadable": writer.writeTag(166); writeStorageUnreadable(writer, value); break;
         case "StoredSessionClosed": writer.writeTag(167); writeStoredSessionClosed(writer, value); break;
-        case "SyncStagingRefused": writer.writeTag(168); writeSyncStagingRefused(writer, value); break;
-        case "TabAlreadyExists": writer.writeTag(169); writeTabAlreadyExists(writer, value); break;
-        case "TabAlreadyHasPage": writer.writeTag(170); writeTabAlreadyHasPage(writer, value); break;
-        case "TabCannotBeTidied": writer.writeTag(171); writeTabCannotBeTidied(writer, value); break;
-        case "TabLimitReached": writer.writeTag(172); writeTabLimitReached(writer, value); break;
-        case "TidyTopicNeedsTwoTabs": writer.writeTag(173); writeTidyTopicNeedsTwoTabs(writer, value); break;
-        case "TransientAlreadyCompleted": writer.writeTag(174); writeTransientAlreadyCompleted(writer, value); break;
-        case "TranslationRuleLimitReached": writer.writeTag(175); writeTranslationRuleLimitReached(writer, value); break;
-        case "UnknownAgentSession": writer.writeTag(176); writeUnknownAgentSession(writer, value); break;
-        case "UnknownArchivedTab": writer.writeTag(177); writeUnknownArchivedTab(writer, value); break;
-        case "UnknownCloudMerge": writer.writeTag(178); writeUnknownCloudMerge(writer, value); break;
-        case "UnknownExtension": writer.writeTag(179); writeUnknownExtension(writer, value); break;
-        case "UnknownFolder": writer.writeTag(180); writeUnknownFolder(writer, value); break;
-        case "UnknownLinkRoute": writer.writeTag(181); writeUnknownLinkRoute(writer, value); break;
-        case "UnknownPage": writer.writeTag(182); writeUnknownPage(writer, value); break;
-        case "UnknownPrompt": writer.writeTag(183); writeUnknownPrompt(writer, value); break;
-        case "UnknownSearchEngine": writer.writeTag(184); writeUnknownSearchEngine(writer, value); break;
-        case "UnknownSearchOption": writer.writeTag(185); writeUnknownSearchOption(writer, value); break;
-        case "UnknownSpace": writer.writeTag(186); writeUnknownSpace(writer, value); break;
-        case "UnknownSplitGroup": writer.writeTag(187); writeUnknownSplitGroup(writer, value); break;
-        case "UnknownTab": writer.writeTag(188); writeUnknownTab(writer, value); break;
-        case "UnknownWorkspace": writer.writeTag(189); writeUnknownWorkspace(writer, value); break;
-        case "UnpreparedImport": writer.writeTag(190); writeUnpreparedImport(writer, value); break;
-        case "UnregisteredEngine": writer.writeTag(191); writeUnregisteredEngine(writer, value); break;
-        case "UnrelatedWorkspaces": writer.writeTag(192); writeUnrelatedWorkspaces(writer, value); break;
-        case "UnsavedWorkspace": writer.writeTag(193); writeUnsavedWorkspace(writer, value); break;
-        case "UnsuitableDefaultSearch": writer.writeTag(194); writeUnsuitableDefaultSearch(writer, value); break;
-        case "UnsupportedAddress": writer.writeTag(195); writeUnsupportedAddress(writer, value); break;
-        case "UnsupportedArchiveVersion": writer.writeTag(196); writeUnsupportedArchiveVersion(writer, value); break;
-        case "WebPagesOnly": writer.writeTag(197); writeWebPagesOnly(writer, value); break;
-        case "WindowNotOpen": writer.writeTag(198); writeWindowNotOpen(writer, value); break;
-        case "WorkspaceBusy": writer.writeTag(199); writeWorkspaceBusy(writer, value); break;
-        case "WrongDeletionOperation": writer.writeTag(200); writeWrongDeletionOperation(writer, value); break;
+        case "SubdomainsOfPublicSuffix": writer.writeTag(168); writeSubdomainsOfPublicSuffix(writer, value); break;
+        case "SyncStagingRefused": writer.writeTag(169); writeSyncStagingRefused(writer, value); break;
+        case "TabAlreadyExists": writer.writeTag(170); writeTabAlreadyExists(writer, value); break;
+        case "TabAlreadyHasPage": writer.writeTag(171); writeTabAlreadyHasPage(writer, value); break;
+        case "TabCannotBeTidied": writer.writeTag(172); writeTabCannotBeTidied(writer, value); break;
+        case "TabLimitReached": writer.writeTag(173); writeTabLimitReached(writer, value); break;
+        case "TidyTopicNeedsTwoTabs": writer.writeTag(174); writeTidyTopicNeedsTwoTabs(writer, value); break;
+        case "TransientAlreadyCompleted": writer.writeTag(175); writeTransientAlreadyCompleted(writer, value); break;
+        case "TranslationRuleLimitReached": writer.writeTag(176); writeTranslationRuleLimitReached(writer, value); break;
+        case "UnknownAgentSession": writer.writeTag(177); writeUnknownAgentSession(writer, value); break;
+        case "UnknownArchivedTab": writer.writeTag(178); writeUnknownArchivedTab(writer, value); break;
+        case "UnknownCloudMerge": writer.writeTag(179); writeUnknownCloudMerge(writer, value); break;
+        case "UnknownExtension": writer.writeTag(180); writeUnknownExtension(writer, value); break;
+        case "UnknownFolder": writer.writeTag(181); writeUnknownFolder(writer, value); break;
+        case "UnknownLinkRoute": writer.writeTag(182); writeUnknownLinkRoute(writer, value); break;
+        case "UnknownPage": writer.writeTag(183); writeUnknownPage(writer, value); break;
+        case "UnknownPrompt": writer.writeTag(184); writeUnknownPrompt(writer, value); break;
+        case "UnknownSearchEngine": writer.writeTag(185); writeUnknownSearchEngine(writer, value); break;
+        case "UnknownSearchOption": writer.writeTag(186); writeUnknownSearchOption(writer, value); break;
+        case "UnknownSpace": writer.writeTag(187); writeUnknownSpace(writer, value); break;
+        case "UnknownSplitGroup": writer.writeTag(188); writeUnknownSplitGroup(writer, value); break;
+        case "UnknownTab": writer.writeTag(189); writeUnknownTab(writer, value); break;
+        case "UnknownWorkspace": writer.writeTag(190); writeUnknownWorkspace(writer, value); break;
+        case "UnpreparedImport": writer.writeTag(191); writeUnpreparedImport(writer, value); break;
+        case "UnregisteredEngine": writer.writeTag(192); writeUnregisteredEngine(writer, value); break;
+        case "UnrelatedWorkspaces": writer.writeTag(193); writeUnrelatedWorkspaces(writer, value); break;
+        case "UnsavedWorkspace": writer.writeTag(194); writeUnsavedWorkspace(writer, value); break;
+        case "UnsuitableDefaultSearch": writer.writeTag(195); writeUnsuitableDefaultSearch(writer, value); break;
+        case "UnsupportedAddress": writer.writeTag(196); writeUnsupportedAddress(writer, value); break;
+        case "UnsupportedArchiveVersion": writer.writeTag(197); writeUnsupportedArchiveVersion(writer, value); break;
+        case "WebPagesOnly": writer.writeTag(198); writeWebPagesOnly(writer, value); break;
+        case "WindowNotOpen": writer.writeTag(199); writeWindowNotOpen(writer, value); break;
+        case "WorkspaceBusy": writer.writeTag(200); writeWorkspaceBusy(writer, value); break;
+        case "WrongDeletionOperation": writer.writeTag(201); writeWrongDeletionOperation(writer, value); break;
         default: throw new Error(`Not a contract Rejection: ${(value as { $kind: string }).$kind}.`);
     }
 }
@@ -30277,156 +30419,158 @@ export function readQuery(reader: WireReader): Query {
         case 28: return readContentRuleListSource(reader);
         case 29: return readContentRuleLists(reader);
         case 30: return readCredentialAccess(reader);
-        case 31: return readCredentialCapture(reader);
-        case 32: return readCredentialExport(reader);
-        case 33: return readCredentialFill(reader);
-        case 34: return readCredentialImportPreview(reader);
-        case 35: return readCredentialSave(reader);
-        case 36: return readCredentialSaveCheck(reader);
-        case 37: return readCredentialSaveMatch(reader);
-        case 38: return readCredentialsFillingPage(reader);
-        case 39: return readCredentialsToRespell(reader);
-        case 40: return readDefaultBrowserPresentation(reader);
-        case 41: return readDescribeFindCompletion(reader);
-        case 42: return readDescribePageZoomStep(reader);
-        case 43: return readDetachedSession(reader);
-        case 44: return readDimmedSpaces(reader);
-        case 45: return readDockMenu(reader);
-        case 46: return readDocumentCosmetics(reader);
-        case 47: return readDownloadBadge(reader);
-        case 48: return readDownloadFileMenu(reader);
-        case 49: return readDownloadRisk(reader);
-        case 50: return readDownloadRowMenu(reader);
-        case 51: return readDropTargets(reader);
-        case 52: return readDueFilterDownloads(reader);
-        case 53: return readEditedLook(reader);
-        case 54: return readEnforcedLimits(reader);
-        case 55: return readEngineWindowPlacement(reader);
-        case 56: return readEscapedAddress(reader);
-        case 57: return readExportWorkspace(reader);
-        case 58: return readExtensionActionMenu(reader);
-        case 59: return readExtensionCopyDestinations(reader);
-        case 60: return readExtensionRemovalQuestion(reader);
-        case 61: return readExternalLocalDocument(reader);
-        case 62: return readExternalWebLink(reader);
-        case 63: return readFallbackTab(reader);
-        case 64: return readFaviconColors(reader);
-        case 65: return readFindChromiumBrowsers(reader);
-        case 66: return readFindImportData(reader);
-        case 67: return readFirstInstallSession(reader);
-        case 68: return readFolderContextMenu(reader);
-        case 69: return readFolderDeletionTabs(reader);
-        case 70: return readGetAgentPreferences(reader);
-        case 71: return readGetEnginePreferences(reader);
-        case 72: return readGetFilterLists(reader);
-        case 73: return readGetSiteContentBlocking(reader);
-        case 74: return readHarmonizedFill(reader);
-        case 75: return readHistoryAddresses(reader);
-        case 76: return readHttpAuthenticationChallengePlan(reader);
-        case 77: return readHttpAuthenticationSavePlan(reader);
-        case 78: return readImportPasswordDestinations(reader);
-        case 79: return readImportPreview(reader);
-        case 80: return readLanguagesMatching(reader);
-        case 81: return readLaunchIsolation(reader);
-        case 82: return readLaunchPlan(reader);
-        case 83: return readLaunchSetup(reader);
-        case 84: return readLaunchWindows(reader);
-        case 85: return readLinkToCopy(reader);
-        case 86: return readLocalDevelopmentAddress(reader);
-        case 87: return readLocalizedPaletteMatches(reader);
-        case 88: return readLockedSpaceMenu(reader);
-        case 89: return readLookChoices(reader);
-        case 90: return readLookPaint(reader);
-        case 91: return readLookTiles(reader);
-        case 92: return readMainMenuBar(reader);
-        case 93: return readMediaSessionOrder(reader);
-        case 94: return readMediaSessionReport(reader);
-        case 95: return readMostRecentCredential(reader);
-        case 96: return readNavigationHistoryMenu(reader);
-        case 97: return readNormalizeBranding(reader);
-        case 98: return readNotificationDisplayCheck(reader);
-        case 99: return readNotificationPermissionRequest(reader);
-        case 100: return readNumberedSelections(reader);
-        case 101: return readOneTimeCode(reader);
-        case 102: return readOpenedWindowSelection(reader);
-        case 103: return readPageBlocksElements(reader);
-        case 104: return readPageHistoryEntries(reader);
-        case 105: return readPageScriptlets(reader);
-        case 106: return readPageSiteControls(reader);
-        case 107: return readPaletteLimiting(reader);
-        case 108: return readPaletteMatches(reader);
-        case 109: return readPaletteOffering(reader);
-        case 110: return readPaletteSectionMove(reader);
-        case 111: return readPaletteSectionOrder(reader);
-        case 112: return readParseCodeSetup(reader);
-        case 113: return readParseOpenSearchSuggestions(reader);
-        case 114: return readPasskeyAccess(reader);
-        case 115: return readPasswordHealth(reader);
-        case 116: return readPasswordImportPreview(reader);
-        case 117: return readPeekDestinationMenu(reader);
-        case 118: return readPendingSave(reader);
-        case 119: return readPendingUploads(reader);
-        case 120: return readPopupPresentation(reader);
-        case 121: return readPracticeLessons(reader);
-        case 122: return readPrepareSidebarLift(reader);
-        case 123: return readPreparedCopiedLink(reader);
-        case 124: return readPreparedPagePrompt(reader);
-        case 125: return readPresentPage(reader);
-        case 126: return readProfileNotificationDisplayCheck(reader);
-        case 127: return readReadArchive(reader);
-        case 128: return readReadImport(reader);
-        case 129: return readRecentTabs(reader);
-        case 130: return readRecordsToUpload(reader);
-        case 131: return readResolveAddress(reader);
-        case 132: return readRouteExternalLink(reader);
-        case 133: return readRouteLocalDocument(reader);
-        case 134: return readSamePage(reader);
-        case 135: return readSavedSiteZoom(reader);
-        case 136: return readSchemeHandling(reader);
-        case 137: return readSearchProviderPreview(reader);
-        case 138: return readSecureOriginCheck(reader);
-        case 139: return readSelectionContextMenu(reader);
-        case 140: return readSelectionPreview(reader);
-        case 141: return readSelectionSearch(reader);
-        case 142: return readSettingsCatalog(reader);
-        case 143: return readSettingsPageContent(reader);
-        case 144: return readSettingsSpaceTabContent(reader);
-        case 145: return readSetupRoom(reader);
-        case 146: return readSetupSpaceMenu(reader);
-        case 147: return readShortcutRowMenu(reader);
-        case 148: return readSidebarBackgroundMenu(reader);
-        case 149: return readSiteControls(reader);
-        case 150: return readSiteControlsPermissionMenu(reader);
-        case 151: return readSiteDecision(reader);
-        case 152: return readSitePermissionMenu(reader);
-        case 153: return readSitePermissionRecordMenu(reader);
-        case 154: return readSpaceGroupCrestMenu(reader);
-        case 155: return readSpaceHeaderMenu(reader);
-        case 156: return readSpacePageMenu(reader);
-        case 157: return readSpaceSearch(reader);
-        case 158: return readSpaceSettingsMenu(reader);
-        case 159: return readSplitGroupContextMenu(reader);
-        case 160: return readSplitJoinCandidate(reader);
-        case 161: return readSpreadOneTimeCode(reader);
-        case 162: return readStoreListingExtension(reader);
-        case 163: return readStrongPassword(reader);
-        case 164: return readSwipeNeighbors(reader);
-        case 165: return readSystemPasswordOffer(reader);
-        case 166: return readSystemPasswordWriteThrough(reader);
-        case 167: return readTabContextMenu(reader);
-        case 168: return readTranslationChoice(reader);
-        case 169: return readUnavailableFeatureNotice(reader);
-        case 170: return readUpdateChannels(reader);
-        case 171: return readUpdateIsNewer(reader);
-        case 172: return readUtilityFilterMenu(reader);
-        case 173: return readUtilityList(reader);
-        case 174: return readUtilitySurfaceMenu(reader);
-        case 175: return readWearHouseCrest(reader);
-        case 176: return readWebsiteDataMenu(reader);
-        case 177: return readWebsiteDataRemoval(reader);
-        case 178: return readWindowPromptQueue(reader);
-        case 179: return readWindowToReopen(reader);
-        case 180: return readWriteCodeSetup(reader);
+        case 31: return readCredentialAuthenticationCheck(reader);
+        case 32: return readCredentialCapture(reader);
+        case 33: return readCredentialExport(reader);
+        case 34: return readCredentialFill(reader);
+        case 35: return readCredentialImportPreview(reader);
+        case 36: return readCredentialSave(reader);
+        case 37: return readCredentialSaveCheck(reader);
+        case 38: return readCredentialSaveMatch(reader);
+        case 39: return readCredentialSubdomainReach(reader);
+        case 40: return readCredentialsFillingPage(reader);
+        case 41: return readCredentialsToRespell(reader);
+        case 42: return readDefaultBrowserPresentation(reader);
+        case 43: return readDescribeFindCompletion(reader);
+        case 44: return readDescribePageZoomStep(reader);
+        case 45: return readDetachedSession(reader);
+        case 46: return readDimmedSpaces(reader);
+        case 47: return readDockMenu(reader);
+        case 48: return readDocumentCosmetics(reader);
+        case 49: return readDownloadBadge(reader);
+        case 50: return readDownloadFileMenu(reader);
+        case 51: return readDownloadRisk(reader);
+        case 52: return readDownloadRowMenu(reader);
+        case 53: return readDropTargets(reader);
+        case 54: return readDueFilterDownloads(reader);
+        case 55: return readEditedLook(reader);
+        case 56: return readEnforcedLimits(reader);
+        case 57: return readEngineWindowPlacement(reader);
+        case 58: return readEscapedAddress(reader);
+        case 59: return readExportWorkspace(reader);
+        case 60: return readExtensionActionMenu(reader);
+        case 61: return readExtensionCopyDestinations(reader);
+        case 62: return readExtensionRemovalQuestion(reader);
+        case 63: return readExternalLocalDocument(reader);
+        case 64: return readExternalWebLink(reader);
+        case 65: return readFallbackTab(reader);
+        case 66: return readFaviconColors(reader);
+        case 67: return readFindChromiumBrowsers(reader);
+        case 68: return readFindImportData(reader);
+        case 69: return readFirstInstallSession(reader);
+        case 70: return readFolderContextMenu(reader);
+        case 71: return readFolderDeletionTabs(reader);
+        case 72: return readGetAgentPreferences(reader);
+        case 73: return readGetEnginePreferences(reader);
+        case 74: return readGetFilterLists(reader);
+        case 75: return readGetSiteContentBlocking(reader);
+        case 76: return readHarmonizedFill(reader);
+        case 77: return readHistoryAddresses(reader);
+        case 78: return readHttpAuthenticationChallengePlan(reader);
+        case 79: return readHttpAuthenticationSavePlan(reader);
+        case 80: return readImportPasswordDestinations(reader);
+        case 81: return readImportPreview(reader);
+        case 82: return readLanguagesMatching(reader);
+        case 83: return readLaunchIsolation(reader);
+        case 84: return readLaunchPlan(reader);
+        case 85: return readLaunchSetup(reader);
+        case 86: return readLaunchWindows(reader);
+        case 87: return readLinkToCopy(reader);
+        case 88: return readLocalDevelopmentAddress(reader);
+        case 89: return readLocalizedPaletteMatches(reader);
+        case 90: return readLockedSpaceMenu(reader);
+        case 91: return readLookChoices(reader);
+        case 92: return readLookPaint(reader);
+        case 93: return readLookTiles(reader);
+        case 94: return readMainMenuBar(reader);
+        case 95: return readMediaSessionOrder(reader);
+        case 96: return readMediaSessionReport(reader);
+        case 97: return readMostRecentCredential(reader);
+        case 98: return readNavigationHistoryMenu(reader);
+        case 99: return readNormalizeBranding(reader);
+        case 100: return readNotificationDisplayCheck(reader);
+        case 101: return readNotificationPermissionRequest(reader);
+        case 102: return readNumberedSelections(reader);
+        case 103: return readOneTimeCode(reader);
+        case 104: return readOpenedWindowSelection(reader);
+        case 105: return readPageBlocksElements(reader);
+        case 106: return readPageHistoryEntries(reader);
+        case 107: return readPageScriptlets(reader);
+        case 108: return readPageSiteControls(reader);
+        case 109: return readPaletteLimiting(reader);
+        case 110: return readPaletteMatches(reader);
+        case 111: return readPaletteOffering(reader);
+        case 112: return readPaletteSectionMove(reader);
+        case 113: return readPaletteSectionOrder(reader);
+        case 114: return readParseCodeSetup(reader);
+        case 115: return readParseOpenSearchSuggestions(reader);
+        case 116: return readPasskeyAccess(reader);
+        case 117: return readPasswordHealth(reader);
+        case 118: return readPasswordImportPreview(reader);
+        case 119: return readPeekDestinationMenu(reader);
+        case 120: return readPendingSave(reader);
+        case 121: return readPendingUploads(reader);
+        case 122: return readPopupPresentation(reader);
+        case 123: return readPracticeLessons(reader);
+        case 124: return readPrepareSidebarLift(reader);
+        case 125: return readPreparedCopiedLink(reader);
+        case 126: return readPreparedPagePrompt(reader);
+        case 127: return readPresentPage(reader);
+        case 128: return readProfileNotificationDisplayCheck(reader);
+        case 129: return readReadArchive(reader);
+        case 130: return readReadImport(reader);
+        case 131: return readRecentTabs(reader);
+        case 132: return readRecordsToUpload(reader);
+        case 133: return readResolveAddress(reader);
+        case 134: return readRouteExternalLink(reader);
+        case 135: return readRouteLocalDocument(reader);
+        case 136: return readSamePage(reader);
+        case 137: return readSavedSiteZoom(reader);
+        case 138: return readSchemeHandling(reader);
+        case 139: return readSearchProviderPreview(reader);
+        case 140: return readSecureOriginCheck(reader);
+        case 141: return readSelectionContextMenu(reader);
+        case 142: return readSelectionPreview(reader);
+        case 143: return readSelectionSearch(reader);
+        case 144: return readSettingsCatalog(reader);
+        case 145: return readSettingsPageContent(reader);
+        case 146: return readSettingsSpaceTabContent(reader);
+        case 147: return readSetupRoom(reader);
+        case 148: return readSetupSpaceMenu(reader);
+        case 149: return readShortcutRowMenu(reader);
+        case 150: return readSidebarBackgroundMenu(reader);
+        case 151: return readSiteControls(reader);
+        case 152: return readSiteControlsPermissionMenu(reader);
+        case 153: return readSiteDecision(reader);
+        case 154: return readSitePermissionMenu(reader);
+        case 155: return readSitePermissionRecordMenu(reader);
+        case 156: return readSpaceGroupCrestMenu(reader);
+        case 157: return readSpaceHeaderMenu(reader);
+        case 158: return readSpacePageMenu(reader);
+        case 159: return readSpaceSearch(reader);
+        case 160: return readSpaceSettingsMenu(reader);
+        case 161: return readSplitGroupContextMenu(reader);
+        case 162: return readSplitJoinCandidate(reader);
+        case 163: return readSpreadOneTimeCode(reader);
+        case 164: return readStoreListingExtension(reader);
+        case 165: return readStrongPassword(reader);
+        case 166: return readSwipeNeighbors(reader);
+        case 167: return readSystemPasswordOffer(reader);
+        case 168: return readSystemPasswordWriteThrough(reader);
+        case 169: return readTabContextMenu(reader);
+        case 170: return readTranslationChoice(reader);
+        case 171: return readUnavailableFeatureNotice(reader);
+        case 172: return readUpdateChannels(reader);
+        case 173: return readUpdateIsNewer(reader);
+        case 174: return readUtilityFilterMenu(reader);
+        case 175: return readUtilityList(reader);
+        case 176: return readUtilitySurfaceMenu(reader);
+        case 177: return readWearHouseCrest(reader);
+        case 178: return readWebsiteDataMenu(reader);
+        case 179: return readWebsiteDataRemoval(reader);
+        case 180: return readWindowPromptQueue(reader);
+        case 181: return readWindowToReopen(reader);
+        case 182: return readWriteCodeSetup(reader);
         default: throw new Error(`Unknown Query tag ${tag}.`);
     }
 }
@@ -30464,156 +30608,158 @@ export function writeQuery(writer: WireWriter, value: Query): void {
         case "ContentRuleListSource": writer.writeTag(28); writeContentRuleListSource(writer, value); break;
         case "ContentRuleLists": writer.writeTag(29); writeContentRuleLists(writer, value); break;
         case "CredentialAccess": writer.writeTag(30); writeCredentialAccess(writer, value); break;
-        case "CredentialCapture": writer.writeTag(31); writeCredentialCapture(writer, value); break;
-        case "CredentialExport": writer.writeTag(32); writeCredentialExport(writer, value); break;
-        case "CredentialFill": writer.writeTag(33); writeCredentialFill(writer, value); break;
-        case "CredentialImportPreview": writer.writeTag(34); writeCredentialImportPreview(writer, value); break;
-        case "CredentialSave": writer.writeTag(35); writeCredentialSave(writer, value); break;
-        case "CredentialSaveCheck": writer.writeTag(36); writeCredentialSaveCheck(writer, value); break;
-        case "CredentialSaveMatch": writer.writeTag(37); writeCredentialSaveMatch(writer, value); break;
-        case "CredentialsFillingPage": writer.writeTag(38); writeCredentialsFillingPage(writer, value); break;
-        case "CredentialsToRespell": writer.writeTag(39); writeCredentialsToRespell(writer, value); break;
-        case "DefaultBrowserPresentation": writer.writeTag(40); writeDefaultBrowserPresentation(writer, value); break;
-        case "DescribeFindCompletion": writer.writeTag(41); writeDescribeFindCompletion(writer, value); break;
-        case "DescribePageZoomStep": writer.writeTag(42); writeDescribePageZoomStep(writer, value); break;
-        case "DetachedSession": writer.writeTag(43); writeDetachedSession(writer, value); break;
-        case "DimmedSpaces": writer.writeTag(44); writeDimmedSpaces(writer, value); break;
-        case "DockMenu": writer.writeTag(45); writeDockMenu(writer, value); break;
-        case "DocumentCosmetics": writer.writeTag(46); writeDocumentCosmetics(writer, value); break;
-        case "DownloadBadge": writer.writeTag(47); writeDownloadBadge(writer, value); break;
-        case "DownloadFileMenu": writer.writeTag(48); writeDownloadFileMenu(writer, value); break;
-        case "DownloadRisk": writer.writeTag(49); writeDownloadRisk(writer, value); break;
-        case "DownloadRowMenu": writer.writeTag(50); writeDownloadRowMenu(writer, value); break;
-        case "DropTargets": writer.writeTag(51); writeDropTargets(writer, value); break;
-        case "DueFilterDownloads": writer.writeTag(52); writeDueFilterDownloads(writer, value); break;
-        case "EditedLook": writer.writeTag(53); writeEditedLook(writer, value); break;
-        case "EnforcedLimits": writer.writeTag(54); writeEnforcedLimits(writer, value); break;
-        case "EngineWindowPlacement": writer.writeTag(55); writeEngineWindowPlacement(writer, value); break;
-        case "EscapedAddress": writer.writeTag(56); writeEscapedAddress(writer, value); break;
-        case "ExportWorkspace": writer.writeTag(57); writeExportWorkspace(writer, value); break;
-        case "ExtensionActionMenu": writer.writeTag(58); writeExtensionActionMenu(writer, value); break;
-        case "ExtensionCopyDestinations": writer.writeTag(59); writeExtensionCopyDestinations(writer, value); break;
-        case "ExtensionRemovalQuestion": writer.writeTag(60); writeExtensionRemovalQuestion(writer, value); break;
-        case "ExternalLocalDocument": writer.writeTag(61); writeExternalLocalDocument(writer, value); break;
-        case "ExternalWebLink": writer.writeTag(62); writeExternalWebLink(writer, value); break;
-        case "FallbackTab": writer.writeTag(63); writeFallbackTab(writer, value); break;
-        case "FaviconColors": writer.writeTag(64); writeFaviconColors(writer, value); break;
-        case "FindChromiumBrowsers": writer.writeTag(65); writeFindChromiumBrowsers(writer, value); break;
-        case "FindImportData": writer.writeTag(66); writeFindImportData(writer, value); break;
-        case "FirstInstallSession": writer.writeTag(67); writeFirstInstallSession(writer, value); break;
-        case "FolderContextMenu": writer.writeTag(68); writeFolderContextMenu(writer, value); break;
-        case "FolderDeletionTabs": writer.writeTag(69); writeFolderDeletionTabs(writer, value); break;
-        case "GetAgentPreferences": writer.writeTag(70); writeGetAgentPreferences(writer, value); break;
-        case "GetEnginePreferences": writer.writeTag(71); writeGetEnginePreferences(writer, value); break;
-        case "GetFilterLists": writer.writeTag(72); writeGetFilterLists(writer, value); break;
-        case "GetSiteContentBlocking": writer.writeTag(73); writeGetSiteContentBlocking(writer, value); break;
-        case "HarmonizedFill": writer.writeTag(74); writeHarmonizedFill(writer, value); break;
-        case "HistoryAddresses": writer.writeTag(75); writeHistoryAddresses(writer, value); break;
-        case "HttpAuthenticationChallengePlan": writer.writeTag(76); writeHttpAuthenticationChallengePlan(writer, value); break;
-        case "HttpAuthenticationSavePlan": writer.writeTag(77); writeHttpAuthenticationSavePlan(writer, value); break;
-        case "ImportPasswordDestinations": writer.writeTag(78); writeImportPasswordDestinations(writer, value); break;
-        case "ImportPreview": writer.writeTag(79); writeImportPreview(writer, value); break;
-        case "LanguagesMatching": writer.writeTag(80); writeLanguagesMatching(writer, value); break;
-        case "LaunchIsolation": writer.writeTag(81); writeLaunchIsolation(writer, value); break;
-        case "LaunchPlan": writer.writeTag(82); writeLaunchPlan(writer, value); break;
-        case "LaunchSetup": writer.writeTag(83); writeLaunchSetup(writer, value); break;
-        case "LaunchWindows": writer.writeTag(84); writeLaunchWindows(writer, value); break;
-        case "LinkToCopy": writer.writeTag(85); writeLinkToCopy(writer, value); break;
-        case "LocalDevelopmentAddress": writer.writeTag(86); writeLocalDevelopmentAddress(writer, value); break;
-        case "LocalizedPaletteMatches": writer.writeTag(87); writeLocalizedPaletteMatches(writer, value); break;
-        case "LockedSpaceMenu": writer.writeTag(88); writeLockedSpaceMenu(writer, value); break;
-        case "LookChoices": writer.writeTag(89); writeLookChoices(writer, value); break;
-        case "LookPaint": writer.writeTag(90); writeLookPaint(writer, value); break;
-        case "LookTiles": writer.writeTag(91); writeLookTiles(writer, value); break;
-        case "MainMenuBar": writer.writeTag(92); writeMainMenuBar(writer, value); break;
-        case "MediaSessionOrder": writer.writeTag(93); writeMediaSessionOrder(writer, value); break;
-        case "MediaSessionReport": writer.writeTag(94); writeMediaSessionReport(writer, value); break;
-        case "MostRecentCredential": writer.writeTag(95); writeMostRecentCredential(writer, value); break;
-        case "NavigationHistoryMenu": writer.writeTag(96); writeNavigationHistoryMenu(writer, value); break;
-        case "NormalizeBranding": writer.writeTag(97); writeNormalizeBranding(writer, value); break;
-        case "NotificationDisplayCheck": writer.writeTag(98); writeNotificationDisplayCheck(writer, value); break;
-        case "NotificationPermissionRequest": writer.writeTag(99); writeNotificationPermissionRequest(writer, value); break;
-        case "NumberedSelections": writer.writeTag(100); writeNumberedSelections(writer, value); break;
-        case "OneTimeCode": writer.writeTag(101); writeOneTimeCode(writer, value); break;
-        case "OpenedWindowSelection": writer.writeTag(102); writeOpenedWindowSelection(writer, value); break;
-        case "PageBlocksElements": writer.writeTag(103); writePageBlocksElements(writer, value); break;
-        case "PageHistoryEntries": writer.writeTag(104); writePageHistoryEntries(writer, value); break;
-        case "PageScriptlets": writer.writeTag(105); writePageScriptlets(writer, value); break;
-        case "PageSiteControls": writer.writeTag(106); writePageSiteControls(writer, value); break;
-        case "PaletteLimiting": writer.writeTag(107); writePaletteLimiting(writer, value); break;
-        case "PaletteMatches": writer.writeTag(108); writePaletteMatches(writer, value); break;
-        case "PaletteOffering": writer.writeTag(109); writePaletteOffering(writer, value); break;
-        case "PaletteSectionMove": writer.writeTag(110); writePaletteSectionMove(writer, value); break;
-        case "PaletteSectionOrder": writer.writeTag(111); writePaletteSectionOrder(writer, value); break;
-        case "ParseCodeSetup": writer.writeTag(112); writeParseCodeSetup(writer, value); break;
-        case "ParseOpenSearchSuggestions": writer.writeTag(113); writeParseOpenSearchSuggestions(writer, value); break;
-        case "PasskeyAccess": writer.writeTag(114); writePasskeyAccess(writer, value); break;
-        case "PasswordHealth": writer.writeTag(115); writePasswordHealth(writer, value); break;
-        case "PasswordImportPreview": writer.writeTag(116); writePasswordImportPreview(writer, value); break;
-        case "PeekDestinationMenu": writer.writeTag(117); writePeekDestinationMenu(writer, value); break;
-        case "PendingSave": writer.writeTag(118); writePendingSave(writer, value); break;
-        case "PendingUploads": writer.writeTag(119); writePendingUploads(writer, value); break;
-        case "PopupPresentation": writer.writeTag(120); writePopupPresentation(writer, value); break;
-        case "PracticeLessons": writer.writeTag(121); writePracticeLessons(writer, value); break;
-        case "PrepareSidebarLift": writer.writeTag(122); writePrepareSidebarLift(writer, value); break;
-        case "PreparedCopiedLink": writer.writeTag(123); writePreparedCopiedLink(writer, value); break;
-        case "PreparedPagePrompt": writer.writeTag(124); writePreparedPagePrompt(writer, value); break;
-        case "PresentPage": writer.writeTag(125); writePresentPage(writer, value); break;
-        case "ProfileNotificationDisplayCheck": writer.writeTag(126); writeProfileNotificationDisplayCheck(writer, value); break;
-        case "ReadArchive": writer.writeTag(127); writeReadArchive(writer, value); break;
-        case "ReadImport": writer.writeTag(128); writeReadImport(writer, value); break;
-        case "RecentTabs": writer.writeTag(129); writeRecentTabs(writer, value); break;
-        case "RecordsToUpload": writer.writeTag(130); writeRecordsToUpload(writer, value); break;
-        case "ResolveAddress": writer.writeTag(131); writeResolveAddress(writer, value); break;
-        case "RouteExternalLink": writer.writeTag(132); writeRouteExternalLink(writer, value); break;
-        case "RouteLocalDocument": writer.writeTag(133); writeRouteLocalDocument(writer, value); break;
-        case "SamePage": writer.writeTag(134); writeSamePage(writer, value); break;
-        case "SavedSiteZoom": writer.writeTag(135); writeSavedSiteZoom(writer, value); break;
-        case "SchemeHandling": writer.writeTag(136); writeSchemeHandling(writer, value); break;
-        case "SearchProviderPreview": writer.writeTag(137); writeSearchProviderPreview(writer, value); break;
-        case "SecureOriginCheck": writer.writeTag(138); writeSecureOriginCheck(writer, value); break;
-        case "SelectionContextMenu": writer.writeTag(139); writeSelectionContextMenu(writer, value); break;
-        case "SelectionPreview": writer.writeTag(140); writeSelectionPreview(writer, value); break;
-        case "SelectionSearch": writer.writeTag(141); writeSelectionSearch(writer, value); break;
-        case "SettingsCatalog": writer.writeTag(142); writeSettingsCatalog(writer, value); break;
-        case "SettingsPageContent": writer.writeTag(143); writeSettingsPageContent(writer, value); break;
-        case "SettingsSpaceTabContent": writer.writeTag(144); writeSettingsSpaceTabContent(writer, value); break;
-        case "SetupRoom": writer.writeTag(145); writeSetupRoom(writer, value); break;
-        case "SetupSpaceMenu": writer.writeTag(146); writeSetupSpaceMenu(writer, value); break;
-        case "ShortcutRowMenu": writer.writeTag(147); writeShortcutRowMenu(writer, value); break;
-        case "SidebarBackgroundMenu": writer.writeTag(148); writeSidebarBackgroundMenu(writer, value); break;
-        case "SiteControls": writer.writeTag(149); writeSiteControls(writer, value); break;
-        case "SiteControlsPermissionMenu": writer.writeTag(150); writeSiteControlsPermissionMenu(writer, value); break;
-        case "SiteDecision": writer.writeTag(151); writeSiteDecision(writer, value); break;
-        case "SitePermissionMenu": writer.writeTag(152); writeSitePermissionMenu(writer, value); break;
-        case "SitePermissionRecordMenu": writer.writeTag(153); writeSitePermissionRecordMenu(writer, value); break;
-        case "SpaceGroupCrestMenu": writer.writeTag(154); writeSpaceGroupCrestMenu(writer, value); break;
-        case "SpaceHeaderMenu": writer.writeTag(155); writeSpaceHeaderMenu(writer, value); break;
-        case "SpacePageMenu": writer.writeTag(156); writeSpacePageMenu(writer, value); break;
-        case "SpaceSearch": writer.writeTag(157); writeSpaceSearch(writer, value); break;
-        case "SpaceSettingsMenu": writer.writeTag(158); writeSpaceSettingsMenu(writer, value); break;
-        case "SplitGroupContextMenu": writer.writeTag(159); writeSplitGroupContextMenu(writer, value); break;
-        case "SplitJoinCandidate": writer.writeTag(160); writeSplitJoinCandidate(writer, value); break;
-        case "SpreadOneTimeCode": writer.writeTag(161); writeSpreadOneTimeCode(writer, value); break;
-        case "StoreListingExtension": writer.writeTag(162); writeStoreListingExtension(writer, value); break;
-        case "StrongPassword": writer.writeTag(163); writeStrongPassword(writer, value); break;
-        case "SwipeNeighbors": writer.writeTag(164); writeSwipeNeighbors(writer, value); break;
-        case "SystemPasswordOffer": writer.writeTag(165); writeSystemPasswordOffer(writer, value); break;
-        case "SystemPasswordWriteThrough": writer.writeTag(166); writeSystemPasswordWriteThrough(writer, value); break;
-        case "TabContextMenu": writer.writeTag(167); writeTabContextMenu(writer, value); break;
-        case "TranslationChoice": writer.writeTag(168); writeTranslationChoice(writer, value); break;
-        case "UnavailableFeatureNotice": writer.writeTag(169); writeUnavailableFeatureNotice(writer, value); break;
-        case "UpdateChannels": writer.writeTag(170); writeUpdateChannels(writer, value); break;
-        case "UpdateIsNewer": writer.writeTag(171); writeUpdateIsNewer(writer, value); break;
-        case "UtilityFilterMenu": writer.writeTag(172); writeUtilityFilterMenu(writer, value); break;
-        case "UtilityList": writer.writeTag(173); writeUtilityList(writer, value); break;
-        case "UtilitySurfaceMenu": writer.writeTag(174); writeUtilitySurfaceMenu(writer, value); break;
-        case "WearHouseCrest": writer.writeTag(175); writeWearHouseCrest(writer, value); break;
-        case "WebsiteDataMenu": writer.writeTag(176); writeWebsiteDataMenu(writer, value); break;
-        case "WebsiteDataRemoval": writer.writeTag(177); writeWebsiteDataRemoval(writer, value); break;
-        case "WindowPromptQueue": writer.writeTag(178); writeWindowPromptQueue(writer, value); break;
-        case "WindowToReopen": writer.writeTag(179); writeWindowToReopen(writer, value); break;
-        case "WriteCodeSetup": writer.writeTag(180); writeWriteCodeSetup(writer, value); break;
+        case "CredentialAuthenticationCheck": writer.writeTag(31); writeCredentialAuthenticationCheck(writer, value); break;
+        case "CredentialCapture": writer.writeTag(32); writeCredentialCapture(writer, value); break;
+        case "CredentialExport": writer.writeTag(33); writeCredentialExport(writer, value); break;
+        case "CredentialFill": writer.writeTag(34); writeCredentialFill(writer, value); break;
+        case "CredentialImportPreview": writer.writeTag(35); writeCredentialImportPreview(writer, value); break;
+        case "CredentialSave": writer.writeTag(36); writeCredentialSave(writer, value); break;
+        case "CredentialSaveCheck": writer.writeTag(37); writeCredentialSaveCheck(writer, value); break;
+        case "CredentialSaveMatch": writer.writeTag(38); writeCredentialSaveMatch(writer, value); break;
+        case "CredentialSubdomainReach": writer.writeTag(39); writeCredentialSubdomainReach(writer, value); break;
+        case "CredentialsFillingPage": writer.writeTag(40); writeCredentialsFillingPage(writer, value); break;
+        case "CredentialsToRespell": writer.writeTag(41); writeCredentialsToRespell(writer, value); break;
+        case "DefaultBrowserPresentation": writer.writeTag(42); writeDefaultBrowserPresentation(writer, value); break;
+        case "DescribeFindCompletion": writer.writeTag(43); writeDescribeFindCompletion(writer, value); break;
+        case "DescribePageZoomStep": writer.writeTag(44); writeDescribePageZoomStep(writer, value); break;
+        case "DetachedSession": writer.writeTag(45); writeDetachedSession(writer, value); break;
+        case "DimmedSpaces": writer.writeTag(46); writeDimmedSpaces(writer, value); break;
+        case "DockMenu": writer.writeTag(47); writeDockMenu(writer, value); break;
+        case "DocumentCosmetics": writer.writeTag(48); writeDocumentCosmetics(writer, value); break;
+        case "DownloadBadge": writer.writeTag(49); writeDownloadBadge(writer, value); break;
+        case "DownloadFileMenu": writer.writeTag(50); writeDownloadFileMenu(writer, value); break;
+        case "DownloadRisk": writer.writeTag(51); writeDownloadRisk(writer, value); break;
+        case "DownloadRowMenu": writer.writeTag(52); writeDownloadRowMenu(writer, value); break;
+        case "DropTargets": writer.writeTag(53); writeDropTargets(writer, value); break;
+        case "DueFilterDownloads": writer.writeTag(54); writeDueFilterDownloads(writer, value); break;
+        case "EditedLook": writer.writeTag(55); writeEditedLook(writer, value); break;
+        case "EnforcedLimits": writer.writeTag(56); writeEnforcedLimits(writer, value); break;
+        case "EngineWindowPlacement": writer.writeTag(57); writeEngineWindowPlacement(writer, value); break;
+        case "EscapedAddress": writer.writeTag(58); writeEscapedAddress(writer, value); break;
+        case "ExportWorkspace": writer.writeTag(59); writeExportWorkspace(writer, value); break;
+        case "ExtensionActionMenu": writer.writeTag(60); writeExtensionActionMenu(writer, value); break;
+        case "ExtensionCopyDestinations": writer.writeTag(61); writeExtensionCopyDestinations(writer, value); break;
+        case "ExtensionRemovalQuestion": writer.writeTag(62); writeExtensionRemovalQuestion(writer, value); break;
+        case "ExternalLocalDocument": writer.writeTag(63); writeExternalLocalDocument(writer, value); break;
+        case "ExternalWebLink": writer.writeTag(64); writeExternalWebLink(writer, value); break;
+        case "FallbackTab": writer.writeTag(65); writeFallbackTab(writer, value); break;
+        case "FaviconColors": writer.writeTag(66); writeFaviconColors(writer, value); break;
+        case "FindChromiumBrowsers": writer.writeTag(67); writeFindChromiumBrowsers(writer, value); break;
+        case "FindImportData": writer.writeTag(68); writeFindImportData(writer, value); break;
+        case "FirstInstallSession": writer.writeTag(69); writeFirstInstallSession(writer, value); break;
+        case "FolderContextMenu": writer.writeTag(70); writeFolderContextMenu(writer, value); break;
+        case "FolderDeletionTabs": writer.writeTag(71); writeFolderDeletionTabs(writer, value); break;
+        case "GetAgentPreferences": writer.writeTag(72); writeGetAgentPreferences(writer, value); break;
+        case "GetEnginePreferences": writer.writeTag(73); writeGetEnginePreferences(writer, value); break;
+        case "GetFilterLists": writer.writeTag(74); writeGetFilterLists(writer, value); break;
+        case "GetSiteContentBlocking": writer.writeTag(75); writeGetSiteContentBlocking(writer, value); break;
+        case "HarmonizedFill": writer.writeTag(76); writeHarmonizedFill(writer, value); break;
+        case "HistoryAddresses": writer.writeTag(77); writeHistoryAddresses(writer, value); break;
+        case "HttpAuthenticationChallengePlan": writer.writeTag(78); writeHttpAuthenticationChallengePlan(writer, value); break;
+        case "HttpAuthenticationSavePlan": writer.writeTag(79); writeHttpAuthenticationSavePlan(writer, value); break;
+        case "ImportPasswordDestinations": writer.writeTag(80); writeImportPasswordDestinations(writer, value); break;
+        case "ImportPreview": writer.writeTag(81); writeImportPreview(writer, value); break;
+        case "LanguagesMatching": writer.writeTag(82); writeLanguagesMatching(writer, value); break;
+        case "LaunchIsolation": writer.writeTag(83); writeLaunchIsolation(writer, value); break;
+        case "LaunchPlan": writer.writeTag(84); writeLaunchPlan(writer, value); break;
+        case "LaunchSetup": writer.writeTag(85); writeLaunchSetup(writer, value); break;
+        case "LaunchWindows": writer.writeTag(86); writeLaunchWindows(writer, value); break;
+        case "LinkToCopy": writer.writeTag(87); writeLinkToCopy(writer, value); break;
+        case "LocalDevelopmentAddress": writer.writeTag(88); writeLocalDevelopmentAddress(writer, value); break;
+        case "LocalizedPaletteMatches": writer.writeTag(89); writeLocalizedPaletteMatches(writer, value); break;
+        case "LockedSpaceMenu": writer.writeTag(90); writeLockedSpaceMenu(writer, value); break;
+        case "LookChoices": writer.writeTag(91); writeLookChoices(writer, value); break;
+        case "LookPaint": writer.writeTag(92); writeLookPaint(writer, value); break;
+        case "LookTiles": writer.writeTag(93); writeLookTiles(writer, value); break;
+        case "MainMenuBar": writer.writeTag(94); writeMainMenuBar(writer, value); break;
+        case "MediaSessionOrder": writer.writeTag(95); writeMediaSessionOrder(writer, value); break;
+        case "MediaSessionReport": writer.writeTag(96); writeMediaSessionReport(writer, value); break;
+        case "MostRecentCredential": writer.writeTag(97); writeMostRecentCredential(writer, value); break;
+        case "NavigationHistoryMenu": writer.writeTag(98); writeNavigationHistoryMenu(writer, value); break;
+        case "NormalizeBranding": writer.writeTag(99); writeNormalizeBranding(writer, value); break;
+        case "NotificationDisplayCheck": writer.writeTag(100); writeNotificationDisplayCheck(writer, value); break;
+        case "NotificationPermissionRequest": writer.writeTag(101); writeNotificationPermissionRequest(writer, value); break;
+        case "NumberedSelections": writer.writeTag(102); writeNumberedSelections(writer, value); break;
+        case "OneTimeCode": writer.writeTag(103); writeOneTimeCode(writer, value); break;
+        case "OpenedWindowSelection": writer.writeTag(104); writeOpenedWindowSelection(writer, value); break;
+        case "PageBlocksElements": writer.writeTag(105); writePageBlocksElements(writer, value); break;
+        case "PageHistoryEntries": writer.writeTag(106); writePageHistoryEntries(writer, value); break;
+        case "PageScriptlets": writer.writeTag(107); writePageScriptlets(writer, value); break;
+        case "PageSiteControls": writer.writeTag(108); writePageSiteControls(writer, value); break;
+        case "PaletteLimiting": writer.writeTag(109); writePaletteLimiting(writer, value); break;
+        case "PaletteMatches": writer.writeTag(110); writePaletteMatches(writer, value); break;
+        case "PaletteOffering": writer.writeTag(111); writePaletteOffering(writer, value); break;
+        case "PaletteSectionMove": writer.writeTag(112); writePaletteSectionMove(writer, value); break;
+        case "PaletteSectionOrder": writer.writeTag(113); writePaletteSectionOrder(writer, value); break;
+        case "ParseCodeSetup": writer.writeTag(114); writeParseCodeSetup(writer, value); break;
+        case "ParseOpenSearchSuggestions": writer.writeTag(115); writeParseOpenSearchSuggestions(writer, value); break;
+        case "PasskeyAccess": writer.writeTag(116); writePasskeyAccess(writer, value); break;
+        case "PasswordHealth": writer.writeTag(117); writePasswordHealth(writer, value); break;
+        case "PasswordImportPreview": writer.writeTag(118); writePasswordImportPreview(writer, value); break;
+        case "PeekDestinationMenu": writer.writeTag(119); writePeekDestinationMenu(writer, value); break;
+        case "PendingSave": writer.writeTag(120); writePendingSave(writer, value); break;
+        case "PendingUploads": writer.writeTag(121); writePendingUploads(writer, value); break;
+        case "PopupPresentation": writer.writeTag(122); writePopupPresentation(writer, value); break;
+        case "PracticeLessons": writer.writeTag(123); writePracticeLessons(writer, value); break;
+        case "PrepareSidebarLift": writer.writeTag(124); writePrepareSidebarLift(writer, value); break;
+        case "PreparedCopiedLink": writer.writeTag(125); writePreparedCopiedLink(writer, value); break;
+        case "PreparedPagePrompt": writer.writeTag(126); writePreparedPagePrompt(writer, value); break;
+        case "PresentPage": writer.writeTag(127); writePresentPage(writer, value); break;
+        case "ProfileNotificationDisplayCheck": writer.writeTag(128); writeProfileNotificationDisplayCheck(writer, value); break;
+        case "ReadArchive": writer.writeTag(129); writeReadArchive(writer, value); break;
+        case "ReadImport": writer.writeTag(130); writeReadImport(writer, value); break;
+        case "RecentTabs": writer.writeTag(131); writeRecentTabs(writer, value); break;
+        case "RecordsToUpload": writer.writeTag(132); writeRecordsToUpload(writer, value); break;
+        case "ResolveAddress": writer.writeTag(133); writeResolveAddress(writer, value); break;
+        case "RouteExternalLink": writer.writeTag(134); writeRouteExternalLink(writer, value); break;
+        case "RouteLocalDocument": writer.writeTag(135); writeRouteLocalDocument(writer, value); break;
+        case "SamePage": writer.writeTag(136); writeSamePage(writer, value); break;
+        case "SavedSiteZoom": writer.writeTag(137); writeSavedSiteZoom(writer, value); break;
+        case "SchemeHandling": writer.writeTag(138); writeSchemeHandling(writer, value); break;
+        case "SearchProviderPreview": writer.writeTag(139); writeSearchProviderPreview(writer, value); break;
+        case "SecureOriginCheck": writer.writeTag(140); writeSecureOriginCheck(writer, value); break;
+        case "SelectionContextMenu": writer.writeTag(141); writeSelectionContextMenu(writer, value); break;
+        case "SelectionPreview": writer.writeTag(142); writeSelectionPreview(writer, value); break;
+        case "SelectionSearch": writer.writeTag(143); writeSelectionSearch(writer, value); break;
+        case "SettingsCatalog": writer.writeTag(144); writeSettingsCatalog(writer, value); break;
+        case "SettingsPageContent": writer.writeTag(145); writeSettingsPageContent(writer, value); break;
+        case "SettingsSpaceTabContent": writer.writeTag(146); writeSettingsSpaceTabContent(writer, value); break;
+        case "SetupRoom": writer.writeTag(147); writeSetupRoom(writer, value); break;
+        case "SetupSpaceMenu": writer.writeTag(148); writeSetupSpaceMenu(writer, value); break;
+        case "ShortcutRowMenu": writer.writeTag(149); writeShortcutRowMenu(writer, value); break;
+        case "SidebarBackgroundMenu": writer.writeTag(150); writeSidebarBackgroundMenu(writer, value); break;
+        case "SiteControls": writer.writeTag(151); writeSiteControls(writer, value); break;
+        case "SiteControlsPermissionMenu": writer.writeTag(152); writeSiteControlsPermissionMenu(writer, value); break;
+        case "SiteDecision": writer.writeTag(153); writeSiteDecision(writer, value); break;
+        case "SitePermissionMenu": writer.writeTag(154); writeSitePermissionMenu(writer, value); break;
+        case "SitePermissionRecordMenu": writer.writeTag(155); writeSitePermissionRecordMenu(writer, value); break;
+        case "SpaceGroupCrestMenu": writer.writeTag(156); writeSpaceGroupCrestMenu(writer, value); break;
+        case "SpaceHeaderMenu": writer.writeTag(157); writeSpaceHeaderMenu(writer, value); break;
+        case "SpacePageMenu": writer.writeTag(158); writeSpacePageMenu(writer, value); break;
+        case "SpaceSearch": writer.writeTag(159); writeSpaceSearch(writer, value); break;
+        case "SpaceSettingsMenu": writer.writeTag(160); writeSpaceSettingsMenu(writer, value); break;
+        case "SplitGroupContextMenu": writer.writeTag(161); writeSplitGroupContextMenu(writer, value); break;
+        case "SplitJoinCandidate": writer.writeTag(162); writeSplitJoinCandidate(writer, value); break;
+        case "SpreadOneTimeCode": writer.writeTag(163); writeSpreadOneTimeCode(writer, value); break;
+        case "StoreListingExtension": writer.writeTag(164); writeStoreListingExtension(writer, value); break;
+        case "StrongPassword": writer.writeTag(165); writeStrongPassword(writer, value); break;
+        case "SwipeNeighbors": writer.writeTag(166); writeSwipeNeighbors(writer, value); break;
+        case "SystemPasswordOffer": writer.writeTag(167); writeSystemPasswordOffer(writer, value); break;
+        case "SystemPasswordWriteThrough": writer.writeTag(168); writeSystemPasswordWriteThrough(writer, value); break;
+        case "TabContextMenu": writer.writeTag(169); writeTabContextMenu(writer, value); break;
+        case "TranslationChoice": writer.writeTag(170); writeTranslationChoice(writer, value); break;
+        case "UnavailableFeatureNotice": writer.writeTag(171); writeUnavailableFeatureNotice(writer, value); break;
+        case "UpdateChannels": writer.writeTag(172); writeUpdateChannels(writer, value); break;
+        case "UpdateIsNewer": writer.writeTag(173); writeUpdateIsNewer(writer, value); break;
+        case "UtilityFilterMenu": writer.writeTag(174); writeUtilityFilterMenu(writer, value); break;
+        case "UtilityList": writer.writeTag(175); writeUtilityList(writer, value); break;
+        case "UtilitySurfaceMenu": writer.writeTag(176); writeUtilitySurfaceMenu(writer, value); break;
+        case "WearHouseCrest": writer.writeTag(177); writeWearHouseCrest(writer, value); break;
+        case "WebsiteDataMenu": writer.writeTag(178); writeWebsiteDataMenu(writer, value); break;
+        case "WebsiteDataRemoval": writer.writeTag(179); writeWebsiteDataRemoval(writer, value); break;
+        case "WindowPromptQueue": writer.writeTag(180); writeWindowPromptQueue(writer, value); break;
+        case "WindowToReopen": writer.writeTag(181); writeWindowToReopen(writer, value); break;
+        case "WriteCodeSetup": writer.writeTag(182); writeWriteCodeSetup(writer, value); break;
         default: throw new Error(`Not a contract Query: ${(value as { $kind: string }).$kind}.`);
     }
 }
@@ -30652,6 +30798,7 @@ export function readQueryAnswer<Q extends Query>(question: Q, reader: WireReader
         case "ContentRuleListSource": return (readContentRuleList(reader)) as unknown as AnswerOfQuery<Q>;
         case "ContentRuleLists": return (readContentRuleListSet(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialAccess": return (readCredentialAccessAnswer(reader)) as unknown as AnswerOfQuery<Q>;
+        case "CredentialAuthenticationCheck": return (readCredentialAuthenticationDecision(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialCapture": return (readCredentialCaptureDecision(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialExport": return (readCredentialExportFile(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialFill": return (readCredentialFillDecision(reader)) as unknown as AnswerOfQuery<Q>;
@@ -30659,6 +30806,7 @@ export function readQueryAnswer<Q extends Query>(question: Q, reader: WireReader
         case "CredentialSave": return (readCredentialSavePlan(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialSaveCheck": return (readCredentialSaveVerdict(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialSaveMatch": return (readCredentialChoice(reader)) as unknown as AnswerOfQuery<Q>;
+        case "CredentialSubdomainReach": return (readCredentialFillDecision(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialsFillingPage": return (readCredentialFills(reader)) as unknown as AnswerOfQuery<Q>;
         case "CredentialsToRespell": return (readCredentialRespellings(reader)) as unknown as AnswerOfQuery<Q>;
         case "DefaultBrowserPresentation": return (readDefaultBrowserDisplay(reader)) as unknown as AnswerOfQuery<Q>;
@@ -30956,6 +31104,11 @@ export function writeQueryAnswer<Q extends Query>(question: Q, writer: WireWrite
             writeCredentialAccessAnswer(writer, answer);
             break;
         }
+        case "CredentialAuthenticationCheck": {
+            const answer = value as QueryAnswers["CredentialAuthenticationCheck"];
+            writeCredentialAuthenticationDecision(writer, answer);
+            break;
+        }
         case "CredentialCapture": {
             const answer = value as QueryAnswers["CredentialCapture"];
             writeCredentialCaptureDecision(writer, answer);
@@ -30989,6 +31142,11 @@ export function writeQueryAnswer<Q extends Query>(question: Q, writer: WireWrite
         case "CredentialSaveMatch": {
             const answer = value as QueryAnswers["CredentialSaveMatch"];
             writeCredentialChoice(writer, answer);
+            break;
+        }
+        case "CredentialSubdomainReach": {
+            const answer = value as QueryAnswers["CredentialSubdomainReach"];
+            writeCredentialFillDecision(writer, answer);
             break;
         }
         case "CredentialsFillingPage": {
@@ -33161,8 +33319,9 @@ export function readSidebarLandingPlace(reader: WireReader): SidebarLandingPlace
     switch (tag) {
         case 0: return readSidebarListGap(reader);
         case 1: return readSidebarSpaceTile(reader);
-        case 2: return readSidebarSplitSlot(reader);
-        case 3: return readSidebarTabCentre(reader);
+        case 2: return readSidebarSplitCard(reader);
+        case 3: return readSidebarSplitSlot(reader);
+        case 4: return readSidebarTabCentre(reader);
         default: throw new Error(`Unknown SidebarLandingPlace tag ${tag}.`);
     }
 }
@@ -33171,8 +33330,9 @@ export function writeSidebarLandingPlace(writer: WireWriter, value: SidebarLandi
     switch (value.$kind) {
         case "SidebarListGap": writer.writeTag(0); writeSidebarListGap(writer, value); break;
         case "SidebarSpaceTile": writer.writeTag(1); writeSidebarSpaceTile(writer, value); break;
-        case "SidebarSplitSlot": writer.writeTag(2); writeSidebarSplitSlot(writer, value); break;
-        case "SidebarTabCentre": writer.writeTag(3); writeSidebarTabCentre(writer, value); break;
+        case "SidebarSplitCard": writer.writeTag(2); writeSidebarSplitCard(writer, value); break;
+        case "SidebarSplitSlot": writer.writeTag(3); writeSidebarSplitSlot(writer, value); break;
+        case "SidebarTabCentre": writer.writeTag(4); writeSidebarTabCentre(writer, value); break;
         default: throw new Error(`Not a contract SidebarLandingPlace: ${(value as { $kind: string }).$kind}.`);
     }
 }
@@ -37378,6 +37538,29 @@ export function writeCredentialAccessAnswer(writer: WireWriter, value: Credentia
     }
 }
 
+export function readCredentialAuthenticationCheck(reader: WireReader): CredentialAuthenticationCheck {
+    const authentication = readCredentialAuthentication(reader);
+    const secondsSinceLastAuthenticated = (reader.readPresence() ? reader.readDouble() : null);
+    return { $kind: "CredentialAuthenticationCheck", authentication, secondsSinceLastAuthenticated };
+}
+export function writeCredentialAuthenticationCheck(writer: WireWriter, value: CredentialAuthenticationCheck): void {
+    writeCredentialAuthentication(writer, value.authentication);
+    if (value.secondsSinceLastAuthenticated !== null && value.secondsSinceLastAuthenticated !== undefined) {
+        writer.writePresence(true);
+        writer.writeDouble(value.secondsSinceLastAuthenticated);
+    } else {
+        writer.writePresence(false);
+    }
+}
+
+export function readCredentialAuthenticationDecision(reader: WireReader): CredentialAuthenticationDecision {
+    const asks = reader.readBool();
+    return { asks };
+}
+export function writeCredentialAuthenticationDecision(writer: WireWriter, value: CredentialAuthenticationDecision): void {
+    writer.writeBool(value.asks);
+}
+
 export function readCredentialCapture(reader: WireReader): CredentialCapture {
     const facts = readCredentialFormFacts(reader);
     const hint = (reader.readPresence() ? readCredentialUsernameHint(reader) : null);
@@ -37718,7 +37901,11 @@ export function readCredentialPreferences(reader: WireReader): CredentialPrefere
     const syncsCrestPasswordsWithICloud = reader.readBool();
     const alsoOffersSaveToSystemPasswords = reader.readBool();
     const neverSavedSites = reader.readList(() => readCredentialOrigin(reader));
-    return { isEnabled, syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords, neverSavedSites };
+    const authentication = readCredentialAuthentication(reader);
+    const savePromptSeconds = reader.readInt32();
+    const suggestsInPrivateWindows = reader.readBool();
+    const allowsCommandLine = reader.readBool();
+    return { isEnabled, syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords, neverSavedSites, authentication, savePromptSeconds, suggestsInPrivateWindows, allowsCommandLine };
 }
 export function writeCredentialPreferences(writer: WireWriter, value: CredentialPreferences): void {
     writer.writeBool(value.isEnabled);
@@ -37728,6 +37915,10 @@ export function writeCredentialPreferences(writer: WireWriter, value: Credential
     for (const neverSavedSitesItem of value.neverSavedSites) {
         writeCredentialOrigin(writer, neverSavedSitesItem);
     }
+    writeCredentialAuthentication(writer, value.authentication);
+    writer.writeInt32(value.savePromptSeconds);
+    writer.writeBool(value.suggestsInPrivateWindows);
+    writer.writeBool(value.allowsCommandLine);
 }
 
 export function readCredentialRecord(reader: WireReader): CredentialRecord {
@@ -37883,6 +38074,14 @@ export function writeCredentialStoredComparison(writer: WireWriter, value: Crede
     writer.writeBool(value.passwordMatches);
 }
 
+export function readCredentialSubdomainReach(reader: WireReader): CredentialSubdomainReach {
+    const origin = readCredentialOrigin(reader);
+    return { $kind: "CredentialSubdomainReach", origin };
+}
+export function writeCredentialSubdomainReach(writer: WireWriter, value: CredentialSubdomainReach): void {
+    writeCredentialOrigin(writer, value.origin);
+}
+
 export function readCredentialUsernameHint(reader: WireReader): CredentialUsernameHint {
     const origin = readCredentialOrigin(reader);
     const topLevelOrigin = readCredentialOrigin(reader);
@@ -37898,13 +38097,23 @@ export function writeCredentialUsernameHint(writer: WireWriter, value: Credentia
 export function readCredentialsFillingPage(reader: WireReader): CredentialsFillingPage {
     const page = readCredentialOrigin(reader);
     const saved = reader.readList(() => readCredentialOrigin(reader));
-    return { $kind: "CredentialsFillingPage", page, saved };
+    const reachingSubdomains = (reader.readPresence() ? reader.readList(() => reader.readInt32()) : null);
+    return { $kind: "CredentialsFillingPage", page, saved, reachingSubdomains };
 }
 export function writeCredentialsFillingPage(writer: WireWriter, value: CredentialsFillingPage): void {
     writeCredentialOrigin(writer, value.page);
     writer.writeCount(value.saved.length);
     for (const savedItem of value.saved) {
         writeCredentialOrigin(writer, savedItem);
+    }
+    if (value.reachingSubdomains !== null && value.reachingSubdomains !== undefined) {
+        writer.writePresence(true);
+        writer.writeCount(value.reachingSubdomains.length);
+        for (const reachingSubdomainsValueItem of value.reachingSubdomains) {
+            writer.writeInt32(reachingSubdomainsValueItem);
+        }
+    } else {
+        writer.writePresence(false);
     }
 }
 
@@ -46607,6 +46816,22 @@ export function writePasskeyAccessVerdict(writer: WireWriter, value: PasskeyAcce
     writePasskeyAccessStatus(writer, value.status);
 }
 
+export function readPasswordGeneration(reader: WireReader): PasswordGeneration {
+    const length = reader.readInt32();
+    const lowercase = reader.readBool();
+    const uppercase = reader.readBool();
+    const numbers = reader.readBool();
+    const symbols = reader.readBool();
+    return { length, lowercase, uppercase, numbers, symbols };
+}
+export function writePasswordGeneration(writer: WireWriter, value: PasswordGeneration): void {
+    writer.writeInt32(value.length);
+    writer.writeBool(value.lowercase);
+    writer.writeBool(value.uppercase);
+    writer.writeBool(value.numbers);
+    writer.writeBool(value.symbols);
+}
+
 export function readPasswordHealth(reader: WireReader): PasswordHealth {
     const credentials = reader.readList(() => readCheckedCredential(reader));
     return { $kind: "PasswordHealth", credentials };
@@ -50217,9 +50442,10 @@ export function readSetupDraftSpace(reader: WireReader): SetupDraftSpace {
     const isNew = reader.readBool();
     const customization = readSpaceCustomization(reader);
     const primaryId = (reader.readPresence() ? reader.readGuid() : null);
+    const folderId = (reader.readPresence() ? reader.readGuid() : null);
     const shownName = reader.readString();
     const paint = readSpacePaint(reader);
-    return { spaceId, profileId, isNew, customization, primaryId, shownName, paint };
+    return { spaceId, profileId, isNew, customization, primaryId, folderId, shownName, paint };
 }
 export function writeSetupDraftSpace(writer: WireWriter, value: SetupDraftSpace): void {
     writer.writeGuid(value.spaceId);
@@ -50229,6 +50455,12 @@ export function writeSetupDraftSpace(writer: WireWriter, value: SetupDraftSpace)
     if (value.primaryId !== null && value.primaryId !== undefined) {
         writer.writePresence(true);
         writer.writeGuid(value.primaryId);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.folderId !== null && value.folderId !== undefined) {
+        writer.writePresence(true);
+        writer.writeGuid(value.folderId);
     } else {
         writer.writePresence(false);
     }
@@ -51229,14 +51461,29 @@ export function writeSidebarSpaceTile(writer: WireWriter, value: SidebarSpaceTil
     writer.writeGuid(value.spaceId);
 }
 
+export function readSidebarSplitCard(reader: WireReader): SidebarSplitCard {
+    const tabId = reader.readGuid();
+    return { $kind: "SidebarSplitCard", tabId };
+}
+export function writeSidebarSplitCard(writer: WireWriter, value: SidebarSplitCard): void {
+    writer.writeGuid(value.tabId);
+}
+
 export function readSidebarSplitSlot(reader: WireReader): SidebarSplitSlot {
     const targetTabId = reader.readGuid();
     const index = reader.readInt32();
-    return { $kind: "SidebarSplitSlot", targetTabId, index };
+    const shape = (reader.readPresence() ? readSplitShape(reader) : null);
+    return { $kind: "SidebarSplitSlot", targetTabId, index, shape };
 }
 export function writeSidebarSplitSlot(writer: WireWriter, value: SidebarSplitSlot): void {
     writer.writeGuid(value.targetTabId);
     writer.writeInt32(value.index);
+    if (value.shape !== null && value.shape !== undefined) {
+        writer.writePresence(true);
+        writeSplitShape(writer, value.shape);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readSidebarTabCentre(reader: WireReader): SidebarTabCentre {
@@ -53210,11 +53457,18 @@ export function writeStoredSite(writer: WireWriter, value: StoredSite): void {
 export function readStrongPassword(reader: WireReader): StrongPassword {
     const requirements = readPasswordRequirements(reader);
     const style = readPasswordStyle(reader);
-    return { $kind: "StrongPassword", requirements, style };
+    const generation = (reader.readPresence() ? readPasswordGeneration(reader) : null);
+    return { $kind: "StrongPassword", requirements, style, generation };
 }
 export function writeStrongPassword(writer: WireWriter, value: StrongPassword): void {
     writePasswordRequirements(writer, value.requirements);
     writePasswordStyle(writer, value.style);
+    if (value.generation !== null && value.generation !== undefined) {
+        writer.writePresence(true);
+        writePasswordGeneration(writer, value.generation);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readStrongPasswordRecipe(reader: WireReader): StrongPasswordRecipe {
@@ -53262,6 +53516,14 @@ export function writeStrongPasswordRecipe(writer: WireWriter, value: StrongPassw
         writer.writePresence(false);
     }
     writer.writeBool(value.hasRandomAlternative);
+}
+
+export function readSubdomainsOfPublicSuffix(reader: WireReader): SubdomainsOfPublicSuffix {
+    const host = reader.readString();
+    return { $kind: "SubdomainsOfPublicSuffix", host };
+}
+export function writeSubdomainsOfPublicSuffix(writer: WireWriter, value: SubdomainsOfPublicSuffix): void {
+    writer.writeString(value.host);
 }
 
 export function readSwapSplitMembers(reader: WireReader): SwapSplitMembers {
@@ -55670,6 +55932,13 @@ export function readCornerRadiusPreset(reader: WireReader): CornerRadiusPreset {
     return CornerRadiusPreset.all[reader.readEnum(CornerRadiusPreset.all.length)]!;
 }
 export function writeCornerRadiusPreset(writer: WireWriter, value: CornerRadiusPreset): void {
+    writer.writeEnum(value.tag);
+}
+
+export function readCredentialAuthentication(reader: WireReader): CredentialAuthentication {
+    return CredentialAuthentication.all[reader.readEnum(CredentialAuthentication.all.length)]!;
+}
+export function writeCredentialAuthentication(writer: WireWriter, value: CredentialAuthentication): void {
     writer.writeEnum(value.tag);
 }
 

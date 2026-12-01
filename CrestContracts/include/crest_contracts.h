@@ -7,7 +7,7 @@
 
 /* SHA-256 of the canonical contract schema; pass it to crest_app_create. */
 #define CREST_CONTRACTS_FINGERPRINT_LENGTH 32u
-#define CREST_CONTRACTS_FINGERPRINT { 0xe8, 0x2d, 0xae, 0x75, 0xf9, 0x67, 0x14, 0x6e, 0x0a, 0xd8, 0xbf, 0x92, 0x30, 0x46, 0xad, 0xcb, 0x9d, 0xe1, 0x70, 0x72, 0x1b, 0xbe, 0xae, 0x8d, 0x9a, 0x69, 0x6d, 0xae, 0xa9, 0xc6, 0x97, 0xb8 }
+#define CREST_CONTRACTS_FINGERPRINT { 0xd2, 0x0a, 0x97, 0xa5, 0x5f, 0x65, 0x63, 0x8c, 0x71, 0xa9, 0x6a, 0xbf, 0x7d, 0x4f, 0x33, 0xb4, 0x05, 0x0b, 0x0f, 0x5a, 0xcb, 0x09, 0xc1, 0x3c, 0x3f, 0x66, 0xe0, 0x11, 0xdc, 0xe1, 0x74, 0x50 }
 
 /* SHA-256 of the engine contract alone; pass it to crest_engine_register. */
 #define CREST_ENGINE_CONTRACT_FINGERPRINT_LENGTH 32u
@@ -1234,8 +1234,9 @@
 /* SidebarLandingPlace tags */
 #define CREST_SIDEBAR_LANDING_PLACE_SIDEBAR_LIST_GAP 0u
 #define CREST_SIDEBAR_LANDING_PLACE_SIDEBAR_SPACE_TILE 1u
-#define CREST_SIDEBAR_LANDING_PLACE_SIDEBAR_SPLIT_SLOT 2u
-#define CREST_SIDEBAR_LANDING_PLACE_SIDEBAR_TAB_CENTRE 3u
+#define CREST_SIDEBAR_LANDING_PLACE_SIDEBAR_SPLIT_CARD 2u
+#define CREST_SIDEBAR_LANDING_PLACE_SIDEBAR_SPLIT_SLOT 3u
+#define CREST_SIDEBAR_LANDING_PLACE_SIDEBAR_TAB_CENTRE 4u
 
 /* SiteControlButton tags */
 #define CREST_SITE_CONTROL_BUTTON_SITE_CONTROL_COMMIT_BUTTON 0u

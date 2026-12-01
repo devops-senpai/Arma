@@ -35,7 +35,7 @@ export const brand = tokens.brand;
  */
 export const brandTheme = tokens.brandTheme;
 
-/** `CrestColor`'s status tones, light and dark, each 4.5:1 or more as text on Crest's surfaces. */
+/** `CrestColor`'s status tones, light and dark, each 4.5:1 or more as text on Arma's surfaces. */
 export const status = tokens.status;
 
 /** `CrestTypography` uses the platform text face for body copy and bundled Allo for display roles. */

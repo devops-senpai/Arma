@@ -24,7 +24,7 @@
         /** Whether the navigation buttons head the sidebar, as on the Mac, rather than the window's title bar. */
         readonly showsNavigation: boolean;
         readonly addressInSidebar?: boolean;
-        /** The window's downloads, inside Crest's own window; none in development. */
+        /** The window's downloads, inside Arma's own window; none in development. */
         readonly downloads: Downloads | null;
         /** The window's sidebar as the rest of the window reaches it, or the practice window's own. */
         readonly windowSidebar: WindowSidebar;
