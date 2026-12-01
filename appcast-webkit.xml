@@ -6,6 +6,32 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.140</title>
+            <pubDate>Mon, 30 Nov 2026 21:21:25 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1100140</sparkle:version>
+            <sparkle:shortVersionString>0.11.140</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Picture in Picture floats only a playing video, closing tabs goes back only to loaded ones, and a custom app icon from your own colors.
+
+### New
+- Draw a custom app icon from colors you pick.
+- Picture in Picture floats only a playing video, with skip buttons and a timeline, and honours pages that ask not to float.
+- Save in Folder offers New Folder.
+- Sites that sign in with NTLM ask for a username and password.
+
+### Improved
+- Closing a tab goes back only to a tab that's still loaded, and shows the tabs a pinned or saved page opened in the background first.
+- The sidebar list glides on each mouse wheel click.
+- Space switcher icons stay readable across themes.
+- A shared pinned tab offers the shown Space's tabs.
+
+### Fixed
+- Password suggestions answer only your own input.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.140/Arma-0.11.140.dmg" length="328007406" type="application/octet-stream" sparkle:edSignature="3l4n67Edx5F3Yurp7AFU+JTcvCGz4AJ9Rt1Csx68L+E7CCcHxsN4/Ba8eSup6jQgGZFNIXkTtOXCOebfJx92DA=="/>
+        </item>
+        <item>
             <title>0.11.139</title>
             <pubDate>Sat, 28 Nov 2026 19:20:08 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1402,6 +1428,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Fps0Wz7khJNdDz6gunIelXtzQSAQZwHRPttWWpXcAsOGtr8SK8Hj4bWx3ai5Ncmky38bZIKb+PioXgcdtpyXCw==
-length: 108700
+edSignature: iweMVtRqq4S4Y8XAMpIHJfB4ExduDHmgTn+qLg9hHeW3hpZpsKcSokDzXjD1JqJ2Wun6zrPGC1cNJqqVNteuAg==
+length: 110259
 -->
