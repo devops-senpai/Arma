@@ -55,13 +55,25 @@ public sealed record NativeTabContent(string Kind, Guid? ResourceId = null);
 
 /// Whether a Space offers to save and fill passwords, where it keeps them, and
 /// the sites the person asked it never to offer to save for. Only whether it offers
-/// them reaches the person's other devices.
+/// them reaches the person's other devices. <see cref="Authentication"/> is how often
+/// showing or copying a saved password asks to authenticate. The offer to save closes
+/// after <see cref="SavePromptSeconds"/>. <see cref="SuggestsInPrivateWindows"/> lets a
+/// private window suggest, never save, the Space's passwords. The
+/// `arma passwords` command reaches them only with <see cref="AllowsCommandLine"/>,
+/// and only through a session the person unlocked. Older records leave these
+/// out and take the defaults.
 public sealed record CredentialPreferences(bool IsEnabled, bool SyncsCrestPasswordsWithICloud, bool AlsoOffersSaveToSystemPasswords,
-    IReadOnlyList<CredentialOrigin> NeverSavedSites) {
+    IReadOnlyList<CredentialOrigin> NeverSavedSites, int SavePromptSeconds = CredentialPreferences.DefaultSavePromptSeconds) {
     #region Static Variables
 
     /// The most sites a Space keeps in its never-save list.
     public const int MaximumNeverSavedSites = 1000;
+
+    /// How long the offer to save stays up unless a person chooses, and the
+    /// range they choose from.
+    public const int DefaultSavePromptSeconds = 10;
+    public const int MinimumSavePromptSeconds = 3;
+    public const int MaximumSavePromptSeconds = 60;
 
     #endregion
 
@@ -80,6 +92,11 @@ public sealed record CredentialPreferences(bool IsEnabled, bool SyncsCrestPasswo
     /// Whether the person asked the Space never to offer to save for `site`.
     internal bool NeverSaves(CredentialOrigin site) => NeverSavedSites.Contains(site);
 
+    /// These preferences with each number held to its range.
+    internal CredentialPreferences Kept() => this with {
+        SavePromptSeconds = Math.Clamp(SavePromptSeconds, MinimumSavePromptSeconds, MaximumSavePromptSeconds)
+    };
+
     #endregion
 
     #region Actions - Equality
@@ -88,10 +105,12 @@ public sealed record CredentialPreferences(bool IsEnabled, bool SyncsCrestPasswo
         && IsEnabled == other.IsEnabled
         && SyncsCrestPasswordsWithICloud == other.SyncsCrestPasswordsWithICloud
         && AlsoOffersSaveToSystemPasswords == other.AlsoOffersSaveToSystemPasswords
-        && NeverSavedSites.SequenceEqual(other.NeverSavedSites);
+        && NeverSavedSites.SequenceEqual(other.NeverSavedSites)
+        && SavePromptSeconds == other.SavePromptSeconds;
 
     public override int GetHashCode() =>
-        HashCode.Combine(IsEnabled, SyncsCrestPasswordsWithICloud, AlsoOffersSaveToSystemPasswords, NeverSavedSites.Count);
+        HashCode.Combine(IsEnabled, SyncsCrestPasswordsWithICloud, AlsoOffersSaveToSystemPasswords, NeverSavedSites.Count,
+            SavePromptSeconds);
 
     #endregion
 }

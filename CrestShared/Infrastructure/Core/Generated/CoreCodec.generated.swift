@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0x78, 0x51, 0x86, 0x96, 0x02, 0xdd, 0xf4, 0xb5, 0x3c, 0xc6, 0x52, 0x11, 0x06, 0x03, 0x82, 0xa6, 0x3d, 0x1e, 0x37, 0x0d, 0xee, 0x6a, 0xa1, 0x2a, 0x2b, 0xe1, 0x68, 0x8f, 0xe8, 0x77, 0xc9, 0xfe
+        0xd7, 0x94, 0x02, 0x43, 0xb7, 0xa9, 0xea, 0xa4, 0x47, 0xaf, 0x12, 0x3a, 0x74, 0x6c, 0xf1, 0xb4, 0x1a, 0xbc, 0x55, 0xc8, 0x05, 0x42, 0xcc, 0x52, 0x35, 0x67, 0xb7, 0x5e, 0xde, 0xba, 0x2f, 0x5b
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -10348,7 +10348,8 @@ extension CredentialPreferences {
             let neverSavedSitesElement = try CredentialOrigin(from: &reader)
             neverSavedSites.append(neverSavedSitesElement)
         }
-        self.init(isEnabled: isEnabled, syncsCrestPasswordsWithICloud: syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords: alsoOffersSaveToSystemPasswords, neverSavedSites: neverSavedSites)
+        let savePromptSeconds = try reader.readInt()
+        self.init(isEnabled: isEnabled, syncsCrestPasswordsWithICloud: syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords: alsoOffersSaveToSystemPasswords, neverSavedSites: neverSavedSites, savePromptSeconds: savePromptSeconds)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -10359,6 +10360,7 @@ extension CredentialPreferences {
         for element0 in neverSavedSites {
             element0.encode(into: &writer)
         }
+        writer.writeInt(savePromptSeconds)
     }
 }
 
