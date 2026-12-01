@@ -12,7 +12,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// SHA-256 of the canonical contract schema.
     public static ReadOnlySpan<byte> Fingerprint => [
-        0xf4, 0xb1, 0x24, 0x5b, 0xeb, 0x03, 0x95, 0x02, 0x3b, 0xec, 0xb4, 0x44, 0xc7, 0x2c, 0xdd, 0xea, 0x68, 0x90, 0x9f, 0xec, 0x80, 0x2f, 0xf1, 0xbd, 0xc9, 0x4c, 0x1b, 0x3f, 0x3f, 0x2c, 0x70, 0x33
+        0x78, 0x51, 0x86, 0x96, 0x02, 0xdd, 0xf4, 0xb5, 0x3c, 0xc6, 0x52, 0x11, 0x06, 0x03, 0x82, 0xa6, 0x3d, 0x1e, 0x37, 0x0d, 0xee, 0x6a, 0xa1, 0x2a, 0x2b, 0xe1, 0x68, 0x8f, 0xe8, 0x77, 0xc9, 0xfe
     ];
 
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
@@ -29107,6 +29107,7 @@ public static class ContractCodec {
             reader.ReadGuid(),
             reader.ReadBool(),
             ReadSpaceCustomization(reader),
+            reader.ReadPresence() ? (Guid?)reader.ReadGuid() : null,
             reader.ReadPresence() ? (Guid?)reader.ReadGuid() : null);
         _ = reader.ReadString();
         _ = ReadSpacePaint(reader);
@@ -29123,6 +29124,12 @@ public static class ContractCodec {
         if (value.PrimaryId is { } presentPrimaryId) {
             writer.WritePresence(true);
             writer.WriteGuid(presentPrimaryId);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.FolderId is { } presentFolderId) {
+            writer.WritePresence(true);
+            writer.WriteGuid(presentFolderId);
         } else {
             writer.WritePresence(false);
         }
