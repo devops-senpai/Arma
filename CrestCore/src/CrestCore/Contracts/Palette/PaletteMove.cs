@@ -29,6 +29,13 @@ public sealed record PaletteSettingsMove(SettingsDestination Destination, Rememb
 /// `Text`: The answer to copy.
 public sealed record PaletteCopyMove(string Text) : PaletteMove;
 
+/// Applies the Arma theme `ThemeId` to the shown Space.
+public sealed record PaletteThemeMove(Guid ThemeId) : PaletteMove;
+
+/// Runs the tool-scope choice `ChoiceId`, which the platform keeps; one that
+/// `StepsInto` more choices keeps the palette open on them.
+public sealed record PaletteChoiceMove(Guid ChoiceId, bool StepsInto) : PaletteMove;
+
 /// Opens an address through a native destination.
 /// `Origin`: The source of the navigation.
 /// `Address`: The address to open.
