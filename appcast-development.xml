@@ -6,6 +6,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.142</title>
+            <pubDate>Mon, 30 Nov 2026 22:18:57 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1100142</sparkle:version>
+            <sparkle:shortVersionString>0.11.142</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Synced with Crest's shared-core rebuild: Setup, the command palette, sidebar drags, Split View widths and Settings now run from the shared core, with all of Arma's own features carried over.
+
+### Improved
+- Split View keeps each page's share of the width when a page joins, leaves or moves, instead of resetting the others.
+- Setup, the command palette, sidebar selection and drags, Split View widths, find and zoom, page questions, Site Controls, update status and Settings pages follow one shared set of rules.
+
+### Fixed
+- Settings shows Automation beside Agents again.
+- About's feedback, issue and roadmap links open Arma's GitHub.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.142/Arma-0.11.142.dmg" length="331485549" type="application/octet-stream" sparkle:edSignature="pqqxHgaFw8wRoF9gLJBOSYl4CXyhvgK+h73AhTUNQ42/dNrF0mmKqsc1WyyXo7soLVLu/e3LTlKiBtJuqr8WBQ=="/>
+        </item>
+        <item>
             <title>0.11.141</title>
             <pubDate>Mon, 30 Nov 2026 21:27:24 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1512,6 +1532,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Bw9Wn0ukAGEJnrpVeHy0RC1HxNhdRrR2o/1Sp5ijwKMzK80h0kjZqnVmbN0nZiVmvSyPGTQzd90xsWSYoYS7AA==
-length: 115365
+edSignature: yy+nKvF7V4HG6fI5GooyeNuSRUuXqSSKFL/s3Mzql6ApwcRPyrLNMBOIVLKSpkIGaoOEimSOOjNO5p0bBlUPBw==
+length: 116834
 -->
