@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0x73, 0x79, 0x33, 0x63, 0x1a, 0x58, 0x58, 0x57, 0x4c, 0x0d, 0x8d, 0x2f, 0xaf, 0xb7, 0x78, 0x6e, 0x84, 0xb3, 0x01, 0xd0, 0x1b, 0xe5, 0x51, 0xe5, 0xbb, 0x06, 0x09, 0x2a, 0xdc, 0xd9, 0x19, 0x5a
+        0xcb, 0xcb, 0x5a, 0xe3, 0xda, 0xcd, 0x49, 0x66, 0x02, 0xf2, 0x1a, 0x51, 0x55, 0x69, 0xaa, 0x89, 0xeb, 0x8c, 0x28, 0xef, 0x2b, 0xcf, 0x3e, 0x0b, 0x8e, 0x8b, 0x42, 0x63, 0x99, 0xb3, 0x02, 0xdc
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -25563,7 +25563,20 @@ extension PaletteMatches {
         } else {
             themes = nil
         }
-        self.init(origin: origin, text: text, narrowing: narrowing, allowsCompletion: allowsCompletion, pasteboard: pasteboard, remote: remote, pageFacts: pageFacts, themes: themes)
+        let choices: [PaletteToolChoice]?
+        if try reader.readPresence() {
+            let choicesValueCount = try reader.readCount()
+            var choicesValue: [PaletteToolChoice] = []
+            choicesValue.reserveCapacity(choicesValueCount)
+            for _ in 0..<choicesValueCount {
+                let choicesValueElement = try PaletteToolChoice(from: &reader)
+                choicesValue.append(choicesValueElement)
+            }
+            choices = choicesValue
+        } else {
+            choices = nil
+        }
+        self.init(origin: origin, text: text, narrowing: narrowing, allowsCompletion: allowsCompletion, pasteboard: pasteboard, remote: remote, pageFacts: pageFacts, themes: themes, choices: choices)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -25590,6 +25603,15 @@ extension PaletteMatches {
             writer.writePresence(false)
         }
         if let present0 = themes {
+            writer.writePresence(true)
+            writer.writeCount(present0.count)
+            for element1 in present0 {
+                element1.encode(into: &writer)
+            }
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = choices {
             writer.writePresence(true)
             writer.writeCount(present0.count)
             for element1 in present0 {
@@ -26351,6 +26373,27 @@ extension PaletteTilePaint {
         palette.encode(into: &writer)
         background.encode(into: &writer)
         accent.encode(into: &writer)
+    }
+}
+
+extension PaletteToolChoice {
+    init(from reader: inout WireReader) throws(WireError) {
+        let id = try reader.readUUID()
+        let scope = try PaletteScope(from: &reader)
+        let name = try reader.readString()
+        let detail = try reader.readString()
+        let symbol = try reader.readString()
+        let stepsInto = try reader.readBool()
+        self.init(id: id, scope: scope, name: name, detail: detail, symbol: symbol, stepsInto: stepsInto)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeUUID(id)
+        scope.encode(into: &writer)
+        writer.writeString(name)
+        writer.writeString(detail)
+        writer.writeString(symbol)
+        writer.writeBool(stepsInto)
     }
 }
 

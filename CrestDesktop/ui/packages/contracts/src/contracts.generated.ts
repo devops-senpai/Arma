@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0x73, 0x79, 0x33, 0x63, 0x1a, 0x58, 0x58, 0x57, 0x4c, 0x0d, 0x8d, 0x2f, 0xaf, 0xb7, 0x78, 0x6e, 0x84, 0xb3, 0x01, 0xd0, 0x1b, 0xe5, 0x51, 0xe5, 0xbb, 0x06, 0x09, 0x2a, 0xdc, 0xd9, 0x19, 0x5a);
+export const fingerprint = Uint8Array.of(0xcb, 0xcb, 0x5a, 0xe3, 0xda, 0xcd, 0x49, 0x66, 0x02, 0xf2, 0x1a, 0x51, 0x55, 0x69, 0xaa, 0x89, 0xeb, 0x8c, 0x28, 0xef, 0x2b, 0xcf, 0x3e, 0x0b, 0x8e, 0x8b, 0x42, 0x63, 0x99, 0xb3, 0x02, 0xdc);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0x3b, 0xd7, 0x0f, 0xc3, 0xf2, 0x54, 0x63, 0xf2, 0x7c, 0x02, 0x95, 0x48, 0x42, 0x81, 0xd7, 0x0a, 0x25, 0xd3, 0x08, 0xf9, 0x45, 0x39, 0x03, 0x7b, 0xe2, 0x49, 0x27, 0x64, 0xa7, 0x9c, 0x75, 0xf0);
 
@@ -6433,6 +6433,7 @@ const PaletteRowKind_Calculation: PaletteRowKind = Object.freeze({ tag: 12, name
 const PaletteRowKind_PasteAndGo: PaletteRowKind = Object.freeze({ tag: 13, name: "pasteAndGo", symbol: "doc.on.clipboard", action: null, label: "Clipboard", isPrimary: true });
 const PaletteRowKind_Scope: PaletteRowKind = Object.freeze({ tag: 14, name: "scope", symbol: "line.3.horizontal.decrease", action: "Search", label: "Scope", isPrimary: false });
 const PaletteRowKind_Theme: PaletteRowKind = Object.freeze({ tag: 15, name: "theme", symbol: "paintpalette", action: "Apply Theme", label: "Theme", isPrimary: false });
+const PaletteRowKind_Choice: PaletteRowKind = Object.freeze({ tag: 16, name: "choice", symbol: "sparkles", action: "Open", label: "Choice", isPrimary: false });
 export const PaletteRowKind = Object.freeze({
     openAddress: PaletteRowKind_OpenAddress,
     search: PaletteRowKind_Search,
@@ -6450,7 +6451,8 @@ export const PaletteRowKind = Object.freeze({
     pasteAndGo: PaletteRowKind_PasteAndGo,
     scope: PaletteRowKind_Scope,
     theme: PaletteRowKind_Theme,
-    all: [PaletteRowKind_OpenAddress, PaletteRowKind_Search, PaletteRowKind_SearchSuggestion, PaletteRowKind_Tab, PaletteRowKind_PinnedTab, PaletteRowKind_SavedTab, PaletteRowKind_Folder, PaletteRowKind_Command, PaletteRowKind_History, PaletteRowKind_Space, PaletteRowKind_ArchivedTab, PaletteRowKind_SettingsPage, PaletteRowKind_Calculation, PaletteRowKind_PasteAndGo, PaletteRowKind_Scope, PaletteRowKind_Theme] as readonly PaletteRowKind[],
+    choice: PaletteRowKind_Choice,
+    all: [PaletteRowKind_OpenAddress, PaletteRowKind_Search, PaletteRowKind_SearchSuggestion, PaletteRowKind_Tab, PaletteRowKind_PinnedTab, PaletteRowKind_SavedTab, PaletteRowKind_Folder, PaletteRowKind_Command, PaletteRowKind_History, PaletteRowKind_Space, PaletteRowKind_ArchivedTab, PaletteRowKind_SettingsPage, PaletteRowKind_Calculation, PaletteRowKind_PasteAndGo, PaletteRowKind_Scope, PaletteRowKind_Theme, PaletteRowKind_Choice] as readonly PaletteRowKind[],
     named(name: string | null | undefined): PaletteRowKind | undefined {
         return PaletteRowKind.all.find(member => member.name === name);
     },
@@ -6984,6 +6986,11 @@ const PaletteSection_Spaces: PaletteSection = Object.freeze({ tag: 8, name: "spa
 const PaletteSection_Archived: PaletteSection = Object.freeze({ tag: 9, name: "archived", title: "Archived Tabs", limit: 3, restingLimit: 0, scopedLimit: 30 });
 const PaletteSection_Results: PaletteSection = Object.freeze({ tag: 10, name: "results", title: null, limit: 12, restingLimit: 0, scopedLimit: 0 });
 const PaletteSection_Themes: PaletteSection = Object.freeze({ tag: 11, name: "themes", title: "Themes", limit: 3, restingLimit: 0, scopedLimit: 30 });
+const PaletteSection_Extensions: PaletteSection = Object.freeze({ tag: 12, name: "extensions", title: "Extensions", limit: 0, restingLimit: 0, scopedLimit: 30 });
+const PaletteSection_Engine: PaletteSection = Object.freeze({ tag: 13, name: "engine", title: "Engine", limit: 0, restingLimit: 0, scopedLimit: 30 });
+const PaletteSection_Developer: PaletteSection = Object.freeze({ tag: 14, name: "developer", title: "Developer", limit: 0, restingLimit: 0, scopedLimit: 30 });
+const PaletteSection_CommandLine: PaletteSection = Object.freeze({ tag: 15, name: "commandLine", title: "Command Line", limit: 0, restingLimit: 0, scopedLimit: 30 });
+const PaletteSection_Update: PaletteSection = Object.freeze({ tag: 16, name: "update", title: "Software Update", limit: 0, restingLimit: 0, scopedLimit: 30 });
 export const PaletteSection = Object.freeze({
     intent: PaletteSection_Intent,
     searchSuggestions: PaletteSection_SearchSuggestions,
@@ -6997,7 +7004,12 @@ export const PaletteSection = Object.freeze({
     archived: PaletteSection_Archived,
     results: PaletteSection_Results,
     themes: PaletteSection_Themes,
-    all: [PaletteSection_Intent, PaletteSection_SearchSuggestions, PaletteSection_RecentTabs, PaletteSection_Tabs, PaletteSection_Actions, PaletteSection_Saved, PaletteSection_History, PaletteSection_TopHit, PaletteSection_Spaces, PaletteSection_Archived, PaletteSection_Results, PaletteSection_Themes] as readonly PaletteSection[],
+    extensions: PaletteSection_Extensions,
+    engine: PaletteSection_Engine,
+    developer: PaletteSection_Developer,
+    commandLine: PaletteSection_CommandLine,
+    update: PaletteSection_Update,
+    all: [PaletteSection_Intent, PaletteSection_SearchSuggestions, PaletteSection_RecentTabs, PaletteSection_Tabs, PaletteSection_Actions, PaletteSection_Saved, PaletteSection_History, PaletteSection_TopHit, PaletteSection_Spaces, PaletteSection_Archived, PaletteSection_Results, PaletteSection_Themes, PaletteSection_Extensions, PaletteSection_Engine, PaletteSection_Developer, PaletteSection_CommandLine, PaletteSection_Update] as readonly PaletteSection[],
     named(name: string | null | undefined): PaletteSection | undefined {
         return PaletteSection.all.find(member => member.name === name);
     },
@@ -7026,10 +7038,15 @@ const PaletteSource_Spaces: PaletteSource = Object.freeze({ tag: 5, name: "space
 const PaletteSource_ArchivedTabs: PaletteSource = Object.freeze({ tag: 6, name: "archivedTabs", title: "Archived Tabs", detail: null, section: PaletteSection_Archived, isSection: true, isEnabledByDefault: false, restingSection: null, defaultLimit: 3, isArranged: true });
 const PaletteSource_Suggestions: PaletteSource = Object.freeze({ tag: 7, name: "suggestions", title: "Search Suggestions", detail: null, section: PaletteSection_SearchSuggestions, isSection: true, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: false });
 const PaletteSource_SettingsPages: PaletteSource = Object.freeze({ tag: 8, name: "settingsPages", title: "Settings Pages", detail: "Finds Settings pages by name.", section: PaletteSection_Actions, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: false });
-const PaletteSource_Scopes: PaletteSource = Object.freeze({ tag: 9, name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions, @spaces or @themes, then a space or Tab, to show only that kind.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 2, isArranged: false });
+const PaletteSource_Scopes: PaletteSource = Object.freeze({ tag: 9, name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions, @spaces, @themes, @extensions, @engine, @developer, @cli or @update, then a space or Tab, to show only that kind.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 2, isArranged: false });
 const PaletteSource_Calculator: PaletteSource = Object.freeze({ tag: 10, name: "calculator", title: "Calculator", detail: "Answers arithmetic such as 24 * 7. Return copies the answer.", section: PaletteSection_TopHit, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 1, isArranged: false });
 const PaletteSource_PasteAndGo: PaletteSource = Object.freeze({ tag: 11, name: "pasteAndGo", title: "Paste and Go", detail: "Offers the address you copied when the palette opens.", section: PaletteSection_Intent, isSection: false, isEnabledByDefault: false, restingSection: null, defaultLimit: 2, isArranged: false });
 const PaletteSource_Themes: PaletteSource = Object.freeze({ tag: 12, name: "themes", title: "Themes", detail: null, section: PaletteSection_Themes, isSection: true, isEnabledByDefault: true, restingSection: null, defaultLimit: 3, isArranged: true });
+const PaletteSource_Extensions: PaletteSource = Object.freeze({ tag: 13, name: "extensions", title: "Extensions", detail: "Type @extensions to open an engine's extensions.", section: PaletteSection_Extensions, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
+const PaletteSource_Engine: PaletteSource = Object.freeze({ tag: 14, name: "engine", title: "Engine", detail: "Type @engine to move the page, or its site, to another engine.", section: PaletteSection_Engine, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
+const PaletteSource_Developer: PaletteSource = Object.freeze({ tag: 15, name: "developer", title: "Developer Tools", detail: "Type @developer to open the page's developer tools.", section: PaletteSection_Developer, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
+const PaletteSource_CommandLine: PaletteSource = Object.freeze({ tag: 16, name: "commandLine", title: "Command Line", detail: "Type @cli to set up the arma command for your terminal.", section: PaletteSection_CommandLine, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
+const PaletteSource_Update: PaletteSource = Object.freeze({ tag: 17, name: "update", title: "Software Update", detail: "Type @update to check for a new version.", section: PaletteSection_Update, isSection: false, isEnabledByDefault: true, restingSection: null, defaultLimit: 0, isArranged: false });
 export const PaletteSource = Object.freeze({
     recentTabs: PaletteSource_RecentTabs,
     openTabs: PaletteSource_OpenTabs,
@@ -7044,7 +7061,12 @@ export const PaletteSource = Object.freeze({
     calculator: PaletteSource_Calculator,
     pasteAndGo: PaletteSource_PasteAndGo,
     themes: PaletteSource_Themes,
-    all: [PaletteSource_RecentTabs, PaletteSource_OpenTabs, PaletteSource_Saved, PaletteSource_History, PaletteSource_Actions, PaletteSource_Spaces, PaletteSource_ArchivedTabs, PaletteSource_Suggestions, PaletteSource_SettingsPages, PaletteSource_Scopes, PaletteSource_Calculator, PaletteSource_PasteAndGo, PaletteSource_Themes] as readonly PaletteSource[],
+    extensions: PaletteSource_Extensions,
+    engine: PaletteSource_Engine,
+    developer: PaletteSource_Developer,
+    commandLine: PaletteSource_CommandLine,
+    update: PaletteSource_Update,
+    all: [PaletteSource_RecentTabs, PaletteSource_OpenTabs, PaletteSource_Saved, PaletteSource_History, PaletteSource_Actions, PaletteSource_Spaces, PaletteSource_ArchivedTabs, PaletteSource_Suggestions, PaletteSource_SettingsPages, PaletteSource_Scopes, PaletteSource_Calculator, PaletteSource_PasteAndGo, PaletteSource_Themes, PaletteSource_Extensions, PaletteSource_Engine, PaletteSource_Developer, PaletteSource_CommandLine, PaletteSource_Update] as readonly PaletteSource[],
     named(name: string | null | undefined): PaletteSource | undefined {
         return PaletteSource.all.find(member => member.name === name);
     },
@@ -7066,6 +7088,11 @@ const PaletteScope_History: PaletteScope = Object.freeze({ tag: 2, name: "histor
 const PaletteScope_Actions: PaletteScope = Object.freeze({ tag: 3, name: "actions", keyword: "@actions", title: "Actions", symbol: "command", source: PaletteSource_Actions });
 const PaletteScope_Spaces: PaletteScope = Object.freeze({ tag: 4, name: "spaces", keyword: "@spaces", title: "Spaces", symbol: "square.stack", source: PaletteSource_Spaces });
 const PaletteScope_Themes: PaletteScope = Object.freeze({ tag: 5, name: "themes", keyword: "@themes", title: "Themes", symbol: "paintpalette", source: PaletteSource_Themes });
+const PaletteScope_Extensions: PaletteScope = Object.freeze({ tag: 6, name: "extensions", keyword: "@extensions", title: "Extensions", symbol: "puzzlepiece.extension", source: PaletteSource_Extensions });
+const PaletteScope_Engine: PaletteScope = Object.freeze({ tag: 7, name: "engine", keyword: "@engine", title: "Engine", symbol: "arrow.triangle.swap", source: PaletteSource_Engine });
+const PaletteScope_Developer: PaletteScope = Object.freeze({ tag: 8, name: "developer", keyword: "@developer", title: "Developer", symbol: "hammer", source: PaletteSource_Developer });
+const PaletteScope_CommandLine: PaletteScope = Object.freeze({ tag: 9, name: "cli", keyword: "@cli", title: "Command Line", symbol: "terminal", source: PaletteSource_CommandLine });
+const PaletteScope_Update: PaletteScope = Object.freeze({ tag: 10, name: "update", keyword: "@update", title: "Software Update", symbol: "arrow.down.circle", source: PaletteSource_Update });
 export const PaletteScope = Object.freeze({
     tabs: PaletteScope_Tabs,
     saved: PaletteScope_Saved,
@@ -7073,7 +7100,12 @@ export const PaletteScope = Object.freeze({
     actions: PaletteScope_Actions,
     spaces: PaletteScope_Spaces,
     themes: PaletteScope_Themes,
-    all: [PaletteScope_Tabs, PaletteScope_Saved, PaletteScope_History, PaletteScope_Actions, PaletteScope_Spaces, PaletteScope_Themes] as readonly PaletteScope[],
+    extensions: PaletteScope_Extensions,
+    engine: PaletteScope_Engine,
+    developer: PaletteScope_Developer,
+    commandLine: PaletteScope_CommandLine,
+    update: PaletteScope_Update,
+    all: [PaletteScope_Tabs, PaletteScope_Saved, PaletteScope_History, PaletteScope_Actions, PaletteScope_Spaces, PaletteScope_Themes, PaletteScope_Extensions, PaletteScope_Engine, PaletteScope_Developer, PaletteScope_CommandLine, PaletteScope_Update] as readonly PaletteScope[],
     named(name: string | null | undefined): PaletteScope | undefined {
         return PaletteScope.all.find(member => member.name === name);
     },
@@ -12554,7 +12586,7 @@ export interface AppPreferences {
     readonly hidesNowPlaying: boolean;
 }
 export const AppPreferencesStatics = Object.freeze({
-    default: Object.freeze({ startup: StartupBehavior_ShowStartPage, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false, hidesNowPlaying: false }),
+    default: Object.freeze({ startup: StartupBehavior_ShowStartPage, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false, hidesNowPlaying: false }),
 });
 
 export interface AppPreferencesChanged {
@@ -20518,6 +20550,7 @@ export interface PaletteMatches {
     readonly remote: PaletteRemoteReply | null;
     readonly pageFacts: CommandPageFacts | null;
     readonly themes: readonly PaletteTheme[] | null;
+    readonly choices: readonly PaletteToolChoice[] | null;
 }
 export function PaletteMatches(fields: Omit<PaletteMatches, "$kind">): PaletteMatches {
     return { $kind: "PaletteMatches", ...fields };
@@ -20587,7 +20620,7 @@ export interface PalettePreferences {
 export const PalettePreferencesStatics = Object.freeze({
     maximumLimit: 50,
     offeredLimits: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20]),
-    default: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }),
+    default: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }),
 });
 
 export interface PaletteProviderChip {
@@ -20780,6 +20813,15 @@ export interface PaletteTilePaint {
     readonly palette: SpacePalette;
     readonly background: DrawnFill;
     readonly accent: DrawnFill;
+}
+
+export interface PaletteToolChoice {
+    readonly id: string;
+    readonly scope: PaletteScope;
+    readonly name: string;
+    readonly detail: string;
+    readonly symbol: string;
+    readonly stepsInto: boolean;
 }
 
 export interface PaletteUnfiltered {
@@ -49115,7 +49157,8 @@ export function readPaletteMatches(reader: WireReader): PaletteMatches {
     const remote = (reader.readPresence() ? readPaletteRemoteReply(reader) : null);
     const pageFacts = (reader.readPresence() ? readCommandPageFacts(reader) : null);
     const themes = (reader.readPresence() ? reader.readList(() => readPaletteTheme(reader)) : null);
-    return { $kind: "PaletteMatches", origin, text, narrowing, allowsCompletion, pasteboard, remote, pageFacts, themes };
+    const choices = (reader.readPresence() ? reader.readList(() => readPaletteToolChoice(reader)) : null);
+    return { $kind: "PaletteMatches", origin, text, narrowing, allowsCompletion, pasteboard, remote, pageFacts, themes, choices };
 }
 export function writePaletteMatches(writer: WireWriter, value: PaletteMatches): void {
     writePaletteOrigin(writer, value.origin);
@@ -49145,6 +49188,15 @@ export function writePaletteMatches(writer: WireWriter, value: PaletteMatches): 
         writer.writeCount(value.themes.length);
         for (const themesValueItem of value.themes) {
             writePaletteTheme(writer, themesValueItem);
+        }
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.choices !== null && value.choices !== undefined) {
+        writer.writePresence(true);
+        writer.writeCount(value.choices.length);
+        for (const choicesValueItem of value.choices) {
+            writePaletteToolChoice(writer, choicesValueItem);
         }
     } else {
         writer.writePresence(false);
@@ -49625,6 +49677,24 @@ export function writePaletteTilePaint(writer: WireWriter, value: PaletteTilePain
     writeSpacePalette(writer, value.palette);
     writeDrawnFill(writer, value.background);
     writeDrawnFill(writer, value.accent);
+}
+
+export function readPaletteToolChoice(reader: WireReader): PaletteToolChoice {
+    const id = reader.readGuid();
+    const scope = readPaletteScope(reader);
+    const name = reader.readString();
+    const detail = reader.readString();
+    const symbol = reader.readString();
+    const stepsInto = reader.readBool();
+    return { id, scope, name, detail, symbol, stepsInto };
+}
+export function writePaletteToolChoice(writer: WireWriter, value: PaletteToolChoice): void {
+    writer.writeGuid(value.id);
+    writePaletteScope(writer, value.scope);
+    writer.writeString(value.name);
+    writer.writeString(value.detail);
+    writer.writeString(value.symbol);
+    writer.writeBool(value.stepsInto);
 }
 
 export function readPaletteUnfiltered(reader: WireReader): PaletteUnfiltered {
