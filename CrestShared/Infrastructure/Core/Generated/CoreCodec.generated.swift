@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0x32, 0xc9, 0xd4, 0x51, 0x86, 0x65, 0xcc, 0x14, 0x2d, 0x7e, 0x2d, 0x2e, 0xa9, 0x09, 0x32, 0xe3, 0x1b, 0x60, 0xa6, 0x09, 0x8d, 0xb2, 0xd0, 0x79, 0x00, 0x92, 0x72, 0x96, 0x82, 0x41, 0x67, 0xa2
+        0x44, 0xc3, 0x17, 0x09, 0xe3, 0xd3, 0xc8, 0x00, 0x21, 0x9a, 0xbf, 0xd3, 0x98, 0x1f, 0x1b, 0x6e, 0x90, 0x2d, 0x50, 0xcc, 0xa3, 0xae, 0xcb, 0x5c, 0x99, 0xcc, 0xcd, 0xe1, 0xcb, 0xb7, 0x47, 0x59
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -26197,6 +26197,25 @@ extension PasskeyAccessVerdict {
     }
 }
 
+extension PasswordGeneration {
+    init(from reader: inout WireReader) throws(WireError) {
+        let length = try reader.readInt()
+        let lowercase = try reader.readBool()
+        let uppercase = try reader.readBool()
+        let numbers = try reader.readBool()
+        let symbols = try reader.readBool()
+        self.init(length: length, lowercase: lowercase, uppercase: uppercase, numbers: numbers, symbols: symbols)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeInt(length)
+        writer.writeBool(lowercase)
+        writer.writeBool(uppercase)
+        writer.writeBool(numbers)
+        writer.writeBool(symbols)
+    }
+}
+
 extension PasswordHealth {
     init(from reader: inout WireReader) throws(WireError) {
         let credentialsCount = try reader.readCount()
@@ -39035,12 +39054,25 @@ extension StrongPassword {
     init(from reader: inout WireReader) throws(WireError) {
         let requirements = try PasswordRequirements(from: &reader)
         let style = try PasswordStyle(from: &reader)
-        self.init(requirements: requirements, style: style)
+        let generation: PasswordGeneration?
+        if try reader.readPresence() {
+            let generationValue = try PasswordGeneration(from: &reader)
+            generation = generationValue
+        } else {
+            generation = nil
+        }
+        self.init(requirements: requirements, style: style, generation: generation)
     }
 
     func encode(into writer: inout WireWriter) {
         requirements.encode(into: &writer)
         style.encode(into: &writer)
+        if let present0 = generation {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
     }
 
     func encodeQuery(into writer: inout WireWriter) {
