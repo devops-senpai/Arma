@@ -83,6 +83,9 @@ struct BrowserCommandPalette: View {
             if !model.isCompletionSourceAvailable { model.sourceBecameUnavailable() }
             model.close()
         }
+        .onReceive(NotificationCenter.default.publisher(for: .browserPaletteChoicesChanged)) { _ in
+            model.choicesChanged()
+        }
     }
 }
 
