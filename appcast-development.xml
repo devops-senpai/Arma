@@ -6,6 +6,27 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.144</title>
+            <pubDate>Wed, 02 Dec 2026 17:31:04 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1100144</sparkle:version>
+            <sparkle:shortVersionString>0.11.144</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Chromium 158.0.8127.108 with 229 security fixes, media keys, and private hover previews for locked Spaces.
+
+### Improved
+- Chromium is updated to 158.0.8127.108, with 229 upstream security fixes, 21 of them critical.
+- The Play/Pause key controls media in Arma, and other apps get the key when Arma has no active media.
+- The Next Track and Previous Track keys move one track at a time.
+
+### Fixed
+- Arma no longer crashes on macOS 15 when extensions are pinned to the page bar.
+- Locked Spaces keep tab, folder and pinned tile details hidden when you hover.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.144/Arma-0.11.144.dmg" length="332677608" type="application/octet-stream" sparkle:edSignature="2cwxLA3V7q7JKWmuPKeWI8d+5x31wYfXh1+WMIDZblKwW9z4lbUmWuDb2Gud8qv9ewDNHWe0y67IJd2CAebaCg=="/>
+        </item>
+        <item>
             <title>0.11.143</title>
             <pubDate>Tue, 01 Dec 2026 22:12:17 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1562,6 +1583,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: OF3TjG5978HiEiNdNTkcH9W7JnnLp/AkyZHYWmGTqk7KsOUAFyprL9HTNxA67oXm9CYL6SzV0UyKggFzduHQBw==
-length: 119046
+edSignature: 1TvYLjRsA3DaTcL1Aj1ciOI/YJM88TYSxQG5DDOoWgi9ar4rf/XR5cRM9r5Wom8L6w47AruagY3b+3m0FKxIAg==
+length: 120437
 -->
