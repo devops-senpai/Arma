@@ -76,7 +76,7 @@ export class WindowActionPerformer implements PlatformActionPerformer {
     // #region Static Variables
 
     /** What the person is told of a refused action whose rule says nothing of its own. */
-    private static readonly unexplained = "Crest couldn’t complete that. Try again.";
+    private static readonly unexplained = "Arma couldn’t complete that. Try again.";
 
     // #endregion
 

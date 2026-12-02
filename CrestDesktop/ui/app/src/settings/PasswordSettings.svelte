@@ -18,7 +18,7 @@
 
 <div class="settings-column password-settings" data-testid="password-settings">
     <div class="settings-form">
-        <h3>Crest Passwords</h3>
+        <h3>Arma Passwords</h3>
         <div class="settings-row">
             <label for="password-space">Space</label>
             <select
@@ -50,7 +50,7 @@
     <section class="settings-form" aria-label="Saved passwords">
         <h3>Saved passwords</h3>
         {#if model.failed}
-            <p role="status">Crest couldn’t read this Space’s saved passwords.</p>
+            <p role="status">Arma couldn’t read this Space’s saved passwords.</p>
         {:else if !model.list}
             <p role="status">Loading saved passwords…</p>
         {:else if model.locked}
@@ -59,7 +59,7 @@
                 <SymbolIcon name="lock.open.fill" size={13} />{model.unlockLabel}
             </button>
         {:else if !model.available}
-            <p role="status">Crest couldn’t read this Space’s saved passwords.</p>
+            <p role="status">Arma couldn’t read this Space’s saved passwords.</p>
         {:else}
             <div class="password-controls">
                 <label class="settings-search">

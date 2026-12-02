@@ -175,7 +175,7 @@ export class ShellChannel {
         const chrome = this.host.chrome;
         const send = chrome?.send;
         if (!chrome || typeof send !== "function") {
-            return Promise.reject(new Error(`Crest's Chromium shell bridge is unavailable for ${request.name}.`));
+            return Promise.reject(new Error(`Arma's Chromium shell bridge is unavailable for ${request.name}.`));
         }
         return new Promise<CoreReply>((resolve, reject) => {
             signal?.throwIfAborted();

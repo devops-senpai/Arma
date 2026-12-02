@@ -5,7 +5,7 @@ import type { QuitQuestions } from "./QuitQuestions.svelte";
 import QuitSuppression from "./QuitSuppression.svelte";
 
 /**
- * "Quit Crest?", which the window asks before Crest quits where the person
+ * "Quit Arma?", which the window asks before Crest quits where the person
  * chose to be asked, as the Mac's `BrowserMacQuit.confirmPersonsQuit` asks
  * it: Quit, the default, and Cancel, with Don't Ask Again, which stops it
  * asking once the person quits.
@@ -15,7 +15,7 @@ export class QuitConfirmation extends QuitQuestion {
 
     private readonly questions: QuitQuestions;
 
-    public readonly title = "Quit Crest?";
+    public readonly title = "Quit Arma?";
     public readonly warns = false;
     public readonly elementId = "crest-quit-confirmation";
     public readonly buttons: readonly QuitButton[];

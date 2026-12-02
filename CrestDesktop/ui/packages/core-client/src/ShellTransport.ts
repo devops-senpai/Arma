@@ -407,7 +407,7 @@ export class ShellTransport implements CoreTransport, ShellHostReceiver {
     /** Supplies the core's device-wide spelling preference before the first pages open. */
     public async configurePageSpelling(enabled: boolean): Promise<void> {
         const reply = await this.channel.callOne(ShellRequest.configurePageSpelling, enabled);
-        if (!ReplyStatus.from(reply.status).isOk) throw new Error("Crest could not configure page spelling.");
+        if (!ReplyStatus.from(reply.status).isOk) throw new Error("Arma could not configure page spelling.");
     }
 
     /** Reads a live page's factor and starts receiving its future engine zoom changes. */
@@ -974,7 +974,7 @@ export class ShellTransport implements CoreTransport, ShellHostReceiver {
     }
 
     /**
-     * Opens Windows' Default apps settings on Crest's own page, where the
+     * Opens Windows' Default apps settings on Arma's own page, where the
      * person makes Crest their browser; Windows lets no app do it for them.
      * Answers whether the settings opened.
      */
@@ -983,7 +983,7 @@ export class ShellTransport implements CoreTransport, ShellHostReceiver {
         return ReplyStatus.from(reply.status).isOk;
     }
 
-    /** This installed build's update settings, or null where Crest isn't installed. */
+    /** This installed build's update settings, or null where Arma isn't installed. */
     public async updateSettings(): Promise<ShellUpdateSettings | null> {
         const reply = await this.channel.call(ShellRequest.updateSettings);
         if (!ReplyStatus.from(reply.status).isOk) return null;
@@ -1019,7 +1019,7 @@ export class ShellTransport implements CoreTransport, ShellHostReceiver {
         return ShellUpdateOutcome.fromReply(reply, this.channel);
     }
 
-    /** How the last update's install went, as this launch found it; none where Crest isn't installed. */
+    /** How the last update's install went, as this launch found it; none where Arma isn't installed. */
     public async updateReport(): Promise<ShellInstallReport> {
         const reply = await this.channel.call(ShellRequest.updateReport);
         return ShellInstallResult.fromReply(reply, this.channel);
