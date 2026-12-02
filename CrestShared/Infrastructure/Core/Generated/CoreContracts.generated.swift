@@ -1289,6 +1289,7 @@ enum Rejection: Equatable, Error, Sendable {
     case noStoredSession(NoStoredSession)
     case notAnArchive(NotAnArchive)
     case notPrivateWorkspace(NotPrivateWorkspace)
+    case notSplitPartners(NotSplitPartners)
     case pageNotLoadable(PageNotLoadable)
     case pageProfileMismatch(PageProfileMismatch)
     case paletteHistoryUnavailable(PaletteHistoryUnavailable)
@@ -1334,6 +1335,7 @@ enum Rejection: Equatable, Error, Sendable {
     case splitBoundary(SplitBoundary)
     case splitLimitReached(SplitLimitReached)
     case splitNeedsTwoTabs(SplitNeedsTwoTabs)
+    case splitShapeMismatch(SplitShapeMismatch)
     case stagedLinkElsewhere(StagedLinkElsewhere)
     case staleCredentialComparison(StaleCredentialComparison)
     case staleUnlockRequest(StaleUnlockRequest)
@@ -1947,6 +1949,11 @@ enum Rejection: Equatable, Error, Sendable {
         if case .notPrivateWorkspace(let value) = self { value } else { nil }
     }
 
+    /// The `NotSplitPartners` this rejection carries, or nil for another member.
+    var notSplitPartners: NotSplitPartners? {
+        if case .notSplitPartners(let value) = self { value } else { nil }
+    }
+
     /// The `PageNotLoadable` this rejection carries, or nil for another member.
     var pageNotLoadable: PageNotLoadable? {
         if case .pageNotLoadable(let value) = self { value } else { nil }
@@ -2170,6 +2177,11 @@ enum Rejection: Equatable, Error, Sendable {
     /// The `SplitNeedsTwoTabs` this rejection carries, or nil for another member.
     var splitNeedsTwoTabs: SplitNeedsTwoTabs? {
         if case .splitNeedsTwoTabs(let value) = self { value } else { nil }
+    }
+
+    /// The `SplitShapeMismatch` this rejection carries, or nil for another member.
+    var splitShapeMismatch: SplitShapeMismatch? {
+        if case .splitShapeMismatch(let value) = self { value } else { nil }
     }
 
     /// The `StagedLinkElsewhere` this rejection carries, or nil for another member.
@@ -3351,6 +3363,7 @@ extension ShortcutAssignment {
 enum SidebarLandingPlace: Equatable, Sendable {
     case sidebarListGap(SidebarListGap)
     case sidebarSpaceTile(SidebarSpaceTile)
+    case sidebarSplitCard(SidebarSplitCard)
     case sidebarSplitSlot(SidebarSplitSlot)
     case sidebarTabCentre(SidebarTabCentre)
 }
@@ -4313,6 +4326,15 @@ struct ArchivedTabState: Equatable, Sendable {
     var seed: Seed {
         Seed(tab: tab.seed, archivedAt: archivedAt, reason: reason)
     }
+}
+
+struct ArrangeSplit: Intent, SessionIntent, Equatable, Sendable {
+    let workspaceID: UUID
+    let spaceID: UUID
+    let groupID: UUID
+    let shape: SplitShape
+    let tabID: UUID?
+    let memberIndex: Int?
 }
 
 struct AssessDownloadRisk: Intent, DownloadIntent, Equatable, Sendable {
@@ -6639,6 +6661,7 @@ struct DropIntoSplit: Intent, SessionIntent, SidebarDrop, Equatable, Sendable {
     let selection: TabSelection
     let targetTabID: UUID
     let index: Int?
+    let shape: SplitShape?
 }
 
 struct DropOnSpace: Intent, SessionIntent, SidebarDrop, Equatable, Sendable {
@@ -6647,6 +6670,14 @@ struct DropOnSpace: Intent, SessionIntent, SidebarDrop, Equatable, Sendable {
     let spaceID: UUID
     let selection: TabSelection
     let destinationSpaceID: UUID
+}
+
+struct DropOntoSplitCard: Intent, SessionIntent, SidebarDrop, Equatable, Sendable {
+    let workspaceID: UUID
+    let windowID: UUID
+    let spaceID: UUID
+    let selection: TabSelection
+    let tabID: UUID
 }
 
 struct DropStagedLink: Equatable, Sendable {
@@ -8265,6 +8296,7 @@ struct JoinSplit: Intent, SessionIntent, Equatable, Sendable {
     let tabID: UUID
     let targetTabID: UUID
     let index: Int?
+    let shape: SplitShape?
 }
 
 struct KeepPageLoaded: Intent, SessionIntent, Equatable, Sendable {
@@ -9025,6 +9057,11 @@ struct NotAnArchive: Equatable, Sendable {
 
 struct NotPrivateWorkspace: Equatable, Sendable {
     let workspaceID: UUID
+}
+
+struct NotSplitPartners: Equatable, Sendable {
+    let tabID: UUID
+    let otherTabID: UUID
 }
 
 struct NoteAgentActivity: Intent, AgentIntent, Equatable, Sendable {
@@ -12493,9 +12530,14 @@ struct SidebarSpaceTile: Equatable, Sendable {
     let spaceID: UUID
 }
 
+struct SidebarSplitCard: Equatable, Sendable {
+    let tabID: UUID
+}
+
 struct SidebarSplitSlot: Equatable, Sendable {
     let targetTabID: UUID
     let index: Int
+    let shape: SplitShape?
 }
 
 struct SidebarTabActionChoice: Equatable, Sendable {
@@ -13396,6 +13438,8 @@ struct SplitGroupState: Equatable, Sendable, Identifiable {
     let tintModifiedAt: Date?
     let isCollapsed: Bool
     let collapseModifiedAt: Date?
+    let shape: SplitShape?
+    let shapeModifiedAt: Date?
     let displayTitle: String?
     let displayEmojiIcon: String?
 
@@ -13415,6 +13459,8 @@ struct SplitGroupState: Equatable, Sendable, Identifiable {
         var tintModifiedAt: Date?
         var isCollapsed: Bool
         var collapseModifiedAt: Date?
+        var shape: SplitShape?
+        var shapeModifiedAt: Date?
     }
 
     /// The record's fields alone, as a platform sends it back.
@@ -13428,7 +13474,9 @@ struct SplitGroupState: Equatable, Sendable, Identifiable {
             tint: tint,
             tintModifiedAt: tintModifiedAt,
             isCollapsed: isCollapsed,
-            collapseModifiedAt: collapseModifiedAt
+            collapseModifiedAt: collapseModifiedAt,
+            shape: shape,
+            shapeModifiedAt: shapeModifiedAt
         )
     }
 }
@@ -13465,6 +13513,16 @@ struct SplitNeedsTwoTabs: Equatable, Sendable {
     }
 }
 
+struct SplitShape: Equatable, Sendable {
+    var axis: SplitAxis?
+    var children: [SplitShape]
+}
+
+struct SplitShapeMismatch: Equatable, Sendable {
+    let groupID: UUID
+    let leafCount: Int
+}
+
 struct SplitTabs: Intent, SessionIntent, Equatable, Sendable {
     let workspaceID: UUID
     let windowID: UUID
@@ -13472,6 +13530,7 @@ struct SplitTabs: Intent, SessionIntent, Equatable, Sendable {
     let selection: TabSelection
     let targetTabID: UUID?
     let index: Int?
+    let shape: SplitShape?
 }
 
 struct SpreadOneTimeCode: Query, Equatable, Sendable {
@@ -13652,6 +13711,13 @@ struct StrongPasswordRecipe: Equatable, Sendable {
     let siteMaxLength: Int?
     let siteSymbols: String?
     let hasRandomAlternative: Bool
+}
+
+struct SwapSplitMembers: Intent, SessionIntent, Equatable, Sendable {
+    let workspaceID: UUID
+    let spaceID: UUID
+    let tabID: UUID
+    let otherTabID: UUID
 }
 
 struct SweepExpiredRecords: Intent, SessionIntent, Equatable, Sendable {
@@ -49708,6 +49774,46 @@ struct SpectrumHue: Hashable, Sendable {
     }
 }
 
+/// The members of the core's `SplitAxis`. A member's wire tag is its index in `all`.
+struct SplitAxis: Hashable, Sendable {
+    let tag: Int
+    var name: String { facts.name }
+    var isHorizontal: Bool { facts.isHorizontal }
+    private let facts: Facts
+
+    private init(tag: Int, name: String, isHorizontal: Bool) {
+        self.tag = tag
+        facts = Facts(name: name, isHorizontal: isHorizontal)
+    }
+
+    static let horizontal = SplitAxis(tag: 0, name: "horizontal", isHorizontal: true)
+    static let vertical = SplitAxis(tag: 1, name: "vertical", isHorizontal: false)
+
+    static let all: [SplitAxis] = [horizontal, vertical]
+
+    static func named(_ name: String?) -> SplitAxis? {
+        all.first { $0.name == name }
+    }
+
+    static func == (lhs: SplitAxis, rhs: SplitAxis) -> Bool {
+        lhs.tag == rhs.tag
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(tag)
+    }
+
+    private final class Facts: Sendable {
+        let name: String
+        let isHorizontal: Bool
+
+        init(name: String, isHorizontal: Bool) {
+            self.name = name
+            self.isHorizontal = isHorizontal
+        }
+    }
+}
+
 /// The members of the core's `SplitGroupMenuAction`. A member's wire tag is its index in `all`.
 /// Core-only behavior, not emitted: `offers`, `allows`, `perform`.
 struct SplitGroupMenuAction: Hashable, Sendable {
@@ -49784,6 +49890,51 @@ struct SplitGroupMenuAction: Hashable, Sendable {
             self.label = label
             self.symbol = symbol
             self.isDestructive = isDestructive
+        }
+    }
+}
+
+/// The members of the core's `SplitSide`. A member's wire tag is its index in `all`.
+struct SplitSide: Hashable, Sendable {
+    let tag: Int
+    var name: String { facts.name }
+    var axis: SplitAxis { facts.axis }
+    var isAfter: Bool { facts.isAfter }
+    private let facts: Facts
+
+    private init(tag: Int, name: String, axis: SplitAxis, isAfter: Bool) {
+        self.tag = tag
+        facts = Facts(name: name, axis: axis, isAfter: isAfter)
+    }
+
+    static let leading = SplitSide(tag: 0, name: "leading", axis: SplitAxis.horizontal, isAfter: false)
+    static let trailing = SplitSide(tag: 1, name: "trailing", axis: SplitAxis.horizontal, isAfter: true)
+    static let above = SplitSide(tag: 2, name: "above", axis: SplitAxis.vertical, isAfter: false)
+    static let below = SplitSide(tag: 3, name: "below", axis: SplitAxis.vertical, isAfter: true)
+
+    static let all: [SplitSide] = [leading, trailing, above, below]
+
+    static func named(_ name: String?) -> SplitSide? {
+        all.first { $0.name == name }
+    }
+
+    static func == (lhs: SplitSide, rhs: SplitSide) -> Bool {
+        lhs.tag == rhs.tag
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(tag)
+    }
+
+    private final class Facts: Sendable {
+        let name: String
+        let axis: SplitAxis
+        let isAfter: Bool
+
+        init(name: String, axis: SplitAxis, isAfter: Bool) {
+            self.name = name
+            self.axis = axis
+            self.isAfter = isAfter
         }
     }
 }
