@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0xd1, 0x72, 0xb7, 0x0a, 0x4c, 0x1a, 0x03, 0x75, 0x61, 0x71, 0x73, 0x4a, 0x51, 0x77, 0xc8, 0xbd, 0x80, 0xc3, 0x44, 0xdd, 0x3d, 0x5d, 0xd0, 0x99, 0xfb, 0x6a, 0x41, 0x9c, 0xc8, 0xbd, 0x02, 0xa6);
+export const fingerprint = Uint8Array.of(0x7f, 0xd2, 0x44, 0x5b, 0xaa, 0x0f, 0xa3, 0x4e, 0xfb, 0x99, 0x78, 0x16, 0x3c, 0xa5, 0x3e, 0x06, 0x9f, 0xd8, 0xcd, 0xa9, 0x58, 0x41, 0x17, 0xee, 0x08, 0xd8, 0xef, 0x1b, 0xd1, 0x88, 0xf5, 0x6f);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0x3b, 0xd7, 0x0f, 0xc3, 0xf2, 0x54, 0x63, 0xf2, 0x7c, 0x02, 0x95, 0x48, 0x42, 0x81, 0xd7, 0x0a, 0x25, 0xd3, 0x08, 0xf9, 0x45, 0x39, 0x03, 0x7b, 0xe2, 0x49, 0x27, 0x64, 0xa7, 0x9c, 0x75, 0xf0);
 
@@ -12502,7 +12502,7 @@ export interface AppPreferences {
     readonly hidesNowPlaying: boolean;
 }
 export const AppPreferencesStatics = Object.freeze({
-    default: Object.freeze({ startup: StartupBehavior_ShowStartPage, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false, hidesNowPlaying: false }),
+    default: Object.freeze({ startup: StartupBehavior_LastActiveTab, offersTranslation: true, automaticallyTranslates: false, translationRules: Object.freeze([]), checksSpelling: false, automaticallyEntersPictureInPicture: true, pinnedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabClose: SavedTabClosePolicy_ResumeLastLocation, savedTabFaviconReturnsToSavedUrl: false, unloadedSavedTabsStay: true, splitFocusFollowsMouse: false, automaticallyShowsDeveloperToolbar: true, showsRecentTabs: true, newTabPosition: NewTabPosition_Top, newTabsJoinFolder: false, confirmsQuit: false, palette: Object.freeze({ layout: PaletteLayout_Sections, sources: Object.freeze([Object.freeze({ source: PaletteSource_RecentTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_OpenTabs, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Saved, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_History, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Actions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Spaces, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_ArchivedTabs, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Suggestions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_SettingsPages, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Scopes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Calculator, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_PasteAndGo, isEnabled: false, limit: null }), Object.freeze({ source: PaletteSource_Themes, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Extensions, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Engine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Developer, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_CommandLine, isEnabled: true, limit: null }), Object.freeze({ source: PaletteSource_Update, isEnabled: true, limit: null })]), showsTopHit: true, prefersOpenTabs: true, completesInline: true, learnsChoices: true, searchesSitesWithTab: true, showsReasons: false, providerSpaceTrigger: SearchProviderSpaceTrigger_PrefixedShortcut, prefersSitesOverSearch: false }), floatsVideoOnAppSwitch: false, floatsVideoOnDesktopSwitch: false, redocksVideoOnFocus: true, offersTabTidying: false, floatsMutedVideo: false, hidesNowPlaying: false }),
 });
 
 export interface AppPreferencesChanged {
@@ -23593,6 +23593,7 @@ export interface SetupDraftSpace {
     readonly isNew: boolean;
     readonly customization: SpaceCustomization;
     readonly primaryId: string | null;
+    readonly folderId: string | null;
     readonly shownName: string;
     readonly paint: SpacePaint;
 }
@@ -52924,9 +52925,10 @@ export function readSetupDraftSpace(reader: WireReader): SetupDraftSpace {
     const isNew = reader.readBool();
     const customization = readSpaceCustomization(reader);
     const primaryId = (reader.readPresence() ? reader.readGuid() : null);
+    const folderId = (reader.readPresence() ? reader.readGuid() : null);
     const shownName = reader.readString();
     const paint = readSpacePaint(reader);
-    return { spaceId, profileId, isNew, customization, primaryId, shownName, paint };
+    return { spaceId, profileId, isNew, customization, primaryId, folderId, shownName, paint };
 }
 export function writeSetupDraftSpace(writer: WireWriter, value: SetupDraftSpace): void {
     writer.writeGuid(value.spaceId);
@@ -52936,6 +52938,12 @@ export function writeSetupDraftSpace(writer: WireWriter, value: SetupDraftSpace)
     if (value.primaryId !== null && value.primaryId !== undefined) {
         writer.writePresence(true);
         writer.writeGuid(value.primaryId);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.folderId !== null && value.folderId !== undefined) {
+        writer.writePresence(true);
+        writer.writeGuid(value.folderId);
     } else {
         writer.writePresence(false);
     }
