@@ -6,6 +6,36 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.143</title>
+            <pubDate>Tue, 01 Dec 2026 22:12:17 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1100143</sparkle:version>
+            <sparkle:shortVersionString>0.11.143</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Synced with Crest: swipe back to the opener tab, loading shimmer, smoother sidebar drops and Picture in Picture fixes.
+
+### New
+- Swiping back from the first page of a tab opened by another tab closes it and returns you to the opener.
+- Pages that take a moment to open show a subtle Space-tinted shimmer in tabs, Quick Window and Peek.
+- Saved tabs show a minus button that unloads the page and keeps the tab in your sidebar.
+
+### Improved
+- Picture in Picture is easy to drag, resize and control from any desktop.
+- Tabs, selections and folders start moving into place as soon as you drop them in the sidebar.
+- Picture in Picture opens on the video without a black flash, shows the video when reopened or after switching macOS desktops, and returns to its tab when you switch back to its Space.
+- The command palette updates as you type without flashing old results over the selected row.
+- Keep your chosen icon in the Dock after Arma quits; if the Dock shows the standard icon, choose Refresh Dock once under App icon in Appearance.
+
+### Fixed
+- Arma keeps your selected update channel when a new build is installed.
+- A page that keeps stopping after it reloads shows its failure view with Try Again instead of reloading without end.
+- Shared pinned tabs stay in place as you switch between Spaces that share them.
+- Settings keeps its normal sheet size on iPhone and iPad.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.143/Arma-0.11.143.dmg" length="332231339" type="application/octet-stream" sparkle:edSignature="D9iAP+vjsItP4kfsKvQyfBeNib5TyBeyeW0SvdURivUatL50IrEwhMNrGn8UoHyBlttLFoBSZp313Z8tCueIAQ=="/>
+        </item>
+        <item>
             <title>0.11.142</title>
             <pubDate>Mon, 30 Nov 2026 22:18:57 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1532,6 +1562,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: yy+nKvF7V4HG6fI5GooyeNuSRUuXqSSKFL/s3Mzql6ApwcRPyrLNMBOIVLKSpkIGaoOEimSOOjNO5p0bBlUPBw==
-length: 116834
+edSignature: OF3TjG5978HiEiNdNTkcH9W7JnnLp/AkyZHYWmGTqk7KsOUAFyprL9HTNxA67oXm9CYL6SzV0UyKggFzduHQBw==
+length: 119046
 -->
