@@ -48,7 +48,7 @@ interface SessionSource extends CoreConnection {
     readonly shellWindowId: string;
     /** What a Quick Window shows; null for any other window. */
     readonly quick: QuickWindowRequest | null;
-    /** The development engine's frames, outside Crest's Chromium. */
+    /** The development engine's frames, outside Arma's Chromium. */
     readonly engine: DevEngine | null;
     readonly guests: ComparisonGuests | null;
     /** Set once the window is closing, when it opens no more pages. */

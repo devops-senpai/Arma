@@ -11,7 +11,7 @@
     import type { WindowCommandContext } from "./WindowCommandContext";
 
     /**
-     * The page card, clipped to Crest's corners. Inside Crest's Chromium it holds
+     * The page card, clipped to Crest's corners. Inside Arma's Chromium it holds
      * the page's own surface, embedded into this document, so the card clips,
      * layers over and animates the page as SwiftUI does the Mac's page view. In
      * an ordinary browser frames stand in, and every live page keeps its frame so

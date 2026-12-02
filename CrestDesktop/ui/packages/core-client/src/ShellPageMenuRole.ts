@@ -72,7 +72,7 @@ export class ShellPageMenuRole {
         "arrow.down.right.and.arrow.up.left",
     );
 
-    /** What a row of Chromium's wears when Crest knows nothing of it, such as an extension's. */
+    /** What a row of Chromium's wears when Arma knows nothing of it, such as an extension's. */
     public static readonly unknownSymbol = "circle.dotted";
 
     /** Every role the shell gives a row. */

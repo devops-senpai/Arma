@@ -187,7 +187,7 @@ export class CrestCore {
     }
 
     /**
-     * Registers the engine the host carries, Chromium's binding in Crest's own
+     * Registers the engine the host carries, Chromium's binding in Arma's own
      * Chromium, which receives the core's commands and reports by itself.
      */
     public async registerNativeEngine(registration: EngineRegistration): Promise<void> {
