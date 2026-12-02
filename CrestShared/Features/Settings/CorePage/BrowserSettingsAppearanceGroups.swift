@@ -42,6 +42,8 @@ struct BrowserSettingsAppearanceGroups: View {
     // MARK: - Actions - Drawing
 
     var body: some View {
+        // Arma: the theme new Spaces wear leads Appearance.
+        BrowserPlatformDefaultThemeSettingsGroup(browser: browser)
         ForEach(primarySections, id: \.section) { section in
             primaryGroup(section)
         }

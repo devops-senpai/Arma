@@ -12,7 +12,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// SHA-256 of the canonical contract schema.
     public static ReadOnlySpan<byte> Fingerprint => [
-        0xe6, 0xdd, 0x64, 0x01, 0xcc, 0x99, 0x9b, 0x87, 0x45, 0x95, 0xf6, 0x8f, 0x81, 0x04, 0xf2, 0x9f, 0x1e, 0x63, 0x39, 0x0e, 0x7f, 0x41, 0x97, 0xe7, 0x45, 0xbf, 0x40, 0x45, 0xed, 0x6c, 0x65, 0x1d
+        0xff, 0xa2, 0xba, 0xf9, 0x82, 0x2f, 0xe1, 0xf9, 0xf1, 0x03, 0x6f, 0x0e, 0xca, 0x69, 0x50, 0xac, 0x92, 0x4d, 0x87, 0x84, 0x0e, 0x6d, 0xfb, 0xf4, 0x0c, 0xa7, 0xfa, 0x1a, 0x26, 0x5d, 0xac, 0x93
     ];
 
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
@@ -354,42 +354,43 @@ public static class ContractCodec {
             case 328: return ReadSetSiteZoom(reader);
             case 329: return ReadSetSpaceAccess(reader);
             case 330: return ReadSetSpaceBranding(reader);
-            case 331: return ReadSetSpaceDownloadFolder(reader);
-            case 332: return ReadSetSpaceDownloads(reader);
-            case 333: return ReadSetSpaceIdentity(reader);
-            case 334: return ReadSetSpaceRecordRetention(reader);
-            case 335: return ReadSetSpaceSearch(reader);
-            case 336: return ReadSetSplitIcon(reader);
-            case 337: return ReadSetTranslationRule(reader);
-            case 338: return ReadSettleCloudOverwrite(reader);
-            case 339: return ReadShowAdjacentSpace(reader);
-            case 340: return ReadShowAdjacentTab(reader);
-            case 341: return ReadShowHistoryEntry(reader);
-            case 342: return ReadShowImportSpace(reader);
-            case 343: return ReadShowLeastRecentTab(reader);
-            case 344: return ReadShowMostRecentTab(reader);
-            case 345: return ReadShowSamplePeek(reader);
-            case 346: return ReadShowSetupPlace(reader);
-            case 347: return ReadShowSpace(reader);
-            case 348: return ReadShowStartPage(reader);
-            case 349: return ReadShowTab(reader);
-            case 350: return ReadSplitTabs(reader);
-            case 351: return ReadStageLink(reader);
-            case 352: return ReadStartCloudSync(reader);
-            case 353: return ReadStartSetup(reader);
-            case 354: return ReadStepHistory(reader);
-            case 355: return ReadStepSplitMember(reader);
-            case 356: return ReadStopAgentTab(reader);
-            case 357: return ReadStopAllAgents(reader);
-            case 358: return ReadSwapSplitMembers(reader);
-            case 359: return ReadSweepExpiredRecords(reader);
-            case 360: return ReadTakeReleaseNotes(reader);
-            case 361: return ReadTidyTabs(reader);
-            case 362: return ReadTintSplit(reader);
-            case 363: return ReadToggleImportSource(reader);
-            case 364: return ReadTogglePin(reader);
-            case 365: return ReadUnassignShortcut(reader);
-            case 366: return ReadUnblockElements(reader);
+            case 331: return ReadSetSpaceDarkBranding(reader);
+            case 332: return ReadSetSpaceDownloadFolder(reader);
+            case 333: return ReadSetSpaceDownloads(reader);
+            case 334: return ReadSetSpaceIdentity(reader);
+            case 335: return ReadSetSpaceRecordRetention(reader);
+            case 336: return ReadSetSpaceSearch(reader);
+            case 337: return ReadSetSplitIcon(reader);
+            case 338: return ReadSetTranslationRule(reader);
+            case 339: return ReadSettleCloudOverwrite(reader);
+            case 340: return ReadShowAdjacentSpace(reader);
+            case 341: return ReadShowAdjacentTab(reader);
+            case 342: return ReadShowHistoryEntry(reader);
+            case 343: return ReadShowImportSpace(reader);
+            case 344: return ReadShowLeastRecentTab(reader);
+            case 345: return ReadShowMostRecentTab(reader);
+            case 346: return ReadShowSamplePeek(reader);
+            case 347: return ReadShowSetupPlace(reader);
+            case 348: return ReadShowSpace(reader);
+            case 349: return ReadShowStartPage(reader);
+            case 350: return ReadShowTab(reader);
+            case 351: return ReadSplitTabs(reader);
+            case 352: return ReadStageLink(reader);
+            case 353: return ReadStartCloudSync(reader);
+            case 354: return ReadStartSetup(reader);
+            case 355: return ReadStepHistory(reader);
+            case 356: return ReadStepSplitMember(reader);
+            case 357: return ReadStopAgentTab(reader);
+            case 358: return ReadStopAllAgents(reader);
+            case 359: return ReadSwapSplitMembers(reader);
+            case 360: return ReadSweepExpiredRecords(reader);
+            case 361: return ReadTakeReleaseNotes(reader);
+            case 362: return ReadTidyTabs(reader);
+            case 363: return ReadTintSplit(reader);
+            case 364: return ReadToggleImportSource(reader);
+            case 365: return ReadTogglePin(reader);
+            case 366: return ReadUnassignShortcut(reader);
+            case 367: return ReadUnblockElements(reader);
             default: throw new WireFormatException($"Unknown Intent tag {tag}.");
         }
     }
@@ -1722,148 +1723,152 @@ public static class ContractCodec {
                 writer.WriteTag(330);
                 WriteSetSpaceBranding(writer, member);
                 break;
-            case SetSpaceDownloadFolder member:
+            case SetSpaceDarkBranding member:
                 writer.WriteTag(331);
+                WriteSetSpaceDarkBranding(writer, member);
+                break;
+            case SetSpaceDownloadFolder member:
+                writer.WriteTag(332);
                 WriteSetSpaceDownloadFolder(writer, member);
                 break;
             case SetSpaceDownloads member:
-                writer.WriteTag(332);
+                writer.WriteTag(333);
                 WriteSetSpaceDownloads(writer, member);
                 break;
             case SetSpaceIdentity member:
-                writer.WriteTag(333);
+                writer.WriteTag(334);
                 WriteSetSpaceIdentity(writer, member);
                 break;
             case SetSpaceRecordRetention member:
-                writer.WriteTag(334);
+                writer.WriteTag(335);
                 WriteSetSpaceRecordRetention(writer, member);
                 break;
             case SetSpaceSearch member:
-                writer.WriteTag(335);
+                writer.WriteTag(336);
                 WriteSetSpaceSearch(writer, member);
                 break;
             case SetSplitIcon member:
-                writer.WriteTag(336);
+                writer.WriteTag(337);
                 WriteSetSplitIcon(writer, member);
                 break;
             case SetTranslationRule member:
-                writer.WriteTag(337);
+                writer.WriteTag(338);
                 WriteSetTranslationRule(writer, member);
                 break;
             case SettleCloudOverwrite member:
-                writer.WriteTag(338);
+                writer.WriteTag(339);
                 WriteSettleCloudOverwrite(writer, member);
                 break;
             case ShowAdjacentSpace member:
-                writer.WriteTag(339);
+                writer.WriteTag(340);
                 WriteShowAdjacentSpace(writer, member);
                 break;
             case ShowAdjacentTab member:
-                writer.WriteTag(340);
+                writer.WriteTag(341);
                 WriteShowAdjacentTab(writer, member);
                 break;
             case ShowHistoryEntry member:
-                writer.WriteTag(341);
+                writer.WriteTag(342);
                 WriteShowHistoryEntry(writer, member);
                 break;
             case ShowImportSpace member:
-                writer.WriteTag(342);
+                writer.WriteTag(343);
                 WriteShowImportSpace(writer, member);
                 break;
             case ShowLeastRecentTab member:
-                writer.WriteTag(343);
+                writer.WriteTag(344);
                 WriteShowLeastRecentTab(writer, member);
                 break;
             case ShowMostRecentTab member:
-                writer.WriteTag(344);
+                writer.WriteTag(345);
                 WriteShowMostRecentTab(writer, member);
                 break;
             case ShowSamplePeek member:
-                writer.WriteTag(345);
+                writer.WriteTag(346);
                 WriteShowSamplePeek(writer, member);
                 break;
             case ShowSetupPlace member:
-                writer.WriteTag(346);
+                writer.WriteTag(347);
                 WriteShowSetupPlace(writer, member);
                 break;
             case ShowSpace member:
-                writer.WriteTag(347);
+                writer.WriteTag(348);
                 WriteShowSpace(writer, member);
                 break;
             case ShowStartPage member:
-                writer.WriteTag(348);
+                writer.WriteTag(349);
                 WriteShowStartPage(writer, member);
                 break;
             case ShowTab member:
-                writer.WriteTag(349);
+                writer.WriteTag(350);
                 WriteShowTab(writer, member);
                 break;
             case SplitTabs member:
-                writer.WriteTag(350);
+                writer.WriteTag(351);
                 WriteSplitTabs(writer, member);
                 break;
             case StageLink member:
-                writer.WriteTag(351);
+                writer.WriteTag(352);
                 WriteStageLink(writer, member);
                 break;
             case StartCloudSync member:
-                writer.WriteTag(352);
+                writer.WriteTag(353);
                 WriteStartCloudSync(writer, member);
                 break;
             case StartSetup member:
-                writer.WriteTag(353);
+                writer.WriteTag(354);
                 WriteStartSetup(writer, member);
                 break;
             case StepHistory member:
-                writer.WriteTag(354);
+                writer.WriteTag(355);
                 WriteStepHistory(writer, member);
                 break;
             case StepSplitMember member:
-                writer.WriteTag(355);
+                writer.WriteTag(356);
                 WriteStepSplitMember(writer, member);
                 break;
             case StopAgentTab member:
-                writer.WriteTag(356);
+                writer.WriteTag(357);
                 WriteStopAgentTab(writer, member);
                 break;
             case StopAllAgents member:
-                writer.WriteTag(357);
+                writer.WriteTag(358);
                 WriteStopAllAgents(writer, member);
                 break;
             case SwapSplitMembers member:
-                writer.WriteTag(358);
+                writer.WriteTag(359);
                 WriteSwapSplitMembers(writer, member);
                 break;
             case SweepExpiredRecords member:
-                writer.WriteTag(359);
+                writer.WriteTag(360);
                 WriteSweepExpiredRecords(writer, member);
                 break;
             case TakeReleaseNotes member:
-                writer.WriteTag(360);
+                writer.WriteTag(361);
                 WriteTakeReleaseNotes(writer, member);
                 break;
             case TidyTabs member:
-                writer.WriteTag(361);
+                writer.WriteTag(362);
                 WriteTidyTabs(writer, member);
                 break;
             case TintSplit member:
-                writer.WriteTag(362);
+                writer.WriteTag(363);
                 WriteTintSplit(writer, member);
                 break;
             case ToggleImportSource member:
-                writer.WriteTag(363);
+                writer.WriteTag(364);
                 WriteToggleImportSource(writer, member);
                 break;
             case TogglePin member:
-                writer.WriteTag(364);
+                writer.WriteTag(365);
                 WriteTogglePin(writer, member);
                 break;
             case UnassignShortcut member:
-                writer.WriteTag(365);
+                writer.WriteTag(366);
                 WriteUnassignShortcut(writer, member);
                 break;
             case UnblockElements member:
-                writer.WriteTag(366);
+                writer.WriteTag(367);
                 WriteUnblockElements(writer, member);
                 break;
             default: throw new ArgumentOutOfRangeException(nameof(value), value.GetType().Name, "Not a contract Intent.");
@@ -5169,15 +5174,17 @@ public static class ContractCodec {
         int tag = reader.ReadTag();
         switch (tag) {
             case 0: return ReadPaletteAcceptMove(reader);
-            case 1: return ReadPaletteCommandMove(reader);
-            case 2: return ReadPaletteCommitMove(reader);
-            case 3: return ReadPaletteCopyMove(reader);
-            case 4: return ReadPaletteNativeOpenMove(reader);
-            case 5: return ReadPaletteNextMove(reader);
-            case 6: return ReadPaletteProviderMove(reader);
-            case 7: return ReadPaletteScopeMove(reader);
-            case 8: return ReadPaletteSettingsMove(reader);
-            case 9: return ReadPaletteSpaceMove(reader);
+            case 1: return ReadPaletteChoiceMove(reader);
+            case 2: return ReadPaletteCommandMove(reader);
+            case 3: return ReadPaletteCommitMove(reader);
+            case 4: return ReadPaletteCopyMove(reader);
+            case 5: return ReadPaletteNativeOpenMove(reader);
+            case 6: return ReadPaletteNextMove(reader);
+            case 7: return ReadPaletteProviderMove(reader);
+            case 8: return ReadPaletteScopeMove(reader);
+            case 9: return ReadPaletteSettingsMove(reader);
+            case 10: return ReadPaletteSpaceMove(reader);
+            case 11: return ReadPaletteThemeMove(reader);
             default: throw new WireFormatException($"Unknown PaletteMove tag {tag}.");
         }
     }
@@ -5190,41 +5197,49 @@ public static class ContractCodec {
                 writer.WriteTag(0);
                 WritePaletteAcceptMove(writer, member);
                 break;
-            case PaletteCommandMove member:
+            case PaletteChoiceMove member:
                 writer.WriteTag(1);
+                WritePaletteChoiceMove(writer, member);
+                break;
+            case PaletteCommandMove member:
+                writer.WriteTag(2);
                 WritePaletteCommandMove(writer, member);
                 break;
             case PaletteCommitMove member:
-                writer.WriteTag(2);
+                writer.WriteTag(3);
                 WritePaletteCommitMove(writer, member);
                 break;
             case PaletteCopyMove member:
-                writer.WriteTag(3);
+                writer.WriteTag(4);
                 WritePaletteCopyMove(writer, member);
                 break;
             case PaletteNativeOpenMove member:
-                writer.WriteTag(4);
+                writer.WriteTag(5);
                 WritePaletteNativeOpenMove(writer, member);
                 break;
             case PaletteNextMove member:
-                writer.WriteTag(5);
+                writer.WriteTag(6);
                 WritePaletteNextMove(writer, member);
                 break;
             case PaletteProviderMove member:
-                writer.WriteTag(6);
+                writer.WriteTag(7);
                 WritePaletteProviderMove(writer, member);
                 break;
             case PaletteScopeMove member:
-                writer.WriteTag(7);
+                writer.WriteTag(8);
                 WritePaletteScopeMove(writer, member);
                 break;
             case PaletteSettingsMove member:
-                writer.WriteTag(8);
+                writer.WriteTag(9);
                 WritePaletteSettingsMove(writer, member);
                 break;
             case PaletteSpaceMove member:
-                writer.WriteTag(9);
+                writer.WriteTag(10);
                 WritePaletteSpaceMove(writer, member);
+                break;
+            case PaletteThemeMove member:
+                writer.WriteTag(11);
+                WritePaletteThemeMove(writer, member);
                 break;
             default: throw new ArgumentOutOfRangeException(nameof(value), value.GetType().Name, "Not a contract PaletteMove.");
         }
@@ -6868,19 +6883,20 @@ public static class ContractCodec {
             case 325: return ReadSetSeparatePinnedTabs(reader);
             case 329: return ReadSetSpaceAccess(reader);
             case 330: return ReadSetSpaceBranding(reader);
-            case 333: return ReadSetSpaceIdentity(reader);
-            case 334: return ReadSetSpaceRecordRetention(reader);
-            case 335: return ReadSetSpaceSearch(reader);
-            case 336: return ReadSetSplitIcon(reader);
-            case 337: return ReadSetTranslationRule(reader);
-            case 348: return ReadShowStartPage(reader);
-            case 350: return ReadSplitTabs(reader);
-            case 355: return ReadStepSplitMember(reader);
-            case 358: return ReadSwapSplitMembers(reader);
-            case 359: return ReadSweepExpiredRecords(reader);
-            case 361: return ReadTidyTabs(reader);
-            case 362: return ReadTintSplit(reader);
-            case 364: return ReadTogglePin(reader);
+            case 331: return ReadSetSpaceDarkBranding(reader);
+            case 334: return ReadSetSpaceIdentity(reader);
+            case 335: return ReadSetSpaceRecordRetention(reader);
+            case 336: return ReadSetSpaceSearch(reader);
+            case 337: return ReadSetSplitIcon(reader);
+            case 338: return ReadSetTranslationRule(reader);
+            case 349: return ReadShowStartPage(reader);
+            case 351: return ReadSplitTabs(reader);
+            case 356: return ReadStepSplitMember(reader);
+            case 359: return ReadSwapSplitMembers(reader);
+            case 360: return ReadSweepExpiredRecords(reader);
+            case 362: return ReadTidyTabs(reader);
+            case 363: return ReadTintSplit(reader);
+            case 365: return ReadTogglePin(reader);
             default: throw new WireFormatException($"Intent tag {tag} is not a SessionIntent.");
         }
     }
@@ -12533,6 +12549,39 @@ public static class ContractCodec {
         ArgumentNullException.ThrowIfNull(value);
     }
 
+    public static ControlsDress ReadControlsDress(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new ControlsDress(
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadDouble(),
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null);
+    }
+
+    public static void WriteControlsDress(WireWriter writer, ControlsDress value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        if (value.FillColor is { } presentFillColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentFillColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        writer.WriteDouble(value.FillOpacity);
+        if (value.TextColor is { } presentTextColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentTextColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.SecondaryTextColor is { } presentSecondaryTextColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentSecondaryTextColor);
+        } else {
+            writer.WritePresence(false);
+        }
+    }
+
     public static CopiedLink ReadCopiedLink(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new CopiedLink(
@@ -12707,7 +12756,9 @@ public static class ContractCodec {
         return new CreateSpace(
             reader.ReadGuid(),
             reader.ReadGuid(),
-            reader.ReadGuid());
+            reader.ReadGuid(),
+            reader.ReadPresence() ? (SpaceBranding?)ReadSpaceBranding(reader) : null,
+            reader.ReadPresence() ? (SpaceBranding?)ReadSpaceBranding(reader) : null);
     }
 
     public static void WriteCreateSpace(WireWriter writer, CreateSpace value) {
@@ -12716,6 +12767,18 @@ public static class ContractCodec {
         writer.WriteGuid(value.WorkspaceId);
         writer.WriteGuid(value.WindowId);
         writer.WriteGuid(value.SpaceId);
+        if (value.Look is { } presentLook) {
+            writer.WritePresence(true);
+            WriteSpaceBranding(writer, presentLook);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.DarkLook is { } presentDarkLook) {
+            writer.WritePresence(true);
+            WriteSpaceBranding(writer, presentDarkLook);
+        } else {
+            writer.WritePresence(false);
+        }
     }
 
     public static CredentialAccess ReadCredentialAccess(WireReader reader) {
@@ -17354,6 +17417,54 @@ public static class ContractCodec {
         writer.WriteBool(value.TintsTitle);
     }
 
+    public static FolderColorOverride ReadFolderColorOverride(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new FolderColorOverride(
+            reader.ReadString(),
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null);
+    }
+
+    public static void WriteFolderColorOverride(WireWriter writer, FolderColorOverride value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteString(value.Path);
+        if (value.Color is { } presentColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.BackColor is { } presentBackColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentBackColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.OutlineColor is { } presentOutlineColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentOutlineColor);
+        } else {
+            writer.WritePresence(false);
+        }
+    }
+
+    public static FolderColorOverrides ReadFolderColorOverrides(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new FolderColorOverrides(
+            reader.ReadList(() => ReadFolderColorOverride(reader)));
+    }
+
+    public static void WriteFolderColorOverrides(WireWriter writer, FolderColorOverrides value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteCount(value.Overrides.Count);
+        foreach (var itemOverrides in value.Overrides) {
+            WriteFolderColorOverride(writer, itemOverrides);
+        }
+    }
+
     public static FolderContextMenu ReadFolderContextMenu(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new FolderContextMenu(
@@ -17410,6 +17521,58 @@ public static class ContractCodec {
         ArgumentNullException.ThrowIfNull(writer);
         ArgumentNullException.ThrowIfNull(value);
         writer.WriteInt32(value.Limit);
+    }
+
+    public static FolderDress ReadFolderDress(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new FolderDress(
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (double?)reader.ReadDouble() : null,
+            reader.ReadPresence() ? (FolderColorOverrides?)ReadFolderColorOverrides(reader) : null);
+    }
+
+    public static void WriteFolderDress(WireWriter writer, FolderDress value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        if (value.Color is { } presentColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.BackColor is { } presentBackColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentBackColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.OutlineColor is { } presentOutlineColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentOutlineColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.HighlightColor is { } presentHighlightColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentHighlightColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.HighlightOpacity is { } presentHighlightOpacity) {
+            writer.WritePresence(true);
+            writer.WriteDouble(presentHighlightOpacity);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.Overrides is { } presentOverrides) {
+            writer.WritePresence(true);
+            WriteFolderColorOverrides(writer, presentOverrides);
+        } else {
+            writer.WritePresence(false);
+        }
     }
 
     public static FolderLimitReached ReadFolderLimitReached(WireReader reader) {
@@ -23461,6 +23624,20 @@ public static class ContractCodec {
         writer.WriteGuid(value.TabId);
     }
 
+    public static PaletteChoiceMove ReadPaletteChoiceMove(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new PaletteChoiceMove(
+            reader.ReadGuid(),
+            reader.ReadBool());
+    }
+
+    public static void WritePaletteChoiceMove(WireWriter writer, PaletteChoiceMove value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteGuid(value.ChoiceId);
+        writer.WriteBool(value.StepsInto);
+    }
+
     public static PaletteCommandAlias ReadPaletteCommandAlias(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new PaletteCommandAlias(
@@ -23685,7 +23862,8 @@ public static class ContractCodec {
             reader.ReadBool(),
             reader.ReadPresence() ? (string?)reader.ReadString() : null,
             reader.ReadPresence() ? (PaletteRemoteReply?)ReadPaletteRemoteReply(reader) : null,
-            reader.ReadPresence() ? (CommandPageFacts?)ReadCommandPageFacts(reader) : null);
+            reader.ReadPresence() ? (CommandPageFacts?)ReadCommandPageFacts(reader) : null,
+            reader.ReadPresence() ? (IReadOnlyList<PaletteTheme>?)reader.ReadList(() => ReadPaletteTheme(reader)) : null);
     }
 
     public static void WritePaletteMatches(WireWriter writer, PaletteMatches value) {
@@ -23710,6 +23888,15 @@ public static class ContractCodec {
         if (value.PageFacts is { } presentPageFacts) {
             writer.WritePresence(true);
             WriteCommandPageFacts(writer, presentPageFacts);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.Themes is { } presentThemes) {
+            writer.WritePresence(true);
+            writer.WriteCount(presentThemes.Count);
+            foreach (var itemThemesValue in presentThemes) {
+                WritePaletteTheme(writer, itemThemesValue);
+            }
         } else {
             writer.WritePresence(false);
         }
@@ -24269,6 +24456,34 @@ public static class ContractCodec {
         foreach (var itemSettings in value.Settings) {
             WritePaletteSettingsAlias(writer, itemSettings);
         }
+    }
+
+    public static PaletteTheme ReadPaletteTheme(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new PaletteTheme(
+            reader.ReadGuid(),
+            reader.ReadString(),
+            reader.ReadString());
+    }
+
+    public static void WritePaletteTheme(WireWriter writer, PaletteTheme value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteGuid(value.Id);
+        writer.WriteString(value.Name);
+        writer.WriteString(value.Detail);
+    }
+
+    public static PaletteThemeMove ReadPaletteThemeMove(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new PaletteThemeMove(
+            reader.ReadGuid());
+    }
+
+    public static void WritePaletteThemeMove(WireWriter writer, PaletteThemeMove value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteGuid(value.ThemeId);
     }
 
     public static PaletteTilePaint ReadPaletteTilePaint(WireReader reader) {
@@ -24890,6 +25105,60 @@ public static class ContractCodec {
             writer.WritePresence(false);
         }
         WritePlatformAction(writer, value.Action);
+    }
+
+    public static PopoverDress ReadPopoverDress(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new PopoverDress(
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadDouble(),
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null);
+    }
+
+    public static void WritePopoverDress(WireWriter writer, PopoverDress value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        if (value.BackgroundColor is { } presentBackgroundColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentBackgroundColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.TextColor is { } presentTextColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentTextColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.SecondaryTextColor is { } presentSecondaryTextColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentSecondaryTextColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.AccentColor is { } presentAccentColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentAccentColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        writer.WriteDouble(value.AccentOpacity);
+        if (value.ButtonColor is { } presentButtonColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentButtonColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.ButtonOutlineColor is { } presentButtonOutlineColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentButtonOutlineColor);
+        } else {
+            writer.WritePresence(false);
+        }
     }
 
     public static PopupPresentation ReadPopupPresentation(WireReader reader) {
@@ -28322,7 +28591,7 @@ public static class ContractCodec {
             reader.ReadGuid(),
             reader.ReadGuid(),
             reader.ReadGuid(),
-            ReadBrandColor(reader));
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null);
     }
 
     public static void WriteSetFolderColor(WireWriter writer, SetFolderColor value) {
@@ -28331,7 +28600,12 @@ public static class ContractCodec {
         writer.WriteGuid(value.WorkspaceId);
         writer.WriteGuid(value.SpaceId);
         writer.WriteGuid(value.FolderId);
-        WriteBrandColor(writer, value.Color);
+        if (value.Color is { } presentColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentColor);
+        } else {
+            writer.WritePresence(false);
+        }
     }
 
     public static SetFolderGroup ReadSetFolderGroup(WireReader reader) {
@@ -28604,6 +28878,27 @@ public static class ContractCodec {
         writer.WriteGuid(value.WorkspaceId);
         writer.WriteGuid(value.SpaceId);
         WriteSpaceBranding(writer, value.Branding);
+    }
+
+    public static SetSpaceDarkBranding ReadSetSpaceDarkBranding(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new SetSpaceDarkBranding(
+            reader.ReadGuid(),
+            reader.ReadGuid(),
+            reader.ReadPresence() ? (SpaceBranding?)ReadSpaceBranding(reader) : null);
+    }
+
+    public static void WriteSetSpaceDarkBranding(WireWriter writer, SetSpaceDarkBranding value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteGuid(value.WorkspaceId);
+        writer.WriteGuid(value.SpaceId);
+        if (value.Branding is { } presentBranding) {
+            writer.WritePresence(true);
+            WriteSpaceBranding(writer, presentBranding);
+        } else {
+            writer.WritePresence(false);
+        }
     }
 
     public static SetSpaceDownloadFolder ReadSetSpaceDownloadFolder(WireReader reader) {
@@ -31293,6 +31588,30 @@ public static class ContractCodec {
         }
     }
 
+    public static SidebarTextDress ReadSidebarTextDress(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new SidebarTextDress(
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null);
+    }
+
+    public static void WriteSidebarTextDress(WireWriter writer, SidebarTextDress value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        if (value.Color is { } presentColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.SecondaryColor is { } presentSecondaryColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentSecondaryColor);
+        } else {
+            writer.WritePresence(false);
+        }
+    }
+
     public static SidebarWidgetCard ReadSidebarWidgetCard(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new SidebarWidgetCard(
@@ -32803,7 +33122,8 @@ public static class ContractCodec {
             reader.ReadPresence() ? (bool?)reader.ReadBool() : null,
             reader.ReadPresence() ? (SpaceGradientKind?)ReadSpaceGradientKind(reader) : null,
             reader.ReadPresence() ? (BrandGradient?)ReadBrandGradient(reader) : null,
-            reader.ReadPresence() ? (PaletteGradients?)ReadPaletteGradients(reader) : null);
+            reader.ReadPresence() ? (PaletteGradients?)ReadPaletteGradients(reader) : null,
+            reader.ReadPresence() ? (SpaceDress?)ReadSpaceDress(reader) : null);
     }
 
     public static void WriteSpaceBranding(WireWriter writer, SpaceBranding value) {
@@ -32849,6 +33169,12 @@ public static class ContractCodec {
         if (value.ColorGradients is { } presentColorGradients) {
             writer.WritePresence(true);
             WritePaletteGradients(writer, presentColorGradients);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.Dress is { } presentDress) {
+            writer.WritePresence(true);
+            WriteSpaceDress(writer, presentDress);
         } else {
             writer.WritePresence(false);
         }
@@ -33115,6 +33441,51 @@ public static class ContractCodec {
         }
     }
 
+    public static SpaceDress ReadSpaceDress(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new SpaceDress(
+            reader.ReadPresence() ? (SidebarTextDress?)ReadSidebarTextDress(reader) : null,
+            reader.ReadPresence() ? (FolderDress?)ReadFolderDress(reader) : null,
+            reader.ReadPresence() ? (SpacePaletteLook?)ReadSpacePaletteLook(reader) : null,
+            reader.ReadPresence() ? (PopoverDress?)ReadPopoverDress(reader) : null,
+            reader.ReadPresence() ? (ControlsDress?)ReadControlsDress(reader) : null);
+    }
+
+    public static void WriteSpaceDress(WireWriter writer, SpaceDress value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        if (value.Text is { } presentText) {
+            writer.WritePresence(true);
+            WriteSidebarTextDress(writer, presentText);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.Folders is { } presentFolders) {
+            writer.WritePresence(true);
+            WriteFolderDress(writer, presentFolders);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.CommandPalette is { } presentCommandPalette) {
+            writer.WritePresence(true);
+            WriteSpacePaletteLook(writer, presentCommandPalette);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.Popovers is { } presentPopovers) {
+            writer.WritePresence(true);
+            WritePopoverDress(writer, presentPopovers);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.Controls is { } presentControls) {
+            writer.WritePresence(true);
+            WriteControlsDress(writer, presentControls);
+        } else {
+            writer.WritePresence(false);
+        }
+    }
+
     public static SpaceGroupCrestMenu ReadSpaceGroupCrestMenu(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new SpaceGroupCrestMenu(
@@ -33308,6 +33679,53 @@ public static class ContractCodec {
         WriteCrestCharge(writer, value.Charge);
     }
 
+    public static SpacePaletteLook ReadSpacePaletteLook(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new SpacePaletteLook(
+            ReadSpacePaletteSurface(reader),
+            ReadSpacePaletteSurface(reader));
+    }
+
+    public static void WriteSpacePaletteLook(WireWriter writer, SpacePaletteLook value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        WriteSpacePaletteSurface(writer, value.Light);
+        WriteSpacePaletteSurface(writer, value.Dark);
+    }
+
+    public static SpacePaletteSurface ReadSpacePaletteSurface(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new SpacePaletteSurface(
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadDouble(),
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null,
+            reader.ReadPresence() ? (BrandColor?)ReadBrandColor(reader) : null);
+    }
+
+    public static void WriteSpacePaletteSurface(WireWriter writer, SpacePaletteSurface value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        if (value.Tint is { } presentTint) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentTint);
+        } else {
+            writer.WritePresence(false);
+        }
+        writer.WriteDouble(value.Opacity);
+        if (value.TextColor is { } presentTextColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentTextColor);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.SelectedTextColor is { } presentSelectedTextColor) {
+            writer.WritePresence(true);
+            WriteBrandColor(writer, presentSelectedTextColor);
+        } else {
+            writer.WritePresence(false);
+        }
+    }
+
     public static SpacePickerCrestMenu ReadSpacePickerCrestMenu(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new SpacePickerCrestMenu(
@@ -33385,10 +33803,12 @@ public static class ContractCodec {
             reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null,
             reader.ReadBool(),
             reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null,
-            reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null);
+            reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null,
+            reader.ReadPresence() ? (SpaceBranding?)ReadSpaceBranding(reader) : null);
         _ = ReadSpaceBranding(reader);
         _ = ReadSpacePaint(reader);
         _ = reader.ReadBool();
+        _ = ReadSpaceBranding(reader);
         return value;
     }
 
@@ -33439,9 +33859,16 @@ public static class ContractCodec {
         } else {
             writer.WritePresence(false);
         }
+        if (value.DarkBranding is { } presentDarkBranding) {
+            writer.WritePresence(true);
+            WriteSpaceBranding(writer, presentDarkBranding);
+        } else {
+            writer.WritePresence(false);
+        }
         WriteSpaceBranding(writer, value.Look);
         WriteSpacePaint(writer, value.Paint);
         writer.WriteBool(value.RequiresAuthentication);
+        WriteSpaceBranding(writer, value.DarkLook);
     }
 
     public static SpaceSettings ReadSpaceSettingsSeed(WireReader reader) {
@@ -33460,7 +33887,8 @@ public static class ContractCodec {
             reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null,
             reader.ReadBool(),
             reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null,
-            reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null);
+            reader.ReadPresence() ? (DateTimeOffset?)reader.ReadDate() : null,
+            reader.ReadPresence() ? (SpaceBranding?)ReadSpaceBranding(reader) : null);
     }
 
     public static void WriteSpaceSettingsSeed(WireWriter writer, SpaceSettings value) {
@@ -33507,6 +33935,12 @@ public static class ContractCodec {
         if (value.ProtectionModifiedAt is { } presentProtectionModifiedAt) {
             writer.WritePresence(true);
             writer.WriteDate(presentProtectionModifiedAt);
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.DarkBranding is { } presentDarkBranding) {
+            writer.WritePresence(true);
+            WriteSpaceBranding(writer, presentDarkBranding);
         } else {
             writer.WritePresence(false);
         }
