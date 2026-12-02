@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0xcb, 0xcb, 0x5a, 0xe3, 0xda, 0xcd, 0x49, 0x66, 0x02, 0xf2, 0x1a, 0x51, 0x55, 0x69, 0xaa, 0x89, 0xeb, 0x8c, 0x28, 0xef, 0x2b, 0xcf, 0x3e, 0x0b, 0x8e, 0x8b, 0x42, 0x63, 0x99, 0xb3, 0x02, 0xdc
+        0xb4, 0xea, 0xfb, 0x9e, 0xab, 0x71, 0x84, 0x71, 0x96, 0x7f, 0xce, 0xb8, 0x71, 0x39, 0xa8, 0x40, 0xd8, 0x10, 0xab, 0xcc, 0xaa, 0x8a, 0x69, 0x66, 0x3a, 0x16, 0x26, 0x9a, 0xd5, 0x15, 0x70, 0xf8
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -33360,9 +33360,16 @@ extension SetupDraftSpace {
         } else {
             primaryID = nil
         }
+        let folderID: UUID?
+        if try reader.readPresence() {
+            let folderIDValue = try reader.readUUID()
+            folderID = folderIDValue
+        } else {
+            folderID = nil
+        }
         let shownName = try reader.readString()
         let paint = try SpacePaint(from: &reader)
-        self.init(spaceID: spaceID, profileID: profileID, isNew: isNew, customization: customization, primaryID: primaryID, shownName: shownName, paint: paint)
+        self.init(spaceID: spaceID, profileID: profileID, isNew: isNew, customization: customization, primaryID: primaryID, folderID: folderID, shownName: shownName, paint: paint)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -33371,6 +33378,12 @@ extension SetupDraftSpace {
         writer.writeBool(isNew)
         customization.encode(into: &writer)
         if let present0 = primaryID {
+            writer.writePresence(true)
+            writer.writeUUID(present0)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = folderID {
             writer.writePresence(true)
             writer.writeUUID(present0)
         } else {
