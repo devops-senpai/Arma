@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0xc6, 0xcf, 0xb3, 0x29, 0x9f, 0xf4, 0xc6, 0x41, 0x7f, 0x26, 0x71, 0x3f, 0x39, 0xa0, 0xc8, 0x80, 0x1a, 0x3d, 0x7a, 0xe4, 0x43, 0xe6, 0x05, 0x7c, 0xd7, 0x83, 0xd7, 0x64, 0x79, 0x83, 0xca, 0x0e);
+export const fingerprint = Uint8Array.of(0xb9, 0xd3, 0xdf, 0x61, 0x23, 0xef, 0x10, 0xf3, 0x36, 0x0a, 0xa4, 0xe2, 0x22, 0xee, 0xbb, 0xa1, 0x18, 0x2f, 0xa8, 0x96, 0x66, 0x5d, 0x6c, 0xe5, 0x5c, 0xc4, 0xeb, 0x13, 0xa1, 0xb0, 0xd6, 0xf4);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0x3b, 0xd7, 0x0f, 0xc3, 0xf2, 0x54, 0x63, 0xf2, 0x7c, 0x02, 0x95, 0x48, 0x42, 0x81, 0xd7, 0x0a, 0x25, 0xd3, 0x08, 0xf9, 0x45, 0x39, 0x03, 0x7b, 0xe2, 0x49, 0x27, 0x64, 0xa7, 0x9c, 0x75, 0xf0);
 
@@ -20877,6 +20877,19 @@ export interface PasskeyAccessVerdict {
     readonly status: PasskeyAccessStatus;
 }
 
+export interface PasswordGeneration {
+    readonly length: number;
+    readonly lowercase: boolean;
+    readonly uppercase: boolean;
+    readonly numbers: boolean;
+    readonly symbols: boolean;
+}
+export const PasswordGenerationStatics = Object.freeze({
+    defaultLength: 20,
+    minimumLength: 8,
+    maximumLength: 64,
+});
+
 export interface PasswordHealth {
     readonly $kind: "PasswordHealth";
     readonly credentials: readonly CheckedCredential[];
@@ -25845,6 +25858,7 @@ export interface StrongPassword {
     readonly $kind: "StrongPassword";
     readonly requirements: PasswordRequirements;
     readonly style: PasswordStyle;
+    readonly generation: PasswordGeneration | null;
 }
 export function StrongPassword(fields: Omit<StrongPassword, "$kind">): StrongPassword {
     return { $kind: "StrongPassword", ...fields };
@@ -49774,6 +49788,22 @@ export function writePasskeyAccessVerdict(writer: WireWriter, value: PasskeyAcce
     writePasskeyAccessStatus(writer, value.status);
 }
 
+export function readPasswordGeneration(reader: WireReader): PasswordGeneration {
+    const length = reader.readInt32();
+    const lowercase = reader.readBool();
+    const uppercase = reader.readBool();
+    const numbers = reader.readBool();
+    const symbols = reader.readBool();
+    return { length, lowercase, uppercase, numbers, symbols };
+}
+export function writePasswordGeneration(writer: WireWriter, value: PasswordGeneration): void {
+    writer.writeInt32(value.length);
+    writer.writeBool(value.lowercase);
+    writer.writeBool(value.uppercase);
+    writer.writeBool(value.numbers);
+    writer.writeBool(value.symbols);
+}
+
 export function readPasswordHealth(reader: WireReader): PasswordHealth {
     const credentials = reader.readList(() => readCheckedCredential(reader));
     return { $kind: "PasswordHealth", credentials };
@@ -57305,11 +57335,18 @@ export function writeStoredSite(writer: WireWriter, value: StoredSite): void {
 export function readStrongPassword(reader: WireReader): StrongPassword {
     const requirements = readPasswordRequirements(reader);
     const style = readPasswordStyle(reader);
-    return { $kind: "StrongPassword", requirements, style };
+    const generation = (reader.readPresence() ? readPasswordGeneration(reader) : null);
+    return { $kind: "StrongPassword", requirements, style, generation };
 }
 export function writeStrongPassword(writer: WireWriter, value: StrongPassword): void {
     writePasswordRequirements(writer, value.requirements);
     writePasswordStyle(writer, value.style);
+    if (value.generation !== null && value.generation !== undefined) {
+        writer.writePresence(true);
+        writePasswordGeneration(writer, value.generation);
+    } else {
+        writer.writePresence(false);
+    }
 }
 
 export function readStrongPasswordRecipe(reader: WireReader): StrongPasswordRecipe {
