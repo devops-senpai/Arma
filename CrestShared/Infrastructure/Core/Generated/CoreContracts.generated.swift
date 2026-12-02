@@ -4196,7 +4196,8 @@ struct AppPreferences: Equatable, Sendable {
                 PaletteSourceChoice(source: PaletteSource.engine, isEnabled: true, limit: nil),
                 PaletteSourceChoice(source: PaletteSource.developer, isEnabled: true, limit: nil),
                 PaletteSourceChoice(source: PaletteSource.commandLine, isEnabled: true, limit: nil),
-                PaletteSourceChoice(source: PaletteSource.update, isEnabled: true, limit: nil)
+                PaletteSourceChoice(source: PaletteSource.update, isEnabled: true, limit: nil),
+                PaletteSourceChoice(source: PaletteSource.passwords, isEnabled: true, limit: nil)
             ],
             showsTopHit: true,
             prefersOpenTabs: true,
@@ -10136,7 +10137,8 @@ struct PalettePreferences: Equatable, Sendable {
             PaletteSourceChoice(source: PaletteSource.engine, isEnabled: true, limit: nil),
             PaletteSourceChoice(source: PaletteSource.developer, isEnabled: true, limit: nil),
             PaletteSourceChoice(source: PaletteSource.commandLine, isEnabled: true, limit: nil),
-            PaletteSourceChoice(source: PaletteSource.update, isEnabled: true, limit: nil)
+            PaletteSourceChoice(source: PaletteSource.update, isEnabled: true, limit: nil),
+            PaletteSourceChoice(source: PaletteSource.passwords, isEnabled: true, limit: nil)
         ],
         showsTopHit: true,
         prefersOpenTabs: true,
@@ -32506,6 +32508,14 @@ struct PaletteRowKind: Hashable, Sendable {
         label: LocalizedStringResource("Choice"),
         isPrimary: false
     )
+    static let choiceStep = PaletteRowKind(
+        tag: 17,
+        name: "choiceStep",
+        symbol: "chevron.right",
+        action: LocalizedStringResource("Show"),
+        label: LocalizedStringResource("Choice"),
+        isPrimary: false
+    )
 
     static let all: [PaletteRowKind] = [
         openAddress,
@@ -32524,7 +32534,8 @@ struct PaletteRowKind: Hashable, Sendable {
         pasteAndGo,
         scope,
         theme,
-        choice
+        choice,
+        choiceStep
     ]
 
     static func named(_ name: String?) -> PaletteRowKind? {
@@ -32672,6 +32683,14 @@ struct PaletteScope: Hashable, Sendable {
         symbol: "arrow.down.circle",
         source: PaletteSource.update
     )
+    static let passwords = PaletteScope(
+        tag: 11,
+        name: "passwords",
+        keyword: "@passwords",
+        title: LocalizedStringResource("Passwords"),
+        symbol: "key",
+        source: PaletteSource.passwords
+    )
 
     static let all: [PaletteScope] = [
         tabs,
@@ -32684,7 +32703,8 @@ struct PaletteScope: Hashable, Sendable {
         engine,
         developer,
         commandLine,
-        update
+        update,
+        passwords
     ]
 
     static func named(_ name: String?) -> PaletteScope? {
@@ -32860,6 +32880,14 @@ struct PaletteSection: Hashable, Sendable {
         restingLimit: 0,
         scopedLimit: 30
     )
+    static let passwords = PaletteSection(
+        tag: 17,
+        name: "passwords",
+        title: LocalizedStringResource("Passwords"),
+        limit: 0,
+        restingLimit: 0,
+        scopedLimit: 50
+    )
 
     static let all: [PaletteSection] = [
         intent,
@@ -32878,7 +32906,8 @@ struct PaletteSection: Hashable, Sendable {
         engine,
         developer,
         commandLine,
-        update
+        update,
+        passwords
     ]
 
     static func named(_ name: String?) -> PaletteSection? {
@@ -33062,7 +33091,7 @@ struct PaletteSource: Hashable, Sendable {
         tag: 9,
         name: "scopes",
         title: LocalizedStringResource("@ Filters"),
-        detail: LocalizedStringResource("Type @tabs, @saved, @history, @actions, @spaces, @themes, @extensions, @engine, @developer, @cli or @update, then a space or Tab, to show only that kind."),
+        detail: LocalizedStringResource("Type @tabs, @saved, @history, @actions, @spaces, @themes, @extensions, @engine, @developer, @cli, @update or @passwords, then a space or Tab, to show only that kind."),
         section: PaletteSection.intent,
         isSection: false,
         isEnabledByDefault: true,
@@ -33166,6 +33195,18 @@ struct PaletteSource: Hashable, Sendable {
         defaultLimit: 0,
         isArranged: false
     )
+    static let passwords = PaletteSource(
+        tag: 18,
+        name: "passwords",
+        title: LocalizedStringResource("Passwords"),
+        detail: LocalizedStringResource("Type @passwords to find a saved login and copy or fill it."),
+        section: PaletteSection.passwords,
+        isSection: false,
+        isEnabledByDefault: true,
+        restingSection: nil,
+        defaultLimit: 0,
+        isArranged: false
+    )
 
     static let all: [PaletteSource] = [
         recentTabs,
@@ -33185,7 +33226,8 @@ struct PaletteSource: Hashable, Sendable {
         engine,
         developer,
         commandLine,
-        update
+        update,
+        passwords
     ]
 
     static func named(_ name: String?) -> PaletteSource? {
