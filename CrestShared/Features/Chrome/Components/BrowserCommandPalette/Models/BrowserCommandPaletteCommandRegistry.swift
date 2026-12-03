@@ -14,6 +14,9 @@ struct BrowserPaletteChoice {
     let detail: String
     let symbol: String
     let run: @MainActor () -> Void
+    /// Whether running it leads to more choices, which the palette shows in
+    /// its place, rather than closing the palette.
+    var stepsInto = false
 
     var id: UUID {
         let digest = Array(SHA256.hash(data: Data("\(scope.name)/\(key)".utf8)))
