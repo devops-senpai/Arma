@@ -45,6 +45,19 @@ internal sealed class PaletteActivation {
     public static readonly PaletteActivation EntersScope = new((projection, row, remember) =>
             PaletteProjection.Primary(PaletteProjection.Enter(row.Scope!, "")));
 
+    /// Applies an Arma theme to the shown Space.
+    public static readonly PaletteActivation AppliesTheme = new((projection, row, remember) =>
+            PaletteProjection.Primary(new PaletteThemeMove(row.SubjectId!.Value)));
+
+    /// Runs a tool scope's choice, which the platform keeps by its id.
+    public static readonly PaletteActivation RunsChoice = new((projection, row, remember) =>
+            PaletteProjection.Primary(new PaletteChoiceMove(row.SubjectId!.Value, StepsInto: false)));
+
+    /// Runs a tool scope's choice that leads to more choices, such as a saved
+    /// login's username and password, and keeps the palette open on them.
+    public static readonly PaletteActivation StepsIntoChoice = new((projection, row, remember) =>
+            PaletteProjection.Primary(new PaletteChoiceMove(row.SubjectId!.Value, StepsInto: true)));
+
     #endregion
 
     #region Variables
