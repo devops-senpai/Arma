@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0x90, 0xe2, 0x24, 0xe1, 0xb1, 0x4f, 0x32, 0xf9, 0x97, 0x41, 0x13, 0xf0, 0xd3, 0x4a, 0x2c, 0x48, 0xe8, 0x01, 0xd1, 0x7f, 0x2e, 0x12, 0x81, 0xde, 0x90, 0x12, 0x07, 0xdf, 0xcb, 0x6c, 0x4b, 0xb8);
+export const fingerprint = Uint8Array.of(0x20, 0x7a, 0x7c, 0x97, 0x70, 0xbe, 0x6b, 0x76, 0x1b, 0x0f, 0x35, 0x36, 0x41, 0xf7, 0xb9, 0x34, 0x22, 0xf2, 0xa1, 0xf5, 0x1d, 0x71, 0x28, 0xc6, 0xc2, 0x09, 0x23, 0xf4, 0x82, 0xec, 0x69, 0xcc);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0xf9, 0x34, 0x55, 0x65, 0xbe, 0x9e, 0x42, 0xb5, 0xa9, 0x6f, 0xd7, 0xe8, 0x59, 0x35, 0x07, 0x16, 0x37, 0x82, 0x57, 0x89, 0x6e, 0x84, 0x48, 0x2f, 0x38, 0x92, 0x2f, 0x81, 0xd1, 0x6a, 0xe7, 0x77);
 
@@ -14945,6 +14945,7 @@ export interface CredentialPreferences {
     readonly authentication: CredentialAuthentication;
     readonly savePromptSeconds: number;
     readonly suggestsInPrivateWindows: boolean;
+    readonly allowsCommandLine: boolean;
 }
 export const CredentialPreferencesStatics = Object.freeze({
     maximumNeverSavedSites: 1000,
@@ -40555,7 +40556,8 @@ export function readCredentialPreferences(reader: WireReader): CredentialPrefere
     const authentication = readCredentialAuthentication(reader);
     const savePromptSeconds = reader.readInt32();
     const suggestsInPrivateWindows = reader.readBool();
-    return { isEnabled, syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords, neverSavedSites, authentication, savePromptSeconds, suggestsInPrivateWindows };
+    const allowsCommandLine = reader.readBool();
+    return { isEnabled, syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords, neverSavedSites, authentication, savePromptSeconds, suggestsInPrivateWindows, allowsCommandLine };
 }
 export function writeCredentialPreferences(writer: WireWriter, value: CredentialPreferences): void {
     writer.writeBool(value.isEnabled);
@@ -40568,6 +40570,7 @@ export function writeCredentialPreferences(writer: WireWriter, value: Credential
     writeCredentialAuthentication(writer, value.authentication);
     writer.writeInt32(value.savePromptSeconds);
     writer.writeBool(value.suggestsInPrivateWindows);
+    writer.writeBool(value.allowsCommandLine);
 }
 
 export function readCredentialRecord(reader: WireReader): CredentialRecord {
