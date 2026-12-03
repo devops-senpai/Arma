@@ -12,7 +12,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// SHA-256 of the canonical contract schema.
     public static ReadOnlySpan<byte> Fingerprint => [
-        0x3c, 0xd4, 0xe4, 0xad, 0xce, 0x3c, 0x25, 0xfe, 0xcf, 0x6b, 0x40, 0xcb, 0xef, 0x68, 0x0a, 0x9e, 0x9a, 0xb3, 0xc4, 0x89, 0x4e, 0x3e, 0xbb, 0xa6, 0x55, 0xd5, 0xa2, 0x7b, 0x25, 0x81, 0xf7, 0x61
+        0x55, 0xa1, 0xe1, 0xe7, 0x16, 0x5e, 0x18, 0xaa, 0x22, 0xea, 0x3b, 0xe6, 0xbe, 0x69, 0xd1, 0xd3, 0x02, 0xfd, 0xd3, 0x26, 0x30, 0x82, 0x0a, 0x62, 0x29, 0x56, 0x02, 0x51, 0x68, 0xe4, 0x08, 0xcc
     ];
 
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
@@ -24386,7 +24386,8 @@ public static class ContractCodec {
             reader.ReadPresence() ? (string?)reader.ReadString() : null,
             reader.ReadPresence() ? (PaletteRemoteReply?)ReadPaletteRemoteReply(reader) : null,
             reader.ReadPresence() ? (CommandPageFacts?)ReadCommandPageFacts(reader) : null,
-            reader.ReadPresence() ? (IReadOnlyList<PaletteTheme>?)reader.ReadList(() => ReadPaletteTheme(reader)) : null);
+            reader.ReadPresence() ? (IReadOnlyList<PaletteTheme>?)reader.ReadList(() => ReadPaletteTheme(reader)) : null,
+            reader.ReadPresence() ? (IReadOnlyList<PaletteToolChoice>?)reader.ReadList(() => ReadPaletteToolChoice(reader)) : null);
     }
 
     public static void WritePaletteMatches(WireWriter writer, PaletteMatches value) {
@@ -24419,6 +24420,15 @@ public static class ContractCodec {
             writer.WriteCount(presentThemes.Count);
             foreach (var itemThemesValue in presentThemes) {
                 WritePaletteTheme(writer, itemThemesValue);
+            }
+        } else {
+            writer.WritePresence(false);
+        }
+        if (value.Choices is { } presentChoices) {
+            writer.WritePresence(true);
+            writer.WriteCount(presentChoices.Count);
+            foreach (var itemChoicesValue in presentChoices) {
+                WritePaletteToolChoice(writer, itemChoicesValue);
             }
         } else {
             writer.WritePresence(false);
@@ -25023,6 +25033,28 @@ public static class ContractCodec {
         WriteSpacePalette(writer, value.Palette);
         WriteDrawnFill(writer, value.Background);
         WriteDrawnFill(writer, value.Accent);
+    }
+
+    public static PaletteToolChoice ReadPaletteToolChoice(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new PaletteToolChoice(
+            reader.ReadGuid(),
+            ReadPaletteScope(reader),
+            reader.ReadString(),
+            reader.ReadString(),
+            reader.ReadString(),
+            reader.ReadBool());
+    }
+
+    public static void WritePaletteToolChoice(WireWriter writer, PaletteToolChoice value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteGuid(value.Id);
+        WritePaletteScope(writer, value.Scope);
+        writer.WriteString(value.Name);
+        writer.WriteString(value.Detail);
+        writer.WriteString(value.Symbol);
+        writer.WriteBool(value.StepsInto);
     }
 
     public static PaletteUnfiltered ReadPaletteUnfiltered(WireReader reader) {

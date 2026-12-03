@@ -11,6 +11,7 @@ namespace CrestCore.Contracts;
 /// `Pasteboard`: The opening pasteboard text, when the host can offer it.
 /// `Remote`: Suggestions from the request address the previous answer supplied.
 /// `Themes`: Arma's saved themes, which the palette offers to put on the Space, or null for none.
+/// `Choices`: What the platform can do from Arma's tool scopes, offered only inside them, or null for none.
 [RefreshedBy(typeof(WindowChanged), typeof(WindowClosed), typeof(WorkspaceChanged), typeof(WorkspaceClosed),
     typeof(SpacesChanged), typeof(TabsChanged), typeof(FoldersChanged), typeof(HistoryChanged), typeof(ArchiveChanged),
     typeof(SpaceLockChanged), typeof(SpaceSettingsChanged), typeof(AppPreferencesChanged),
@@ -18,7 +19,7 @@ namespace CrestCore.Contracts;
     typeof(TransientPagePromoted))]
 public sealed record PaletteMatches(PaletteOrigin Origin, string Text, PaletteNarrowing Narrowing, bool AllowsCompletion,
     string? Pasteboard, PaletteRemoteReply? Remote, CommandPageFacts? PageFacts = null,
-    IReadOnlyList<PaletteTheme>? Themes = null) : Query<PaletteFrame> {
+    IReadOnlyList<PaletteTheme>? Themes = null, IReadOnlyList<PaletteToolChoice>? Choices = null) : Query<PaletteFrame> {
     #region Variables
 
     /// Only capture holds the app lock.
@@ -50,7 +51,8 @@ public sealed record PaletteMatches(PaletteOrigin Origin, string Text, PaletteNa
             var settings = surface.OffersSettings ? catalog.Pages : [];
             inputs = Narrowing.Apply(new PaletteRankingInput(Text, commands, settings, [], Provider: null, Scope: null,
                 AllowsCompletion, platform.Palette.SupportsPasteAndGo ? Pasteboard : null) {
-                Themes = Themes
+                Themes = Themes,
+                Choices = Choices
             }, device.SearchCatalog);
         }
         if (aliases is not null) {
