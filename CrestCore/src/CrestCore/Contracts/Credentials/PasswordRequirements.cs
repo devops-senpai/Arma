@@ -43,10 +43,12 @@ public sealed record PasswordRequirements(int? MinLength, int? MaxLength, string
     /// asks for it and the site allows it, and otherwise random characters
     /// from what the site allows, of the default length or the nearest the
     /// site permits.
-    internal StrongPasswordRecipe Recipe(PasswordStyle style) => RecipeFor([this], style);
+    internal StrongPasswordRecipe Recipe(PasswordStyle style, PasswordGeneration? generation = null) =>
+        RecipeFor([this], style, generation);
 
     /// How to compose one password accepted by every target field.
-    internal static StrongPasswordRecipe RecipeFor(IReadOnlyList<PasswordRequirements> fields, PasswordStyle style) {
+    internal static StrongPasswordRecipe RecipeFor(IReadOnlyList<PasswordRequirements> fields, PasswordStyle style,
+        PasswordGeneration? generation = null) {
         var required = new List<HashSet<char>>();
         HashSet<char>? allowed = null;
         int? shortest = null, longest = null, maxConsecutive = null;
@@ -69,7 +71,7 @@ public sealed record PasswordRequirements(int? MinLength, int? MaxLength, string
             }
         }
         var rules = new ReadRules(required, allowed, shortest, longest, maxConsecutive);
-        var recipe = Composed(rules, style);
+        var recipe = Composed(rules, style, generation);
         string? symbols = allowed is not null ? new string([.. allowed.Where(character => !char.IsAsciiLetterOrDigit(character))
             .Order()]) : null;
         return recipe with {
@@ -84,13 +86,28 @@ public sealed record PasswordRequirements(int? MinLength, int? MaxLength, string
 
     private static int? Smaller(int? first, int? second) => first is null ? second : second is null ? first : Math.Min(first.Value, second.Value);
 
-    private static StrongPasswordRecipe Composed(ReadRules rules, PasswordStyle style) {
+    private static StrongPasswordRecipe Composed(ReadRules rules, PasswordStyle style, PasswordGeneration? generation) {
         int shortest = Math.Max(0, rules.MinLength ?? 0);
         int longest = Math.Min(StrongPasswordRecipe.MaximumLength, rules.MaxLength ?? StrongPasswordRecipe.MaximumLength);
         // A length Crest can't make, or one the site contradicts, is refused
         // rather than bent below the site's own minimum.
         if (longest < StrongPasswordRecipe.ShortestLength || shortest > longest) throw new Rejected(Unmakeable);
         int maxConsecutive = rules.MaxConsecutive ?? 0;
+        // The person's choice of length and characters, kept to what the site
+        // allows: its length within the choice's own bounds and then the
+        // site's, and each chosen group cut to the characters the site names,
+        // every one required once.
+        if (generation is { } chosen) {
+            int wanted = Math.Clamp(chosen.Length, PasswordGeneration.MinimumLength, PasswordGeneration.MaximumLength);
+            int chosenLength = Math.Clamp(wanted, Math.Max(shortest, StrongPasswordRecipe.ShortestLength), longest);
+            IReadOnlyList<string> chosenGroups = chosen.Including(StrongPasswordRecipe.CharacterGroups);
+            if (rules.Allowed is { } allowedCharacters)
+                chosenGroups = [.. chosenGroups.Select(group => new string([.. group.Where(allowedCharacters.Contains)]))
+                    .Where(group => group.Length > 0)];
+            if (chosenGroups.Count == 0) chosenGroups = Drawable(rules.Allowed ?? []);
+            if (chosenGroups.Count > 0 && chosenGroups.Count <= chosenLength)
+                return StrongPasswordRecipe.Random(chosenLength, chosenGroups, chosenGroups, maxConsecutive);
+        }
         if (style.PrefersGroups && AllowsGrouped(rules)
             && StrongPasswordRecipe.GroupedLength >= shortest && StrongPasswordRecipe.GroupedLength <= longest)
             return StrongPasswordRecipe.Grouped(maxConsecutive);
