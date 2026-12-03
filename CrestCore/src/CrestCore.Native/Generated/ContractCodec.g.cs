@@ -12,7 +12,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// SHA-256 of the canonical contract schema.
     public static ReadOnlySpan<byte> Fingerprint => [
-        0xae, 0x0b, 0xd9, 0x8c, 0x94, 0xfd, 0x1e, 0x81, 0x7c, 0x02, 0xda, 0x62, 0x67, 0x9f, 0x37, 0x07, 0xf8, 0x77, 0x08, 0x39, 0x6c, 0x94, 0xea, 0x74, 0xb3, 0x5d, 0x03, 0x5a, 0x18, 0x6f, 0xd0, 0x51
+        0x81, 0x51, 0x78, 0x0c, 0x98, 0xae, 0xa0, 0xbe, 0xa2, 0xa9, 0xc8, 0xe7, 0x28, 0x3d, 0x30, 0x23, 0xe5, 0x3c, 0xc3, 0x58, 0xcf, 0x0c, 0x62, 0x49, 0x55, 0x27, 0x7e, 0xd4, 0xd5, 0x33, 0xf8, 0x17
     ];
 
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
@@ -13440,7 +13440,8 @@ public static class ContractCodec {
             reader.ReadBool(),
             reader.ReadBool(),
             reader.ReadBool(),
-            reader.ReadList(() => ReadCredentialOrigin(reader)));
+            reader.ReadList(() => ReadCredentialOrigin(reader)),
+            reader.ReadInt32());
     }
 
     public static void WriteCredentialPreferences(WireWriter writer, CredentialPreferences value) {
@@ -13453,6 +13454,7 @@ public static class ContractCodec {
         foreach (var itemNeverSavedSites in value.NeverSavedSites) {
             WriteCredentialOrigin(writer, itemNeverSavedSites);
         }
+        writer.WriteInt32(value.SavePromptSeconds);
     }
 
     public static CredentialRecord ReadCredentialRecord(WireReader reader) {
