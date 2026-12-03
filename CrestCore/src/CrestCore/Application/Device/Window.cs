@@ -240,11 +240,29 @@ internal sealed class Window {
     public RecentTabItem? LastUsed(SpaceState space, IReadOnlySet<Guid> elsewhere, IReadOnlySet<Guid> loaded) {
         ArgumentNullException.ThrowIfNull(space);
         if (Tab(space.Id) is not { } shown) return null;
-        var shownItem = Cards(space, shown).TabIds;
+        // One pass over the sidebar finds every tab's split, where looking
+        // each tab up would walk the whole sidebar once per tab.
+        var groups = GroupRows(space);
+        var shownItem = Cards(space, shown, groups).TabIds;
         return space.Tabs.Where(tab => !tab.IsStartPage && !shownItem.Contains(tab.Id) && !departed.Contains((space.Id, tab.Id))
-                && !Cards(space, tab.Id).TabIds.Any(elsewhere.Contains) && Cards(space, tab.Id).TabIds.Any(loaded.Contains))
-            .MaxBy(tab => tab.LastActivatedAt) is { } last ? new(space.Id, Cards(space, last.Id).TabIds, last.Id) : null;
+                && !Cards(space, tab.Id, groups).TabIds.Any(elsewhere.Contains) && Cards(space, tab.Id, groups).TabIds.Any(loaded.Contains))
+            .MaxBy(tab => tab.LastActivatedAt) is { } last ? new(space.Id, Cards(space, last.Id, groups).TabIds, last.Id) : null;
     }
+
+    /// The row of the split each tab of `space` belongs to, by tab: the first
+    /// such row in the sidebar's order, as `Cards` finds it.
+    private static Dictionary<Guid, SidebarRow> GroupRows(SpaceState space) {
+        var rows = new Dictionary<Guid, SidebarRow>();
+        foreach (var list in space.Sidebar.Lists)
+            foreach (var row in list.Rows)
+                if (row.Kind.GroupsTabs)
+                    foreach (var member in row.Members) rows.TryAdd(member, row);
+        return rows;
+    }
+
+    /// The cards `Cards` names for `shown`, read from the rows `GroupRows` found.
+    private static ShownCards Cards(SpaceState space, Guid shown, Dictionary<Guid, SidebarRow> groups) =>
+        groups.TryGetValue(shown, out var row) ? new(space.Id, [.. row.Members], row.Id) : new(space.Id, [shown], null);
 
     /// Shows `space`, on the tab the window showed there while it still
     /// exists, else on the Space's fallback tab, one its sidebar shows.
@@ -422,6 +440,10 @@ internal sealed class Window {
         if (!Showable(session).Any(space => space.Id == ShownSpaceId) && Showable(session).FirstOrDefault() is { } fallback)
             ShowSpace(fallback);
         foreach (var groupId in shares.Keys.ToArray()) {
+            if (TiledColumns(session, groupId) is { } columns) {
+                if (columns != shares[groupId].Count) shares.Remove(groupId);
+                continue;
+            }
             var current = RenderedMembers(session, groupId);
             if (current.Count == 0) {
                 shares.Remove(groupId);
@@ -443,8 +465,14 @@ internal sealed class Window {
             shares[groupId] = new SplitColumnShares(groupId, shares[groupId]).Reordered(old, current).Shares;
         }
         foreach (var (spaceId, history) in recent.ToArray()) {
-            if (!spaces.TryGetValue(spaceId, out var space)) recent.Remove(spaceId);
-            else history.RemoveAll(tabId => !Contains(space, tabId));
+            if (!spaces.TryGetValue(spaceId, out var space)) {
+                recent.Remove(spaceId);
+                continue;
+            }
+            // The history keeps every tab the window showed in the Space, so
+            // one set of the Space's tabs answers each of them.
+            var held = space.Tabs.Select(tab => tab.Id).ToHashSet();
+            history.RemoveAll(tabId => !held.Contains(tabId));
         }
         foreach (var opened in openers.Keys.ToArray())
             if (!spaces.TryGetValue(opened.SpaceId, out var space) || !Contains(space, opened.TabId)) {
@@ -503,6 +531,28 @@ internal sealed class Window {
         if (start < 0) return [];
         Guid[] members = [.. space.Tabs.Skip(start).TakeWhile(tab => tab.SplitGroupId == groupId).Select(tab => tab.Id)];
         return members.Length >= SplitGroupState.MinimumMembers ? members : [];
+    }
+
+    /// How many columns a tiled split, or a branch of its shape, renders with
+    /// in `session`, or null when `groupId` names no tiled split. A tiled split
+    /// keeps its shares per branch, by branch id, so they count the branch's
+    /// children rather than its tabs.
+    internal static int? TiledColumns(SessionState session, Guid groupId) {
+        if (!session.Spaces.Any(space => space.SplitGroups.Any(group => group.Shape is { } shape
+                && (group.Id == groupId || shape.ChildCount(group.Id, groupId) is not null))))
+            return null;
+        return session.Spaces.Max(space => RenderedColumns(space, groupId));
+    }
+
+    /// How many columns a split group, or a branch of its shape, renders with
+    /// in `space`: the length of its first contiguous run of tabs, when that
+    /// run can render, or as its shape lays that run out.
+    private static int RenderedColumns(SpaceState space, Guid groupId) {
+        int start = 0;
+        while (start < space.Tabs.Count && space.Tabs[start].SplitGroupId != groupId) start++;
+        if (start == space.Tabs.Count) return 0;
+        int length = space.Tabs.Skip(start).TakeWhile(tab => tab.SplitGroupId == groupId).Count();
+        return length >= SplitGroupState.MinimumMembers ? length : 0;
     }
 
     #endregion
