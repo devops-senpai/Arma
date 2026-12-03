@@ -6,6 +6,20 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.146</title>
+            <pubDate>Thu, 03 Dec 2026 12:29:02 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1100146</sparkle:version>
+            <sparkle:shortVersionString>0.11.146</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. A command palette fix from Crest.
+
+### Fixed
+- The command palette keeps showing results and opening addresses when the current page reloads or moves between windows.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.146/Arma-0.11.146.dmg" length="332870404" type="application/octet-stream" sparkle:edSignature="6Vdvx6K3NA82mnRus/zuCCm+1hej6jN/J16GLXPATvyQMebBYZJOYgIvuVBPregnhzaeUE6YBA7yg/0OzVbBDQ=="/>
+        </item>
+        <item>
             <title>0.11.145</title>
             <pubDate>Thu, 03 Dec 2026 01:21:08 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1528,6 +1542,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 4DmY4oYCM7D+e7Er2PzXOlMMjuuaLzCJDTPYkMlKKZZwkjk40fq8hLiaQrjt0Dfw1G0q3bV/dpxU+GAc0plWDQ==
-length: 117275
+edSignature: 3zaxU9b4wiZQe1jaM1mOE22WzZKiChlQ0DEMCNqZOc7yrZWKwrBvFov5mu53EJyEimMS8YNhmAKqoeZb/aAxCw==
+length: 118215
 -->
