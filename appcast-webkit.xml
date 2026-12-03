@@ -6,6 +6,24 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.11.145</title>
+            <pubDate>Thu, 03 Dec 2026 01:21:08 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1100145</sparkle:version>
+            <sparkle:shortVersionString>0.11.145</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Command palette fixes from Crest.
+
+### Improved
+- Select a search provider in the command palette and press Return with an empty field to open its home page.
+- Link routing rules can also send links opened from the command palette or clicked in Chromium to a Space.
+
+### Fixed
+- Fixed a crash when opening the command palette with a large amount of text on the clipboard.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.11.145/Arma-0.11.145.dmg" length="332865096" type="application/octet-stream" sparkle:edSignature="0km+XQaIHFeOYZhJTXx27ATz5ncGXdfgNf6Tpv8irXg79WspZyCwu93xVzsOW2phF4dIhvtoA9FyEQCjHBt9AQ=="/>
+        </item>
+        <item>
             <title>0.11.144</title>
             <pubDate>Wed, 02 Dec 2026 17:31:02 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1510,6 +1528,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 97g0Tl3az3Z5H9C0ftxDrmglVQwv82xVyDyeo4yg2Qt+0dvwkwC0LK5niSxhwQ0+lBmIXuIDeW1e5kATcyEdAQ==
-length: 116130
+edSignature: 4DmY4oYCM7D+e7Er2PzXOlMMjuuaLzCJDTPYkMlKKZZwkjk40fq8hLiaQrjt0Dfw1G0q3bV/dpxU+GAc0plWDQ==
+length: 117275
 -->
