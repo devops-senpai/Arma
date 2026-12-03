@@ -22,6 +22,7 @@ public sealed class SettingsCatalogTests {
             SettingsDestination.Tabs,
             SettingsDestination.Search,
             SettingsDestination.LookAndFeel,
+            SettingsDestination.Themes,
             SettingsDestination.Links,
             SettingsDestination.Engines,
             SettingsDestination.Shortcuts,
@@ -32,6 +33,7 @@ public sealed class SettingsCatalogTests {
         ], catalog.Leading);
         Assert.Equal([
             SettingsDestination.Agents,
+            SettingsDestination.Automation,
             SettingsDestination.Advanced,
             SettingsDestination.About
         ], catalog.Trailing);
@@ -40,6 +42,7 @@ public sealed class SettingsCatalogTests {
             SettingsDestination.Tabs,
             SettingsDestination.Search,
             SettingsDestination.LookAndFeel,
+            SettingsDestination.Themes,
             SettingsDestination.Links,
             SettingsDestination.Engines,
             SettingsDestination.Shortcuts,
@@ -50,6 +53,7 @@ public sealed class SettingsCatalogTests {
             SettingsDestination.Passwords,
             SettingsDestination.Extensions,
             SettingsDestination.Agents,
+            SettingsDestination.Automation,
             SettingsDestination.Advanced,
             SettingsDestination.FeatureFlags,
             SettingsDestination.About,
