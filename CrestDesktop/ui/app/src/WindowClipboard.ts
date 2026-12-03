@@ -5,7 +5,7 @@ import { WindowNotices } from "./WindowNotices";
 
 /**
  * The clipboard a window copies to, and the notice that says so, as the
- * Mac's `BrowserChromeState.copy` does. Crest's Chromium owns the clipboard
+ * Mac's `BrowserChromeState.copy` does. Arma's Chromium owns the clipboard
  * inside Crest; a development browser has its own. An address goes only as
  * the core's `CopiedLink` carries it, so it leaves Crest through Super Copy.
  * Each copy is one write, and only a write the clipboard took shows the

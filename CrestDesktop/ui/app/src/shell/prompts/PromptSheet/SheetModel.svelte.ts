@@ -30,7 +30,7 @@ export interface SheetActions {
 export class SheetModel {
     // #region Static Variables
 
-    /** The system sheet's descent, approximated using Crest's floating pane motion. */
+    /** The system sheet's descent, approximated using Arma's floating pane motion. */
     public static get presence(): PresenceOptions {
         return {
             pose: { opacity: 0, y: -spacing.medium },

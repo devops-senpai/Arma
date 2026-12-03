@@ -54,7 +54,7 @@ COMMON_INPUTS = (
     "CrestContracts/include/crest_app.h",
     "CrestContracts/include/crest_engine.h",
     "CrestContracts/include/crest_engine_contract.h",
-    "CrestCore/native/ContentFilter/include/crest_content_filter.h",
+    "CrestCore/native/ContentFilter/include/arma_content_filter.h",
     "Scripts/control-plane/prepare-chromium.py",
     "Scripts/control-plane/apply-chromium-host.py",
     "Scripts/control-plane/configure-chromium.py",
@@ -117,8 +117,9 @@ def engine_key(repo: Path, host: str = MAC) -> str:
         path = repo / name
         # Ordered by their path's parts as the Mac and Linux compare them, case
         # and all, since Windows paths compare without case and would hash a
-        # directory's files in another order, under another key.
-        files = sorted((p for p in path.rglob("*") if p.is_file()),
+        # directory's files in another order, under another key. A stray
+        # `.DS_Store` or editor swap file in a checkout must not change the key.
+        files = sorted((p for p in path.rglob("*") if p.is_file() and not p.name.startswith(".")),
                        key=lambda p: p.relative_to(repo).parts) if path.is_dir() else [path]
         if not files or not all(p.is_file() for p in files):
             raise SystemExit(f"Missing engine input: {name}")
@@ -211,8 +212,8 @@ def candidate_tag(key: str) -> str:
 
 
 def asset_name(key: str, host: str = MAC) -> str:
-    """The Mac's universal engine, or another host's own."""
-    return f"Crest-Chromium-Engine-{key[:16]}-universal.zip" if host == MAC else f"Crest-Chromium-Engine-{key[:16]}-{host}.zip"
+    """The Mac's universal engine, or another host's own, under Arma's name."""
+    return f"Arma-Chromium-Engine-{key[:16]}-universal.zip" if host == MAC else f"Arma-Chromium-Engine-{key[:16]}-{host}.zip"
 
 
 def main():
