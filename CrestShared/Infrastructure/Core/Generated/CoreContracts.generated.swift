@@ -19737,6 +19737,7 @@ struct CrestBackplate: Hashable, Sendable {
         case softShield
         case softHexagon
         case ribbon
+        case flag
     }
 
     static let scallopInnerRatio = 0.9
@@ -19925,6 +19926,16 @@ struct CrestBackplate: Hashable, Sendable {
         hasTeeth: false,
         unitPath: "M0.14 0.16Q0.14 0.06 0.24 0.06L0.76 0.06Q0.86 0.06 0.86 0.16L0.86 0.84Q0.86 0.94 0.7726 0.8914L0.5874 0.7886Q0.5 0.74 0.4126 0.7886L0.2274 0.8914Q0.14 0.94 0.14 0.84Z"
     )
+    static let flag = CrestBackplate(
+        tag: 15,
+        kind: .flag,
+        name: "flag",
+        title: LocalizedStringResource("Guidon"),
+        drawnSince: CrestVocabulary.studio,
+        hasPlate: true,
+        hasTeeth: false,
+        unitPath: "M0.11 0.02L0.89 0.02L0.89 0.98L0.5 0.755L0.11 0.98Z"
+    )
 
     static let all: [CrestBackplate] = [
         none,
@@ -19941,7 +19952,8 @@ struct CrestBackplate: Hashable, Sendable {
         badge,
         softShield,
         softHexagon,
-        ribbon
+        ribbon,
+        flag
     ]
 
     static func named(_ name: String?) -> CrestBackplate? {
@@ -20005,6 +20017,7 @@ protocol CrestBackplateVisitor<Result> {
     func softShield() -> Result
     func softHexagon() -> Result
     func ribbon() -> Result
+    func flag() -> Result
 }
 
 extension CrestBackplate {
@@ -20026,6 +20039,7 @@ extension CrestBackplate {
         case Self.softShield.tag: visitor.softShield()
         case Self.softHexagon.tag: visitor.softHexagon()
         case Self.ribbon.tag: visitor.ribbon()
+        case Self.flag.tag: visitor.flag()
         default: preconditionFailure("Unknown CrestBackplate tag \(tag)")
         }
     }
@@ -22313,6 +22327,24 @@ struct CrestSymbol: Hashable, Sendable {
         assetName: "CrestCharge-sprout",
         isOffered: true
     )
+    static let sparrow = CrestSymbol(
+        tag: 70,
+        name: "sparrow",
+        title: LocalizedStringResource("Sparrow"),
+        drawnSince: CrestVocabulary.studio,
+        systemImage: "bird.fill",
+        assetName: "CrestCharge-sparrow",
+        isOffered: true
+    )
+    static let crane = CrestSymbol(
+        tag: 71,
+        name: "crane",
+        title: LocalizedStringResource("Crane"),
+        drawnSince: CrestVocabulary.studio,
+        systemImage: "bird.fill",
+        assetName: "CrestCharge-crane",
+        isOffered: true
+    )
 
     static let all: [CrestSymbol] = [
         dragon,
@@ -22384,7 +22416,9 @@ struct CrestSymbol: Hashable, Sendable {
         chevrons,
         lens,
         spark,
-        sprout
+        sprout,
+        sparrow,
+        crane
     ]
 
     static func named(_ name: String?) -> CrestSymbol? {
@@ -23079,7 +23113,7 @@ struct DefaultBrowserReading: Hashable, Sendable {
     static let isDefault = DefaultBrowserReading(
         tag: 1,
         name: "isDefault",
-        title: LocalizedStringResource("Crest"),
+        title: LocalizedStringResource("Arma"),
         symbol: "checkmark.circle.fill",
         tone: StatusTone.success,
         detail: nil
@@ -27035,7 +27069,7 @@ struct ExportFormat: Hashable, Sendable {
     static let browserData = ExportFormat(
         tag: 0,
         name: "browserData",
-        fileName: "Crest Browser Data.json",
+        fileName: "Arma Browser Data.json",
         contentType: "public.json",
         preparingMessage: LocalizedStringResource("Preparing browser data…"),
         savedMessage: LocalizedStringResource("Browser data exported.")
@@ -27043,7 +27077,7 @@ struct ExportFormat: Hashable, Sendable {
     static let bookmarks = ExportFormat(
         tag: 1,
         name: "bookmarks",
-        fileName: "Crest Bookmarks.html",
+        fileName: "Arma Bookmarks.html",
         contentType: "public.html",
         preparingMessage: LocalizedStringResource("Preparing bookmarks…"),
         savedMessage: LocalizedStringResource("Bookmarks exported.")
@@ -36966,7 +37000,7 @@ struct SettingsFootnote: Hashable, Sendable {
     static let redditIsPublic = SettingsFootnote(
         tag: 8,
         name: "redditIsPublic",
-        text: LocalizedStringResource("Reddit is public. Leave out private details.")
+        text: LocalizedStringResource("GitHub is public. Leave out private details.")
     )
     static let dataPortabilityExclusions = SettingsFootnote(
         tag: 9,
@@ -37445,7 +37479,7 @@ struct SettingsItem: Hashable, Sendable {
     static let shareFeedback = SettingsItem(
         tag: 46,
         name: "shareFeedback",
-        title: LocalizedStringResource("Share Feedback on r/CrestBrowser"),
+        title: LocalizedStringResource("Share Feedback on GitHub"),
         subtitle: nil,
         accessibilityIdentifier: "about-feedback-link"
     )
@@ -49095,6 +49129,71 @@ struct SpaceHouse: Hashable, Sendable {
         ),
         appIconName: "CrestVigil"
     )
+    static let arma = SpaceHouse(
+        tag: 15,
+        name: "arma",
+        title: LocalizedStringResource("Arma"),
+        style: SpaceHouseStyle.heraldic,
+        look: SpaceBranding(
+            colors: ColorPalette(
+                colors: [
+                    BrandColor(red: 0.192, green: 0.196, blue: 0.267, alpha: 1),
+                    BrandColor(red: 0.725, green: 0.608, blue: 0.376, alpha: 1),
+                    BrandColor(red: 0.843, green: 0.216, blue: 0.263, alpha: 1)
+                ]
+            ),
+            bannerPattern: SpaceBannerPattern.solid,
+            bannerStrength: 1,
+            readabilityFade: 0.45,
+            keepsControlsReadable: true,
+            themeMode: SpaceThemeMode.banner,
+            gradientAngle: 0,
+            textureStrength: 0,
+            iconStyle: SpaceIconStyle.layeredCrest,
+            symbolColor: nil,
+            crest: SpaceCrest(
+                backplate: CrestBackplate.flag,
+                fieldDivision: CrestFieldDivision.plain,
+                ordinary: CrestOrdinary.pale,
+                trim: CrestTrim.laurel,
+                symbol: CrestSymbol.sparrow,
+                chargeLayout: CrestChargeLayout.single,
+                backplateColorIndex: 0,
+                secondaryFieldColorIndex: 0,
+                ordinaryColorIndex: 1,
+                trimColorIndex: 1,
+                symbolColorIndex: 2,
+                startingPresetID: nil,
+                edgeColorIndex: 0,
+                palette: nil,
+                charge: nil,
+                plateScale: 1,
+                edgeWidth: 0.2,
+                divisionCount: 4,
+                finish: CrestFinish.flat,
+                ordinaryWidth: 1,
+                trimWeight: 0.75,
+                trimDetail: 12,
+                chargeScale: 1.15,
+                chargeOffset: 0,
+                chargeWeight: CrestChargeWeight.bold,
+                sheenAngle: 45,
+                sealTeeth: 12,
+                showsOutline: false,
+                depth: CrestDepth.soft,
+                paletteGradients: nil
+            ),
+            renderingVersion: 5,
+            folderColorIntensity: 0,
+            textColorMode: SpaceTextColorMode.automatic,
+            hasCustomAppearance: false,
+            gradientKind: nil,
+            symbolGradient: nil,
+            colorGradients: nil,
+            dress: nil
+        ),
+        appIconName: nil
+    )
 
     static let all: [SpaceHouse] = [
         crest,
@@ -49111,7 +49210,8 @@ struct SpaceHouse: Hashable, Sendable {
         iron,
         river,
         sun,
-        vigil
+        vigil,
+        arma
     ]
 
     static func named(_ name: String?) -> SpaceHouse? {
@@ -53552,13 +53652,13 @@ struct SupportLink: Hashable, Sendable {
         facts = Facts(name: name, url: url)
     }
 
-    static let feedback = SupportLink(tag: 0, name: "feedback", url: "https://www.reddit.com/r/CrestBrowser")
+    static let feedback = SupportLink(tag: 0, name: "feedback", url: "https://github.com/devops-senpai/Arma/issues")
     static let issues = SupportLink(
         tag: 1,
         name: "issues",
-        url: "https://github.com/crest-browser/Crest/issues/new/choose"
+        url: "https://github.com/devops-senpai/Arma/issues/new/choose"
     )
-    static let roadmap = SupportLink(tag: 2, name: "roadmap", url: "https://github.com/orgs/crest-browser/projects/1")
+    static let roadmap = SupportLink(tag: 2, name: "roadmap", url: "https://github.com/devops-senpai/Arma/issues")
 
     static let all: [SupportLink] = [feedback, issues, roadmap]
 
@@ -55358,6 +55458,60 @@ struct Tincture: Hashable, Sendable {
         title: LocalizedStringResource("Grove Moss"),
         color: BrandColor(red: 0.243, green: 0.361, blue: 0.263, alpha: 1)
     )
+    static let armaNavy = Tincture(
+        tag: 77,
+        name: "armaNavy",
+        title: LocalizedStringResource("Arma Navy"),
+        color: BrandColor(red: 0.192, green: 0.196, blue: 0.267, alpha: 1)
+    )
+    static let armaRed = Tincture(
+        tag: 78,
+        name: "armaRed",
+        title: LocalizedStringResource("Arma Red"),
+        color: BrandColor(red: 0.843, green: 0.216, blue: 0.263, alpha: 1)
+    )
+    static let armaGold = Tincture(
+        tag: 79,
+        name: "armaGold",
+        title: LocalizedStringResource("Arma Gold"),
+        color: BrandColor(red: 0.725, green: 0.608, blue: 0.376, alpha: 1)
+    )
+    static let armaWhite = Tincture(
+        tag: 80,
+        name: "armaWhite",
+        title: LocalizedStringResource("Arma White"),
+        color: BrandColor(red: 0.97, green: 0.97, blue: 0.96, alpha: 1)
+    )
+    static let armaGrey = Tincture(
+        tag: 81,
+        name: "armaGrey",
+        title: LocalizedStringResource("Arma Grey"),
+        color: BrandColor(red: 0.286, green: 0.302, blue: 0.392, alpha: 1)
+    )
+    static let macchiatoBase = Tincture(
+        tag: 82,
+        name: "macchiatoBase",
+        title: LocalizedStringResource("Macchiato Base"),
+        color: BrandColor(red: 0.141, green: 0.153, blue: 0.227, alpha: 1)
+    )
+    static let macchiatoMauve = Tincture(
+        tag: 83,
+        name: "macchiatoMauve",
+        title: LocalizedStringResource("Macchiato Mauve"),
+        color: BrandColor(red: 0.776, green: 0.627, blue: 0.965, alpha: 1)
+    )
+    static let macchiatoLavender = Tincture(
+        tag: 84,
+        name: "macchiatoLavender",
+        title: LocalizedStringResource("Macchiato Lavender"),
+        color: BrandColor(red: 0.718, green: 0.741, blue: 0.973, alpha: 1)
+    )
+    static let macchiatoText = Tincture(
+        tag: 85,
+        name: "macchiatoText",
+        title: LocalizedStringResource("Macchiato Text"),
+        color: BrandColor(red: 0.792, green: 0.827, blue: 0.961, alpha: 1)
+    )
 
     static let all: [Tincture] = [
         ink,
@@ -55436,7 +55590,16 @@ struct Tincture: Hashable, Sendable {
         sparkTwilight,
         sparkMulberry,
         groveDeep,
-        groveMoss
+        groveMoss,
+        armaNavy,
+        armaRed,
+        armaGold,
+        armaWhite,
+        armaGrey,
+        macchiatoBase,
+        macchiatoMauve,
+        macchiatoLavender,
+        macchiatoText
     ]
 
     static func named(_ name: String?) -> Tincture? {

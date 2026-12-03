@@ -238,7 +238,7 @@ export class DesignTokens {
     /** `CrestBrandTheme`: the brand's roles in each scheme, as RGB tuples. */
     public readonly brandTheme: BrandThemeTokens;
 
-    /** `CrestColor`'s status tones, light and dark, each 4.5:1 or more as text on Crest's surfaces. */
+    /** `CrestColor`'s status tones, light and dark, each 4.5:1 or more as text on Arma's surfaces. */
     public readonly status: StatusTokens;
 
     /** `CrestTypography`: platform text face for body copy and bundled Allo for display roles. */
