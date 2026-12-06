@@ -54,7 +54,7 @@ struct SidebarChrome: View {
                 }
             }
             .animation(CrestMotion.chrome.unlessReducingMotion(reduceMotion), value: showsBarInPageCards)
-            .modifier(SpaceColorScheme(branding: worn(over: space).settings.look))
+            .modifier(SpaceColorScheme(branding: worn(over: space).settings.shownLook))
             .modifier(SpaceForegroundBlend(spaces: context.availableSpaces, selectedSpaceID: space.id))
             .blur(radius: isLocked ? BrowserSidebarMetrics.lockedSpaceBlurRadius : 0)
             .redacted(reason: isLocked ? .placeholder : [])
