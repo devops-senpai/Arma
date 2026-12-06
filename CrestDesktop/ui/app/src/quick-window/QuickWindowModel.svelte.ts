@@ -267,8 +267,8 @@ export class QuickWindowModel {
     public constructor(session: Session, menuLayer: MenuLayer) {
         const request = session.quick;
         const shell = session.shell;
-        // Boot opens a Quick Window's session only with its request and inside Crest's shell.
-        if (!request || !shell) throw new Error("A Quick Window opens only inside Crest, with what it shows.");
+        // Boot opens a Quick Window's session only with its request and inside Arma's shell.
+        if (!request || !shell) throw new Error("A Quick Window opens only inside Arma, with what it shows.");
         this.session = session;
         this.shareSources = new WindowShareSources(session);
         this.questions = new WindowQuestions(session);

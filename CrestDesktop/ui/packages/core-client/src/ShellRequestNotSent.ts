@@ -6,7 +6,7 @@ export class ShellRequestNotSent extends Error {
 
     /** Identifies the unsent request and preserves a bridge error when one is available. */
     public constructor(request: ShellRequest, cause?: unknown) {
-        super(`Crest’s Chromium shell bridge could not send ${request.name}.`, { cause });
+        super(`Arma’s Chromium shell bridge could not send ${request.name}.`, { cause });
         this.name = "ShellRequestNotSent";
     }
 

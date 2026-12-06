@@ -11,8 +11,8 @@ import { EnginePageMenu } from "./EnginePageMenu";
 /**
  * The context menus of the pages a window shows, which Crest's Chromium
  * hands the window to draw (`crestPageMenu`) rather than drawing its own, as
- * the Mac's pages put Crest's rows in their engine's menu: each opens where
- * the person asked for it, on the window's one menu layer, with Crest's rows
+ * the Mac's pages put Arma's rows in their engine's menu: each opens where
+ * the person asked for it, on the window's one menu layer, with Arma's rows
  * the core answers around the engine's. A window with no shell, as in a
  * development browser, hears of none.
  */

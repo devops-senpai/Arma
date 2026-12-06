@@ -16,7 +16,7 @@
         readonly pagesByTab: ReadonlyMap<string, string>;
         /** The page the window shows, which the pinned extensions act on. */
         readonly page: PageState | null;
-        /** The window's downloads, inside Crest's own window; none in development. */
+        /** The window's downloads, inside Arma's own window; none in development. */
         readonly downloads: Downloads | null;
         /** Where each Space's list was scrolled to, kept from one showing to the next. */
         readonly scrollPositions: Map<string, number>;
