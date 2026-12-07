@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0xff, 0xe7, 0xf4, 0xcc, 0xd4, 0x37, 0xa9, 0xc1, 0x4e, 0xd5, 0xb9, 0xcf, 0x0d, 0xff, 0xda, 0xe3, 0x85, 0x7f, 0xdc, 0x76, 0x8a, 0x8d, 0x15, 0x75, 0x05, 0xb7, 0x68, 0x6b, 0x1f, 0x3c, 0x12, 0x52);
+export const fingerprint = Uint8Array.of(0xd8, 0x34, 0x23, 0xc0, 0x02, 0xbe, 0x7f, 0x8c, 0x00, 0x2b, 0x52, 0xce, 0x53, 0x0e, 0xf2, 0x8f, 0xcf, 0x88, 0x2d, 0x6d, 0xe4, 0x9f, 0xec, 0x22, 0x7e, 0x1c, 0x32, 0x57, 0xd0, 0x13, 0x3b, 0x3b);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0xf9, 0x34, 0x55, 0x65, 0xbe, 0x9e, 0x42, 0xb5, 0xa9, 0x6f, 0xd7, 0xe8, 0x59, 0x35, 0x07, 0x16, 0x37, 0x82, 0x57, 0x89, 0x6e, 0x84, 0x48, 0x2f, 0x38, 0x92, 0x2f, 0x81, 0xd1, 0x6a, 0xe7, 0x77);
 
@@ -2376,6 +2376,7 @@ export enum CrestBackplateKinds {
     SoftShield = "SoftShield",
     SoftHexagon = "SoftHexagon",
     Ribbon = "Ribbon",
+    Flag = "Flag",
 }
 
 /** A member of the core's `CrestBackplate`. Its wire tag is its index in `all`. */
@@ -2405,6 +2406,7 @@ const CrestBackplate_Badge: CrestBackplate = Object.freeze({ tag: 11, kind: Cres
 const CrestBackplate_SoftShield: CrestBackplate = Object.freeze({ tag: 12, kind: CrestBackplateKinds.SoftShield, name: "softShield", title: "Soft Shield", drawnSince: CrestVocabulary_Simple, hasPlate: true, hasTeeth: false, unitPath: "M0.18 0.1H0.82Q0.9 0.1 0.9 0.18V0.48C0.9 0.74 0.72 0.88 0.5 0.96C0.28 0.88 0.1 0.74 0.1 0.48V0.18Q0.1 0.1 0.18 0.1Z" });
 const CrestBackplate_SoftHexagon: CrestBackplate = Object.freeze({ tag: 13, kind: CrestBackplateKinds.SoftHexagon, name: "softHexagon", title: "Soft Hexagon", drawnSince: CrestVocabulary_Simple, hasPlate: true, hasTeeth: false, unitPath: "M0.4134 0.0898Q0.5 0.04 0.5866 0.0898L0.8134 0.2202Q0.9 0.27 0.9 0.37L0.9 0.63Q0.9 0.73 0.8134 0.7798L0.5866 0.9102Q0.5 0.96 0.4134 0.9102L0.1866 0.7798Q0.1 0.73 0.1 0.63L0.1 0.37Q0.1 0.27 0.1866 0.2202Z" });
 const CrestBackplate_Ribbon: CrestBackplate = Object.freeze({ tag: 14, kind: CrestBackplateKinds.Ribbon, name: "ribbon", title: "Ribbon", drawnSince: CrestVocabulary_Simple, hasPlate: true, hasTeeth: false, unitPath: "M0.14 0.16Q0.14 0.06 0.24 0.06L0.76 0.06Q0.86 0.06 0.86 0.16L0.86 0.84Q0.86 0.94 0.7726 0.8914L0.5874 0.7886Q0.5 0.74 0.4126 0.7886L0.2274 0.8914Q0.14 0.94 0.14 0.84Z" });
+const CrestBackplate_Flag: CrestBackplate = Object.freeze({ tag: 15, kind: CrestBackplateKinds.Flag, name: "flag", title: "Guidon", drawnSince: CrestVocabulary_Studio, hasPlate: true, hasTeeth: false, unitPath: "M0.11 0.02L0.89 0.02L0.89 0.98L0.5 0.755L0.11 0.98Z" });
 export const CrestBackplate = Object.freeze({
     scallopInnerRatio: 0.9,
     scallopControlRatio: 1.08,
@@ -2424,7 +2426,8 @@ export const CrestBackplate = Object.freeze({
     softShield: CrestBackplate_SoftShield,
     softHexagon: CrestBackplate_SoftHexagon,
     ribbon: CrestBackplate_Ribbon,
-    all: [CrestBackplate_None, CrestBackplate_Circle, CrestBackplate_Shield, CrestBackplate_FrenchShield, CrestBackplate_Diamond, CrestBackplate_Seal, CrestBackplate_Hexagon, CrestBackplate_Octagon, CrestBackplate_RoundedSquare, CrestBackplate_Oval, CrestBackplate_Banner, CrestBackplate_Badge, CrestBackplate_SoftShield, CrestBackplate_SoftHexagon, CrestBackplate_Ribbon] as readonly CrestBackplate[],
+    flag: CrestBackplate_Flag,
+    all: [CrestBackplate_None, CrestBackplate_Circle, CrestBackplate_Shield, CrestBackplate_FrenchShield, CrestBackplate_Diamond, CrestBackplate_Seal, CrestBackplate_Hexagon, CrestBackplate_Octagon, CrestBackplate_RoundedSquare, CrestBackplate_Oval, CrestBackplate_Banner, CrestBackplate_Badge, CrestBackplate_SoftShield, CrestBackplate_SoftHexagon, CrestBackplate_Ribbon, CrestBackplate_Flag] as readonly CrestBackplate[],
     named(name: string | null | undefined): CrestBackplate | undefined {
         return CrestBackplate.all.find(member => member.name === name);
     },
@@ -2447,6 +2450,7 @@ export interface CrestBackplateVisitor<T> {
     softShield(): T;
     softHexagon(): T;
     ribbon(): T;
+    flag(): T;
 }
 const crestBackplateVisitors: readonly (<T>(visitor: CrestBackplateVisitor<T>) => T)[] = Object.freeze([
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.none(),
@@ -2464,6 +2468,7 @@ const crestBackplateVisitors: readonly (<T>(visitor: CrestBackplateVisitor<T>) =
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.softShield(),
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.softHexagon(),
     <T>(visitor: CrestBackplateVisitor<T>): T => visitor.ribbon(),
+    <T>(visitor: CrestBackplateVisitor<T>): T => visitor.flag(),
 ]);
 /** Forwards `value` to the matching method on `visitor`. */
 export function visitCrestBackplate<T>(value: CrestBackplate, visitor: CrestBackplateVisitor<T>): T {
@@ -3158,6 +3163,8 @@ const CrestSymbol_Chevrons: CrestSymbol = Object.freeze({ tag: 66, name: "chevro
 const CrestSymbol_Lens: CrestSymbol = Object.freeze({ tag: 67, name: "lens", title: "Lens", drawnSince: CrestVocabulary_Simple, systemImage: "smallcircle.filled.circle", assetName: "CrestCharge-lens", isOffered: true });
 const CrestSymbol_Spark: CrestSymbol = Object.freeze({ tag: 68, name: "spark", title: "Spark", drawnSince: CrestVocabulary_Simple, systemImage: "bolt.fill", assetName: "CrestCharge-spark", isOffered: true });
 const CrestSymbol_Sprout: CrestSymbol = Object.freeze({ tag: 69, name: "sprout", title: "Sprout", drawnSince: CrestVocabulary_Simple, systemImage: "leaf.fill", assetName: "CrestCharge-sprout", isOffered: true });
+const CrestSymbol_Sparrow: CrestSymbol = Object.freeze({ tag: 70, name: "sparrow", title: "Sparrow", drawnSince: CrestVocabulary_Studio, systemImage: "bird.fill", assetName: "CrestCharge-sparrow", isOffered: true });
+const CrestSymbol_Crane: CrestSymbol = Object.freeze({ tag: 71, name: "crane", title: "Crane", drawnSince: CrestVocabulary_Studio, systemImage: "bird.fill", assetName: "CrestCharge-crane", isOffered: true });
 export const CrestSymbol = Object.freeze({
     dragon: CrestSymbol_Dragon,
     direwolf: CrestSymbol_Direwolf,
@@ -3229,7 +3236,9 @@ export const CrestSymbol = Object.freeze({
     lens: CrestSymbol_Lens,
     spark: CrestSymbol_Spark,
     sprout: CrestSymbol_Sprout,
-    all: [CrestSymbol_Dragon, CrestSymbol_Direwolf, CrestSymbol_Lion, CrestSymbol_Stag, CrestSymbol_Raven, CrestSymbol_Griffin, CrestSymbol_Eagle, CrestSymbol_Bear, CrestSymbol_Boar, CrestSymbol_Fox, CrestSymbol_Horse, CrestSymbol_Unicorn, CrestSymbol_Wyvern, CrestSymbol_Hydra, CrestSymbol_Serpent, CrestSymbol_Kraken, CrestSymbol_Seahorse, CrestSymbol_Scorpion, CrestSymbol_Bat, CrestSymbol_Falcon, CrestSymbol_Rose, CrestSymbol_Lily, CrestSymbol_Pine, CrestSymbol_Willow, CrestSymbol_Swords, CrestSymbol_Axes, CrestSymbol_Sword, CrestSymbol_Trident, CrestSymbol_Anchor, CrestSymbol_Castle, CrestSymbol_Scales, CrestSymbol_DragonHead, CrestSymbol_Hound, CrestSymbol_Paw, CrestSymbol_Hare, CrestSymbol_Bird, CrestSymbol_Fish, CrestSymbol_Bee, CrestSymbol_Shell, CrestSymbol_Sun, CrestSymbol_RisingSun, CrestSymbol_Crescent, CrestSymbol_Star, CrestSymbol_Sparkles, CrestSymbol_Lightning, CrestSymbol_Flame, CrestSymbol_Snowflake, CrestSymbol_Drop, CrestSymbol_Mountain, CrestSymbol_Tree, CrestSymbol_Oak, CrestSymbol_Leaf, CrestSymbol_Fern, CrestSymbol_Flower, CrestSymbol_Waves, CrestSymbol_Tower, CrestSymbol_Book, CrestSymbol_Key, CrestSymbol_Hammer, CrestSymbol_Compass, CrestSymbol_Sailboat, CrestSymbol_Crown, CrestSymbol_Horn, CrestSymbol_CrossedBanners, CrestSymbol_BrightStar, CrestSymbol_Moon, CrestSymbol_Chevrons, CrestSymbol_Lens, CrestSymbol_Spark, CrestSymbol_Sprout] as readonly CrestSymbol[],
+    sparrow: CrestSymbol_Sparrow,
+    crane: CrestSymbol_Crane,
+    all: [CrestSymbol_Dragon, CrestSymbol_Direwolf, CrestSymbol_Lion, CrestSymbol_Stag, CrestSymbol_Raven, CrestSymbol_Griffin, CrestSymbol_Eagle, CrestSymbol_Bear, CrestSymbol_Boar, CrestSymbol_Fox, CrestSymbol_Horse, CrestSymbol_Unicorn, CrestSymbol_Wyvern, CrestSymbol_Hydra, CrestSymbol_Serpent, CrestSymbol_Kraken, CrestSymbol_Seahorse, CrestSymbol_Scorpion, CrestSymbol_Bat, CrestSymbol_Falcon, CrestSymbol_Rose, CrestSymbol_Lily, CrestSymbol_Pine, CrestSymbol_Willow, CrestSymbol_Swords, CrestSymbol_Axes, CrestSymbol_Sword, CrestSymbol_Trident, CrestSymbol_Anchor, CrestSymbol_Castle, CrestSymbol_Scales, CrestSymbol_DragonHead, CrestSymbol_Hound, CrestSymbol_Paw, CrestSymbol_Hare, CrestSymbol_Bird, CrestSymbol_Fish, CrestSymbol_Bee, CrestSymbol_Shell, CrestSymbol_Sun, CrestSymbol_RisingSun, CrestSymbol_Crescent, CrestSymbol_Star, CrestSymbol_Sparkles, CrestSymbol_Lightning, CrestSymbol_Flame, CrestSymbol_Snowflake, CrestSymbol_Drop, CrestSymbol_Mountain, CrestSymbol_Tree, CrestSymbol_Oak, CrestSymbol_Leaf, CrestSymbol_Fern, CrestSymbol_Flower, CrestSymbol_Waves, CrestSymbol_Tower, CrestSymbol_Book, CrestSymbol_Key, CrestSymbol_Hammer, CrestSymbol_Compass, CrestSymbol_Sailboat, CrestSymbol_Crown, CrestSymbol_Horn, CrestSymbol_CrossedBanners, CrestSymbol_BrightStar, CrestSymbol_Moon, CrestSymbol_Chevrons, CrestSymbol_Lens, CrestSymbol_Spark, CrestSymbol_Sprout, CrestSymbol_Sparrow, CrestSymbol_Crane] as readonly CrestSymbol[],
     named(name: string | null | undefined): CrestSymbol | undefined {
         return CrestSymbol.all.find(member => member.name === name);
     },
@@ -3469,7 +3478,7 @@ export interface DefaultBrowserReading {
 }
 
 const DefaultBrowserReading_Unchecked: DefaultBrowserReading = Object.freeze({ tag: 0, name: "unchecked", title: "Not checked", symbol: "circle.dotted", tone: null, detail: null });
-const DefaultBrowserReading_IsDefault: DefaultBrowserReading = Object.freeze({ tag: 1, name: "isDefault", title: "Crest", symbol: "checkmark.circle.fill", tone: StatusTone_Success, detail: null });
+const DefaultBrowserReading_IsDefault: DefaultBrowserReading = Object.freeze({ tag: 1, name: "isDefault", title: "Arma", symbol: "checkmark.circle.fill", tone: StatusTone_Success, detail: null });
 const DefaultBrowserReading_AnotherBrowser: DefaultBrowserReading = Object.freeze({ tag: 2, name: "notDefault", title: "Another browser", symbol: "circle", tone: null, detail: null });
 const DefaultBrowserReading_Unregistered: DefaultBrowserReading = Object.freeze({ tag: 3, name: "unregistered", title: "Unavailable", symbol: "exclamationmark.circle", tone: StatusTone_Warning, detail: "Install Crest to make it your default browser." });
 const DefaultBrowserReading_Indeterminate: DefaultBrowserReading = Object.freeze({ tag: 4, name: "unknown", title: "Unavailable", symbol: "exclamationmark.circle", tone: StatusTone_Warning, detail: "The system could not determine the default browser." });
@@ -5177,8 +5186,8 @@ export interface ExportFormat {
     readonly savedMessage: string;
 }
 
-const ExportFormat_BrowserData: ExportFormat = Object.freeze({ tag: 0, name: "browserData", fileName: "Crest Browser Data.json", contentType: "public.json", preparingMessage: "Preparing browser data…", savedMessage: "Browser data exported." });
-const ExportFormat_Bookmarks: ExportFormat = Object.freeze({ tag: 1, name: "bookmarks", fileName: "Crest Bookmarks.html", contentType: "public.html", preparingMessage: "Preparing bookmarks…", savedMessage: "Bookmarks exported." });
+const ExportFormat_BrowserData: ExportFormat = Object.freeze({ tag: 0, name: "browserData", fileName: "Arma Browser Data.json", contentType: "public.json", preparingMessage: "Preparing browser data…", savedMessage: "Browser data exported." });
+const ExportFormat_Bookmarks: ExportFormat = Object.freeze({ tag: 1, name: "bookmarks", fileName: "Arma Bookmarks.html", contentType: "public.html", preparingMessage: "Preparing bookmarks…", savedMessage: "Bookmarks exported." });
 export const ExportFormat = Object.freeze({
     browserData: ExportFormat_BrowserData,
     bookmarks: ExportFormat_Bookmarks,
@@ -7965,7 +7974,7 @@ const SettingsFootnote_PeekClicksAndDrags: SettingsFootnote = Object.freeze({ ta
 const SettingsFootnote_PeekClicks: SettingsFootnote = Object.freeze({ tag: 5, name: "peekClicks", text: "Command-click opens a new tab, or Option-click when Command opens Peek." });
 const SettingsFootnote_PeekClicksWithCtrl: SettingsFootnote = Object.freeze({ tag: 6, name: "peekClicksWithCtrl", text: "Ctrl-click opens a new tab, or Alt-click when Ctrl opens Peek." });
 const SettingsFootnote_LinkRoutes: SettingsFootnote = Object.freeze({ tag: 7, name: "linkRoutes", text: "The first matching route wins. Internal routing covers the palette and Chromium link clicks." });
-const SettingsFootnote_RedditIsPublic: SettingsFootnote = Object.freeze({ tag: 8, name: "redditIsPublic", text: "Reddit is public. Leave out private details." });
+const SettingsFootnote_RedditIsPublic: SettingsFootnote = Object.freeze({ tag: 8, name: "redditIsPublic", text: "GitHub is public. Leave out private details." });
 const SettingsFootnote_DataPortabilityExclusions: SettingsFootnote = Object.freeze({ tag: 9, name: "dataPortabilityExclusions", text: "Exports never include passwords, cookies, website data or extensions." });
 const SettingsFootnote_DefaultSearchPerDevice: SettingsFootnote = Object.freeze({ tag: 10, name: "defaultSearchPerDevice", text: "Each device keeps its own default search. Search suggestions send what you type to the search engine." });
 const SettingsFootnote_DragsPaletteSections: SettingsFootnote = Object.freeze({ tag: 11, name: "dragsPaletteSections", text: "Drag to change the order." });
@@ -8069,7 +8078,7 @@ const SettingsItem_LinkRoutes: SettingsItem = Object.freeze({ tag: 42, name: "li
 const SettingsItem_AppIdentity: SettingsItem = Object.freeze({ tag: 43, name: "appIdentity", title: "Crest Browser", subtitle: null, accessibilityIdentifier: null });
 const SettingsItem_SoftwareUpdates: SettingsItem = Object.freeze({ tag: 44, name: "softwareUpdates", title: "Software updates", subtitle: null, accessibilityIdentifier: null });
 const SettingsItem_ReleaseNotes: SettingsItem = Object.freeze({ tag: 45, name: "releaseNotes", title: "What's New", subtitle: null, accessibilityIdentifier: "about-whats-new-link" });
-const SettingsItem_ShareFeedback: SettingsItem = Object.freeze({ tag: 46, name: "shareFeedback", title: "Share Feedback on r/CrestBrowser", subtitle: null, accessibilityIdentifier: "about-feedback-link" });
+const SettingsItem_ShareFeedback: SettingsItem = Object.freeze({ tag: 46, name: "shareFeedback", title: "Share Feedback on GitHub", subtitle: null, accessibilityIdentifier: "about-feedback-link" });
 const SettingsItem_ReportIssue: SettingsItem = Object.freeze({ tag: 47, name: "reportIssue", title: "Report an Issue", subtitle: null, accessibilityIdentifier: "about-issues-link" });
 const SettingsItem_ViewRoadmap: SettingsItem = Object.freeze({ tag: 48, name: "viewRoadmap", title: "View the Roadmap", subtitle: null, accessibilityIdentifier: "about-roadmap-link" });
 const SettingsItem_RerunOnboarding: SettingsItem = Object.freeze({ tag: 49, name: "rerunOnboarding", title: "Rerun onboarding", subtitle: null, accessibilityIdentifier: null });
@@ -10209,6 +10218,7 @@ const SpaceHouse_Iron: SpaceHouse = Object.freeze({ tag: 11, name: "iron", title
 const SpaceHouse_River: SpaceHouse = Object.freeze({ tag: 12, name: "river", title: "River", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.33, blue: 0.579, alpha: 1 }), Object.freeze({ red: 0.859, green: 0.921, blue: 0.952, alpha: 1 }), Object.freeze({ red: 0.149, green: 0.446, blue: 0.716, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Banner, fieldDivision: CrestFieldDivision_Barry, ordinary: CrestOrdinary_None, trim: CrestTrim_Line, symbol: CrestSymbol_Fish, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.2, divisionCount: 6, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0, green: 0.51, blue: 0.61, alpha: 1 })]) }), kind: null, angle: 90 })]) }), dress: null }), appIconName: "CrestRiver" });
 const SpaceHouse_Sun: SpaceHouse = Object.freeze({ tag: 13, name: "sun", title: "Sun", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.655, green: 0.227, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.975, green: 0.83, blue: 0.42, alpha: 1 }), Object.freeze({ red: 0.789, green: 0.349, blue: 0.231, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.45, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Circle, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_Sunburst, symbol: CrestSymbol_Sun, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.25, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: Object.freeze({ slots: Object.freeze([Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.751, green: 0.392, blue: 0.124, alpha: 1 }), Object.freeze({ red: 0.792, green: 0.533, blue: 0.245, alpha: 1 })]) }), kind: null, angle: 160 })]) }), dress: null }), appIconName: "CrestSun" });
 const SpaceHouse_Vigil: SpaceHouse = Object.freeze({ tag: 14, name: "vigil", title: "Vigil", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.091, green: 0.095, blue: 0.106, alpha: 1 }), Object.freeze({ red: 0.894, green: 0.868, blue: 0.814, alpha: 1 }), Object.freeze({ red: 0.184, green: 0.189, blue: 0.202, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0.3, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Seal, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_None, trim: CrestTrim_DoubleRing, symbol: CrestSymbol_Raven, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 2, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 1, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.45, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.9, trimDetail: 12, chargeScale: 1.2, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_None, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }), appIconName: "CrestVigil" });
+const SpaceHouse_Arma: SpaceHouse = Object.freeze({ tag: 15, name: "arma", title: "Arma", style: SpaceHouseStyle_Heraldic, look: Object.freeze({ colors: Object.freeze({ colors: Object.freeze([Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }), Object.freeze({ red: 0.725, green: 0.608, blue: 0.376, alpha: 1 }), Object.freeze({ red: 0.843, green: 0.216, blue: 0.263, alpha: 1 })]) }), bannerPattern: SpaceBannerPattern_Solid, bannerStrength: 1, readabilityFade: 0.45, keepsControlsReadable: true, themeMode: SpaceThemeMode_Banner, gradientAngle: 0, textureStrength: 0, iconStyle: SpaceIconStyle_LayeredCrest, symbolColor: null, crest: Object.freeze({ backplate: CrestBackplate_Flag, fieldDivision: CrestFieldDivision_Plain, ordinary: CrestOrdinary_Pale, trim: CrestTrim_Laurel, symbol: CrestSymbol_Sparrow, chargeLayout: CrestChargeLayout_Single, backplateColorIndex: 0, secondaryFieldColorIndex: 0, ordinaryColorIndex: 1, trimColorIndex: 1, symbolColorIndex: 2, startingPresetId: null, edgeColorIndex: 0, palette: null, charge: null, plateScale: 1, edgeWidth: 0.2, divisionCount: 4, finish: CrestFinish_Flat, ordinaryWidth: 1, trimWeight: 0.75, trimDetail: 12, chargeScale: 1.15, chargeOffset: 0, chargeWeight: CrestChargeWeight_Bold, sheenAngle: 45, sealTeeth: 12, showsOutline: false, depth: CrestDepth_Soft, paletteGradients: null }), renderingVersion: 5, folderColorIntensity: 0, textColorMode: SpaceTextColorMode_Automatic, hasCustomAppearance: false, gradientKind: null, symbolGradient: null, colorGradients: null, dress: null }), appIconName: null });
 export const SpaceHouse = Object.freeze({
     crest: SpaceHouse_Crest,
     moon: SpaceHouse_Moon,
@@ -10225,7 +10235,8 @@ export const SpaceHouse = Object.freeze({
     river: SpaceHouse_River,
     sun: SpaceHouse_Sun,
     vigil: SpaceHouse_Vigil,
-    all: [SpaceHouse_Crest, SpaceHouse_Moon, SpaceHouse_Summit, SpaceHouse_Lens, SpaceHouse_Spark, SpaceHouse_Grove, SpaceHouse_Winter, SpaceHouse_Lion, SpaceHouse_Storm, SpaceHouse_Dragon, SpaceHouse_Meadow, SpaceHouse_Iron, SpaceHouse_River, SpaceHouse_Sun, SpaceHouse_Vigil] as readonly SpaceHouse[],
+    arma: SpaceHouse_Arma,
+    all: [SpaceHouse_Crest, SpaceHouse_Moon, SpaceHouse_Summit, SpaceHouse_Lens, SpaceHouse_Spark, SpaceHouse_Grove, SpaceHouse_Winter, SpaceHouse_Lion, SpaceHouse_Storm, SpaceHouse_Dragon, SpaceHouse_Meadow, SpaceHouse_Iron, SpaceHouse_River, SpaceHouse_Sun, SpaceHouse_Vigil, SpaceHouse_Arma] as readonly SpaceHouse[],
     named(name: string | null | undefined): SpaceHouse | undefined {
         return SpaceHouse.all.find(member => member.name === name);
     },
@@ -10780,9 +10791,9 @@ export interface SupportLink {
     readonly url: string;
 }
 
-const SupportLink_Feedback: SupportLink = Object.freeze({ tag: 0, name: "feedback", url: "https://www.reddit.com/r/CrestBrowser" });
-const SupportLink_Issues: SupportLink = Object.freeze({ tag: 1, name: "issues", url: "https://github.com/crest-browser/Crest/issues/new/choose" });
-const SupportLink_Roadmap: SupportLink = Object.freeze({ tag: 2, name: "roadmap", url: "https://github.com/orgs/crest-browser/projects/1" });
+const SupportLink_Feedback: SupportLink = Object.freeze({ tag: 0, name: "feedback", url: "https://github.com/devops-senpai/Arma/issues" });
+const SupportLink_Issues: SupportLink = Object.freeze({ tag: 1, name: "issues", url: "https://github.com/devops-senpai/Arma/issues/new/choose" });
+const SupportLink_Roadmap: SupportLink = Object.freeze({ tag: 2, name: "roadmap", url: "https://github.com/devops-senpai/Arma/issues" });
 export const SupportLink = Object.freeze({
     feedback: SupportLink_Feedback,
     issues: SupportLink_Issues,
@@ -11311,6 +11322,15 @@ const Tincture_SparkTwilight: Tincture = Object.freeze({ tag: 73, name: "sparkTw
 const Tincture_SparkMulberry: Tincture = Object.freeze({ tag: 74, name: "sparkMulberry", title: "Mulberry", color: Object.freeze({ red: 0.349, green: 0.188, blue: 0.31, alpha: 1 }) });
 const Tincture_GroveDeep: Tincture = Object.freeze({ tag: 75, name: "groveDeep", title: "Deep Forest", color: Object.freeze({ red: 0.118, green: 0.169, blue: 0.133, alpha: 1 }) });
 const Tincture_GroveMoss: Tincture = Object.freeze({ tag: 76, name: "groveMoss", title: "Grove Moss", color: Object.freeze({ red: 0.243, green: 0.361, blue: 0.263, alpha: 1 }) });
+const Tincture_ArmaNavy: Tincture = Object.freeze({ tag: 77, name: "armaNavy", title: "Arma Navy", color: Object.freeze({ red: 0.192, green: 0.196, blue: 0.267, alpha: 1 }) });
+const Tincture_ArmaRed: Tincture = Object.freeze({ tag: 78, name: "armaRed", title: "Arma Red", color: Object.freeze({ red: 0.843, green: 0.216, blue: 0.263, alpha: 1 }) });
+const Tincture_ArmaGold: Tincture = Object.freeze({ tag: 79, name: "armaGold", title: "Arma Gold", color: Object.freeze({ red: 0.725, green: 0.608, blue: 0.376, alpha: 1 }) });
+const Tincture_ArmaWhite: Tincture = Object.freeze({ tag: 80, name: "armaWhite", title: "Arma White", color: Object.freeze({ red: 0.97, green: 0.97, blue: 0.96, alpha: 1 }) });
+const Tincture_ArmaGrey: Tincture = Object.freeze({ tag: 81, name: "armaGrey", title: "Arma Grey", color: Object.freeze({ red: 0.286, green: 0.302, blue: 0.392, alpha: 1 }) });
+const Tincture_MacchiatoBase: Tincture = Object.freeze({ tag: 82, name: "macchiatoBase", title: "Macchiato Base", color: Object.freeze({ red: 0.141, green: 0.153, blue: 0.227, alpha: 1 }) });
+const Tincture_MacchiatoMauve: Tincture = Object.freeze({ tag: 83, name: "macchiatoMauve", title: "Macchiato Mauve", color: Object.freeze({ red: 0.776, green: 0.627, blue: 0.965, alpha: 1 }) });
+const Tincture_MacchiatoLavender: Tincture = Object.freeze({ tag: 84, name: "macchiatoLavender", title: "Macchiato Lavender", color: Object.freeze({ red: 0.718, green: 0.741, blue: 0.973, alpha: 1 }) });
+const Tincture_MacchiatoText: Tincture = Object.freeze({ tag: 85, name: "macchiatoText", title: "Macchiato Text", color: Object.freeze({ red: 0.792, green: 0.827, blue: 0.961, alpha: 1 }) });
 export const Tincture = Object.freeze({
     ink: Tincture_Ink,
     indigo: Tincture_Indigo,
@@ -11389,7 +11409,16 @@ export const Tincture = Object.freeze({
     sparkMulberry: Tincture_SparkMulberry,
     groveDeep: Tincture_GroveDeep,
     groveMoss: Tincture_GroveMoss,
-    all: [Tincture_Ink, Tincture_Indigo, Tincture_Ocean, Tincture_Sky, Tincture_Teal, Tincture_Sage, Tincture_Gold, Tincture_Ember, Tincture_Rose, Tincture_Sand, Tincture_WinterSlate, Tincture_WinterSteel, Tincture_WinterIce, Tincture_LionOxblood, Tincture_LionCrimson, Tincture_LionGold, Tincture_StormMidnight, Tincture_StormGunmetal, Tincture_StormBrass, Tincture_DragonChar, Tincture_DragonBlood, Tincture_DragonScarlet, Tincture_MeadowForest, Tincture_MeadowMoss, Tincture_MeadowWheat, Tincture_IronBlack, Tincture_IronPewter, Tincture_IronPatina, Tincture_RiverNavy, Tincture_RiverLapis, Tincture_RiverRust, Tincture_SunUmber, Tincture_SunTerracotta, Tincture_SunDune, Tincture_VigilOnyx, Tincture_VigilCharcoal, Tincture_VigilAsh, Tincture_WinterArgent, Tincture_WinterWolf, Tincture_LionGules, Tincture_LionOr, Tincture_StormOr, Tincture_StormSable, Tincture_DragonSable, Tincture_DragonFire, Tincture_MeadowVert, Tincture_MeadowRose, Tincture_IronOr, Tincture_RiverAzure, Tincture_RiverGules, Tincture_RiverArgent, Tincture_SunTenne, Tincture_SunGules, Tincture_SunOr, Tincture_VigilBone, Tincture_NeutralSmoke, Tincture_NeutralGray, Tincture_DragonFlame, Tincture_StormSlate, Tincture_DragonCinder, Tincture_IronTide, Tincture_CrestInk, Tincture_CrestDusk, Tincture_CrestSky, Tincture_CrestButter, Tincture_CrestCoral, Tincture_CrestCream, Tincture_CrestSage, Tincture_MoonNight, Tincture_MoonTide, Tincture_SummitButter, Tincture_LensMist, Tincture_LensFern, Tincture_SparkTwilight, Tincture_SparkMulberry, Tincture_GroveDeep, Tincture_GroveMoss] as readonly Tincture[],
+    armaNavy: Tincture_ArmaNavy,
+    armaRed: Tincture_ArmaRed,
+    armaGold: Tincture_ArmaGold,
+    armaWhite: Tincture_ArmaWhite,
+    armaGrey: Tincture_ArmaGrey,
+    macchiatoBase: Tincture_MacchiatoBase,
+    macchiatoMauve: Tincture_MacchiatoMauve,
+    macchiatoLavender: Tincture_MacchiatoLavender,
+    macchiatoText: Tincture_MacchiatoText,
+    all: [Tincture_Ink, Tincture_Indigo, Tincture_Ocean, Tincture_Sky, Tincture_Teal, Tincture_Sage, Tincture_Gold, Tincture_Ember, Tincture_Rose, Tincture_Sand, Tincture_WinterSlate, Tincture_WinterSteel, Tincture_WinterIce, Tincture_LionOxblood, Tincture_LionCrimson, Tincture_LionGold, Tincture_StormMidnight, Tincture_StormGunmetal, Tincture_StormBrass, Tincture_DragonChar, Tincture_DragonBlood, Tincture_DragonScarlet, Tincture_MeadowForest, Tincture_MeadowMoss, Tincture_MeadowWheat, Tincture_IronBlack, Tincture_IronPewter, Tincture_IronPatina, Tincture_RiverNavy, Tincture_RiverLapis, Tincture_RiverRust, Tincture_SunUmber, Tincture_SunTerracotta, Tincture_SunDune, Tincture_VigilOnyx, Tincture_VigilCharcoal, Tincture_VigilAsh, Tincture_WinterArgent, Tincture_WinterWolf, Tincture_LionGules, Tincture_LionOr, Tincture_StormOr, Tincture_StormSable, Tincture_DragonSable, Tincture_DragonFire, Tincture_MeadowVert, Tincture_MeadowRose, Tincture_IronOr, Tincture_RiverAzure, Tincture_RiverGules, Tincture_RiverArgent, Tincture_SunTenne, Tincture_SunGules, Tincture_SunOr, Tincture_VigilBone, Tincture_NeutralSmoke, Tincture_NeutralGray, Tincture_DragonFlame, Tincture_StormSlate, Tincture_DragonCinder, Tincture_IronTide, Tincture_CrestInk, Tincture_CrestDusk, Tincture_CrestSky, Tincture_CrestButter, Tincture_CrestCoral, Tincture_CrestCream, Tincture_CrestSage, Tincture_MoonNight, Tincture_MoonTide, Tincture_SummitButter, Tincture_LensMist, Tincture_LensFern, Tincture_SparkTwilight, Tincture_SparkMulberry, Tincture_GroveDeep, Tincture_GroveMoss, Tincture_ArmaNavy, Tincture_ArmaRed, Tincture_ArmaGold, Tincture_ArmaWhite, Tincture_ArmaGrey, Tincture_MacchiatoBase, Tincture_MacchiatoMauve, Tincture_MacchiatoLavender, Tincture_MacchiatoText] as readonly Tincture[],
     named(name: string | null | undefined): Tincture | undefined {
         return Tincture.all.find(member => member.name === name);
     },

@@ -48,7 +48,7 @@ export class QuitQuestions {
 
     // #region Actions - Confirming
 
-    /** Asks "Quit Crest?", answering whether the person chose to quit. */
+    /** Asks "Quit Arma?", answering whether the person chose to quit. */
     public confirm(): Promise<boolean> {
         this.confirming?.(false);
         return new Promise((resolve) => {

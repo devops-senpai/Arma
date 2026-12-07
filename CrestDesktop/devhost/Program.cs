@@ -52,5 +52,5 @@ host.Map("/core", async context => {
         if (ready) Interlocked.Decrement(ref readyWindows);
     }
 });
-Console.WriteLine($"Crest core bridge on ws://127.0.0.1:{port}/core");
+Console.WriteLine($"Arma core bridge on ws://127.0.0.1:{port}/core");
 await host.RunAsync();
