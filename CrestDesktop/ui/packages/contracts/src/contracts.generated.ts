@@ -6,7 +6,7 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0x2b, 0x1b, 0x28, 0x6d, 0xdf, 0x44, 0x89, 0xf8, 0xd5, 0xf1, 0xa9, 0x22, 0x65, 0x14, 0x2b, 0xa7, 0xf4, 0x88, 0xc2, 0xc7, 0xb6, 0x28, 0x38, 0x74, 0xc4, 0xa1, 0x4b, 0xa4, 0xef, 0xfa, 0x6a, 0x11);
+export const fingerprint = Uint8Array.of(0xfc, 0x5e, 0xd4, 0x48, 0x99, 0xc9, 0xc8, 0x23, 0x88, 0xce, 0x16, 0xda, 0x25, 0x50, 0x2e, 0x9f, 0xc0, 0x3d, 0x75, 0x8c, 0x54, 0xba, 0x51, 0x70, 0x42, 0x22, 0x9d, 0x8a, 0xd0, 0x77, 0x4a, 0xca);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
 export const engineFingerprint = Uint8Array.of(0xf9, 0x34, 0x55, 0x65, 0xbe, 0x9e, 0x42, 0xb5, 0xa9, 0x6f, 0xd7, 0xe8, 0x59, 0x35, 0x07, 0x16, 0x37, 0x82, 0x57, 0x89, 0x6e, 0x84, 0x48, 0x2f, 0x38, 0x92, 0x2f, 0x81, 0xd1, 0x6a, 0xe7, 0x77);
 
@@ -24029,6 +24029,7 @@ export interface SetupDraftSpace {
     readonly isNew: boolean;
     readonly customization: SpaceCustomization;
     readonly primaryId: string | null;
+    readonly folderId: string | null;
     readonly shownName: string;
     readonly paint: SpacePaint;
 }
@@ -54117,9 +54118,10 @@ export function readSetupDraftSpace(reader: WireReader): SetupDraftSpace {
     const isNew = reader.readBool();
     const customization = readSpaceCustomization(reader);
     const primaryId = (reader.readPresence() ? reader.readGuid() : null);
+    const folderId = (reader.readPresence() ? reader.readGuid() : null);
     const shownName = reader.readString();
     const paint = readSpacePaint(reader);
-    return { spaceId, profileId, isNew, customization, primaryId, shownName, paint };
+    return { spaceId, profileId, isNew, customization, primaryId, folderId, shownName, paint };
 }
 export function writeSetupDraftSpace(writer: WireWriter, value: SetupDraftSpace): void {
     writer.writeGuid(value.spaceId);
@@ -54129,6 +54131,12 @@ export function writeSetupDraftSpace(writer: WireWriter, value: SetupDraftSpace)
     if (value.primaryId !== null && value.primaryId !== undefined) {
         writer.writePresence(true);
         writer.writeGuid(value.primaryId);
+    } else {
+        writer.writePresence(false);
+    }
+    if (value.folderId !== null && value.folderId !== undefined) {
+        writer.writePresence(true);
+        writer.writeGuid(value.folderId);
     } else {
         writer.writePresence(false);
     }
