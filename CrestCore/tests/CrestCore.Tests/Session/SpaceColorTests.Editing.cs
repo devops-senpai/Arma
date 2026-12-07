@@ -22,7 +22,7 @@ public sealed partial class SpaceColorTests {
         RuleTally looks = new("palette-on-house looks"), paint = new("palette-on-house paint"),
             worn = new("palette-on-house worn checks");
         var rows = Rows("paletteOnHouse");
-        Assert.Equal(SpacePalette.All.Count * SpaceHouse.All.Count, rows.Count);
+        Assert.Equal(SpacePalette.All.Count * GoldenLooks.CrestHouses.Count, rows.Count);
         StandaloneAnswers answers = new();
         foreach (var row in rows.Select(item => item!.AsArray())) {
             var palette = SpacePalette.All[row[0]!.GetValue<int>()];
@@ -49,7 +49,7 @@ public sealed partial class SpaceColorTests {
                 .Where(pair => pair.candidate.IsWorn(applied)).Select(pair => pair.index)];
             worn.Case().Same(string.Join(",", expectedPalettes), string.Join(",", actualPalettes), $"{where} worn palettes");
             int[] expectedHouses = Integers(row[12]!);
-            int[] actualHouses = [.. SpaceHouse.All.Select((candidate, index) => (candidate, index))
+            int[] actualHouses = [.. GoldenLooks.CrestHouses.Select((candidate, index) => (candidate, index))
                 .Where(pair => pair.candidate.IsWorn(applied)).Select(pair => pair.index)];
             worn.Same(string.Join(",", expectedHouses), string.Join(",", actualHouses), $"{where} worn houses");
         }

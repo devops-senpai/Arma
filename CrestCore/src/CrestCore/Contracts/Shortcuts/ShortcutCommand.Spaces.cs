@@ -46,6 +46,18 @@ public sealed partial class ShortcutCommand {
     public static readonly ShortcutCommand SelectSpace8 = SelectingSpace(name: "selectSpace8", number: 8);
     public static readonly ShortcutCommand SelectSpace9 = SelectingSpace(name: "selectSpace9", number: 9);
 
+    // Arma's theme commands. The Mac shell performs them (BrowserMacCommand);
+    // no other shell offers themes, so the core has nothing to do for them.
+    public static readonly ShortcutCommand SaveSpaceTheme = new(Kinds.SaveSpaceTheme, name: "saveSpaceTheme",
+        ShortcutSection.Spaces, title: "Save Look as Theme", symbol: "paintpalette",
+        searchTerms: "theme save colors look appearance", perform: _ => { });
+    public static readonly ShortcutCommand ImportTheme = new(Kinds.ImportTheme, name: "importTheme", ShortcutSection.Spaces,
+        title: "Import Theme", symbol: "square.and.arrow.down", menuTitle: "Import Theme…",
+        searchTerms: "theme load file colors look appearance", perform: _ => { });
+    public static readonly ShortcutCommand ExportTheme = new(Kinds.ExportTheme, name: "exportTheme", ShortcutSection.Spaces,
+        title: "Export Theme", symbol: "square.and.arrow.up", menuTitle: "Export Theme…",
+        searchTerms: "theme save file share colors look appearance", perform: _ => { });
+
     #endregion
 
     #region Actions - Spaces

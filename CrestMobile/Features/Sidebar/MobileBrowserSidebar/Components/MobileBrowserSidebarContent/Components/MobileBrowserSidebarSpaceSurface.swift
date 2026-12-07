@@ -13,6 +13,11 @@ struct MobileBrowserSidebarSpaceSurface: View {
             configuration: configuration,
             space: space
         )
+        .modifier(
+            SpaceTextColor(
+                color: space.settings.shownLook.sidebarTextColor,
+                secondary: space.settings.shownLook.sidebarSecondaryTextColor)
+        )
         .environment(\.colorScheme, spaceColorScheme)
         // Blur and redaction are drawing effects; rows still run their tasks.
         // This stops the ones that would otherwise disclose a locked Space's
@@ -42,7 +47,7 @@ struct MobileBrowserSidebarSpaceSurface: View {
     /// than from the system appearance, as every compact placement does, so
     /// they keep agreeing.
     private var spaceColorScheme: ColorScheme {
-        space.settings.look.colorScheme(over: colorScheme)
+        space.settings.shownLook.colorScheme(over: colorScheme)
     }
 
     private func selectUnlockedSpace(_ assignment: BrowserSpaceRuntimeAssignment) {
