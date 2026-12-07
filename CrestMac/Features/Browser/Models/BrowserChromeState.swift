@@ -22,6 +22,8 @@ final class BrowserChromeState {
     let utilityPresentation: BrowserUtilityPresentationState
     /// The notice this window shows at its top.
     let notices = BrowserNotices()
+    /// What the command palette's @passwords scope knows in this window.
+    let palettePasswords = BrowserPalettePasswords()
     /// The window's Space pager, which slides to a Space a command chooses
     /// before the window selects it, as it does for one clicked.
     let spacePagerPresentation = SpacePagerPresentation()
@@ -195,6 +197,7 @@ final class BrowserChromeState {
     func dismissCommandPalette() {
         BrowserCommandPaletteTypeahead.release()
         commandPaletteMode = nil
+        palettePasswords.reset()
     }
 
     // MARK: - Actions - Site Controls
