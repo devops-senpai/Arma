@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.12.91</title>
+            <pubDate>Sun, 06 Dec 2026 19:58:14 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1200091</sparkle:version>
+            <sparkle:shortVersionString>0.12.91</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Start Page loading, and the Library on iPhone and iPad.
+
+### Improved
+- Opening a page from the Start Page's field shows it loading right away.
+- iPhone and iPad have one Library for a Space's history, archived tabs and downloads, as the Mac has.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.12.91/Arma-0.12.91.dmg" length="333474074" type="application/octet-stream" sparkle:edSignature="aMFBcFhAbnyiQDZ0q2RF1ZFCbsbae0eDDX065wXzlbAEhXViN1X3YsLY9jyy4ljg7drH81JElUVyO3rt9rrVBw=="/>
+        </item>
+        <item>
             <title>0.12.89</title>
             <pubDate>Sun, 06 Dec 2026 18:39:00 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1646,6 +1662,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: RbRZNbp0SGnfFQ+AScveBXo3CdgYuq4DlwU+efcvBQy9WxRWK+oa1Ld3XdEeuFGWfy3i+d9CE131QtF7xlCSDg==
-length: 125009
+edSignature: 7i3UqQ16f3crTvKFTi887xlMDqyIfE6+YHoLwVLMMUKLG2hV3+YDn8X5OjHjDKHtJYfPATgIDC5arD63qWrXAQ==
+length: 126084
 -->
