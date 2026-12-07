@@ -6,8 +6,9 @@ import SwiftUI
 /// scope a person narrowed it to. The core ranks what the palette offers for each
 /// query, off the main thread; an answer that arrives after a newer keystroke
 /// is dropped, so the latest query always wins, and a key pressed before the
-/// first answer for its text waits for it. The query text, the selection, the
-/// completion editing and the modifier keys held stay here.
+/// first answer for its text waits for it, while a click acts on the row it
+/// landed on. The query text, the selection, the completion editing and the
+/// modifier keys held stay here.
 @MainActor
 @Observable
 final class BrowserCommandPaletteModel {
@@ -177,7 +178,7 @@ final class BrowserCommandPaletteModel {
         return choice(for: items[selectedResultIndex], modifiers: heldModifiers).opening
     }
 
-    private var isCurrent: Bool {
+    var isCurrent: Bool {
         !isClosed && shownSequence == sequence && !completionEditing.isComposing && isCompletionSourceAvailable
     }
 
@@ -299,8 +300,8 @@ final class BrowserCommandPaletteModel {
         }
     }
 
-    /// Shift-Tab moves to the row before.
-    func pressBacktab() { moveSelection(by: -1) }
+    /// Shift-Tab moves to the row before, as Up does.
+    func pressBacktab() { pressUp() }
 
     /// Return runs the selected row, once the answer to what was typed
     /// arrived. While the palette can no longer act for its window, Return
@@ -314,6 +315,11 @@ final class BrowserCommandPaletteModel {
     /// Down moves to the next row, once the answer to what was typed arrived.
     func pressDown() {
         waitForAnswer { [weak self] in self?.moveSelection(by: 1) }
+    }
+
+    /// Up moves to the row before, once the answer to what was typed arrived.
+    func pressUp() {
+        waitForAnswer { [weak self] in self?.moveSelection(by: -1) }
     }
 
     /// Notes the modifier keys the person holds.
@@ -365,13 +371,19 @@ final class BrowserCommandPaletteModel {
     @discardableResult
     func leaveScope() -> Bool {
         guard !isUnscoped else { return false }
+        // Inside a choice a tool scope stepped into, such as a saved login,
+        // step back to the scope's own choices first.
+        if let activeScope, commands?.stepBack(activeScope) == true {
+            narrowed(keeping: "")
+            return true
+        }
         activeProvider = nil
         activeScope = nil
         narrowed(keeping: query)
         return true
     }
 
-    private func narrowed(keeping text: String) {
+    func narrowed(keeping text: String) {
         if !installsRankedEntry { dropWaitingKey() }
         invalidateURLCompletion()
         query = text
@@ -382,6 +394,9 @@ final class BrowserCommandPaletteModel {
 
     // MARK: - Actions - Selection
 
+    /// Moves the selection by `offset` rows, on the rows shown: the keys that
+    /// call it waited for the answer to what was typed, or chose the rows
+    /// already shown.
     func moveSelection(by offset: Int) {
         guard isCurrent, !items.isEmpty else { return }
         rejectURLCompletion()
@@ -402,6 +417,9 @@ final class BrowserCommandPaletteModel {
         forgetPointerMovement()
     }
 
+    /// Selects the row the pointer is over. A hover while an answer is pending
+    /// is dropped: the answer may reflow the rows under the pointer, and the
+    /// pointer's next move selects again.
     func selectResult(at index: Int) {
         guard isCurrent, items.indices.contains(index) else { return }
         rejectURLCompletion()
@@ -620,7 +638,8 @@ final class BrowserCommandPaletteModel {
             origin: origin, text: query, narrowing: narrowing,
             allowsCompletion: isUnscoped && completionEditing.canPropose(for: query),
             pasteboard: query.isEmpty || query.utf16.elementsEqual(openedWith.utf16) ? pasteboard : nil,
-            remote: remote, pageFacts: nil)
+            remote: remote, pageFacts: nil, themes: commands?.themes() ?? [],
+            choices: activeScope.flatMap { scope in commands?.choices(in: scope) } ?? [])
         return LocalizedPaletteMatches(
             match: match, aliases: BrowserCommandPaletteCommandRegistry.aliases(for: .current))
     }
@@ -651,7 +670,7 @@ final class BrowserCommandPaletteModel {
     }
 
     /// A newer edit replaces the question and any fetch it had started.
-    private func requestAnswer() {
+    func requestAnswer() {
         sequence &+= 1
         answerTask?.cancel()
         guard !isClosed, let question = question() else { return }
