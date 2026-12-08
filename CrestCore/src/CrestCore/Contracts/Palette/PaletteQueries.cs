@@ -85,3 +85,11 @@ public sealed record PaletteRow(PaletteRowKind Kind, string Title, string Subtit
 
     #endregion
 }
+
+/// Something the platform can do from one of the palette's tool scopes, such
+/// as opening an engine's extensions or moving the page to another engine:
+/// the scope it belongs to, its name and the line beneath it, and the SF
+/// Symbol its row wears. The platform keeps what it does, by `Id`.
+/// A choice that `StepsInto` leads to more choices, which the palette shows in
+/// its place.
+public sealed record PaletteToolChoice(Guid Id, PaletteScope Scope, string Name, string Detail, string Symbol, bool StepsInto = false);
