@@ -41,7 +41,7 @@ struct BrowserCredentialObservation<FillTarget> {
 @MainActor
 final class BrowserCredentialPageState<FillTarget> {
     let spaceID: UUID
-    @ObservationIgnored private let core: CrestCore
+    @ObservationIgnored let core: CrestCore
 
     private(set) var fillRequest: BrowserCredentialFillRequest?
     private(set) var saveCandidate: BrowserCredentialSaveCandidate?
@@ -408,8 +408,8 @@ final class BrowserCredentialPageState<FillTarget> {
     /// Whether a password saved for `descriptor`'s site, or for a website the
     /// person added to it, fills a page at `origin`, as the core reads each.
     private func fills(_ origin: CredentialOrigin, from descriptor: CredentialDescriptor) -> Bool {
-        descriptor.origins.contains(origin)
-            || ((try? core.fills(origin, from: descriptor.origins))?.contains(true) ?? false)
+        // Arma: a login that includes subdomains also fills a host under its sites.
+        fills(origin, with: descriptor)
     }
 
     /// The Spaces whose vaults the page's suggestions come from, as the core
