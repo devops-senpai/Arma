@@ -53,9 +53,13 @@ extension BrowserSetupPages: SetupPlaceDrawing {
         BrowserSetupHomePage(core: flow.manualSetup.core)
     }
 
-    private func spacePage(_ spaceID: UUID, title: LocalizedStringResource? = nil) -> BrowserSetupSpacePage {
+    /// A Space's page, with Arma's themes it may wear whole.
+    private func spacePage(_ spaceID: UUID, title: LocalizedStringResource? = nil) -> some View {
         BrowserSetupSpacePage(
             editor: BrowserSetupSpaceEditor(flow: flow, spaceID: spaceID), spaceID: spaceID,
-            title: title)
+            title: title
+        ) {
+            BrowserSetupThemeSection(flow: flow)
+        }
     }
 }
