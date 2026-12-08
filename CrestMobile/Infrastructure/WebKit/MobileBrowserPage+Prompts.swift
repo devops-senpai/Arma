@@ -23,7 +23,7 @@ extension MobileBrowserPage: BrowserPromptPresenting {
         dismissal: BrowserPromptDismissal
     ) async -> BrowserHTTPAuthenticationPromptResponse? {
         await MobileBrowserDialogPresenter.presentHTTPAuthentication(
-            prompt: prompt, spaceName: spaceName, dismissal: dismissal)
+            prompt: prompt, spaceName: spaceName, in: webView.window, dismissal: dismissal)
     }
 }
 
@@ -35,7 +35,7 @@ extension MobileBrowserPage: BrowserScriptDialogPresenting {
         dismissal: BrowserPromptDismissal, reply: @escaping Reply
     ) {
         MobileBrowserDialogPresenter.presentAlert(
-            message: question.message, request: request, display: display, dismissal: dismissal
+            message: question.message, request: request, in: webView.window, display: display, dismissal: dismissal
         ) {
             reply(true, nil)
         }
@@ -46,7 +46,7 @@ extension MobileBrowserPage: BrowserScriptDialogPresenting {
         dismissal: BrowserPromptDismissal, reply: @escaping Reply
     ) {
         MobileBrowserDialogPresenter.presentConfirmation(
-            message: question.message, request: request, display: display, dismissal: dismissal
+            message: question.message, request: request, in: webView.window, display: display, dismissal: dismissal
         ) {
             reply($0, nil)
         }
@@ -57,7 +57,7 @@ extension MobileBrowserPage: BrowserScriptDialogPresenting {
         dismissal: BrowserPromptDismissal, reply: @escaping Reply
     ) {
         MobileBrowserDialogPresenter.presentPrompt(
-            message: question.message, defaultText: question.defaultText, request: request, display: display,
+            message: question.message, defaultText: question.defaultText, request: request, in: webView.window, display: display,
             dismissal: dismissal
         ) { answer in
             reply(answer != nil, answer)
