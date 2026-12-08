@@ -105,7 +105,7 @@ export class SpaceErasure extends ChangeResponder<void, SpaceDeletionBegan> {
                   ? error.message
                   : null;
         throw new Error(
-            `${progress}Deletion is still pending for ${names.join(", ")}. ${reason ?? "An earlier Space deletion must finish first."} Crest will retry at the next launch.`,
+            `${progress}Deletion is still pending for ${names.join(", ")}. ${reason ?? "An earlier Space deletion must finish first."} Arma will retry at the next launch.`,
         );
     }
 
@@ -129,7 +129,7 @@ export class SpaceErasure extends ChangeResponder<void, SpaceDeletionBegan> {
             const requestId = crypto.randomUUID();
             await core.send(DeleteProfileData({ requestId, profileId, ephemeral }));
             if (!(await new SiteDataAnswers(core).deletion(requestId)))
-                throw new Error("Crest couldn’t erase this Space’s browser data.");
+                throw new Error("Arma couldn’t erase this Space’s browser data.");
         }
         await core.send(FinishDeletingSpace({ workspaceId, windowId, spaceId: entry.spaceId, operationId: entry.id }));
     }
