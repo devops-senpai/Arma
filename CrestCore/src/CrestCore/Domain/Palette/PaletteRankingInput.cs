@@ -8,6 +8,8 @@ internal sealed record PaletteRankingInput(string Text, IReadOnlyList<PaletteCom
     PaletteScope? Scope, bool AllowsCompletion, string? Pasteboard) {
     /// Arma's saved themes, which the palette offers to put on the Space.
     public IReadOnlyList<PaletteTheme>? Themes { get; init; }
+    /// What the platform can do from Arma's tool scopes, offered only inside them.
+    public IReadOnlyList<PaletteToolChoice>? Choices { get; init; }
 }
 
 /// Command text authorized by the core's catalog and the window's availability.
