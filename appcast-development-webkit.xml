@@ -6,6 +6,30 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.12.129</title>
+            <pubDate>Wed, 09 Dec 2026 15:10:23 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1200129</sparkle:version>
+            <sparkle:shortVersionString>0.12.129</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. The Space manager responds again, and the sidebar moves as one card.
+
+### Improved
+- The floating sidebar moves as one card, with the window's close, minimize and zoom buttons on it, and shows, hides and docks more smoothly.
+- With the address bar on top, the window's buttons line up with the bars along the top of a split's cards.
+- Searching and switching tabs no longer pause while iCloud sync brings in changes from your other devices.
+- On iPhone and iPad, new tabs and Start Page searches start loading sooner, and keys typed right after opening a new tab all reach the field.
+
+### Fixed
+- The Space manager responds again: closing tabs, a Space's settings, deleting a Space, the new Space card, scrolling and dragging cards all work.
+- An address or search picked in the command palette after its window moved to another page opens in a new tab of that window.
+- A new tab in a second window opens a Start Page of its own.
+- An edit made just before leaving Arma reaches iCloud even when a sync was already under way.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.12.129/Arma-0.12.129.dmg" length="334086698" type="application/octet-stream" sparkle:edSignature="wFLjVJ495JWA6SAHEtlOWTbIw7wSl1WzpWAUkCrQzBhFNmhcLNfoYOHQxG33cux2iwTmHT0yC1cGhE/k9jM1Aw=="/>
+        </item>
+        <item>
             <title>0.12.120</title>
             <pubDate>Tue, 08 Dec 2026 22:16:30 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1689,6 +1713,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: V4BrJv22PsK+4Pkf16ivP4z3dmP9OntJMtI4kNJXy/TGSdacpJr1jDWIWZKEjnGhTn9rZkEy6fjGyR2Qeub9Dw==
-length: 128258
+edSignature: 6rGYZjVrVpWzgHx80y1C8WhdvgHAJuQTMISkrcFDXTJpY11NOC+LJqahoFRdCG1cVBFL/T6gU4ASaT9kpWYZBw==
+length: 130116
 -->
