@@ -6,6 +6,33 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.12.120</title>
+            <pubDate>Tue, 08 Dec 2026 22:16:28 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1200120</sparkle:version>
+            <sparkle:shortVersionString>0.12.120</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Faster and smoother, with Picture in Picture and password fixes from Crest.
+
+### Improved
+- Web pages and heavy web apps run faster, with lighter built-in page scripts, quicker ad-blocking filter updates, and less memory used across sessions and downloads.
+- Sidebar scrolling, Space switching, the Library, tab drag and drop and the Space manager are smoother.
+- Choosing a saved login fills it in a Sub-Space and on the extra websites you added to it, and when a fill can't go in, the popup says why.
+- Quitting while a download runs asks only once, and Arma quits on its own if the download finishes.
+- An open palette's Recent Tabs stay current when tabs change in another window or on another device.
+- The sidebar button, back, forward and reload line up with the window's close, minimize and zoom buttons.
+- Tabs opened with Command-click or middle-click in Chromium follow your new-tab position preference.
+
+### Fixed
+- The Space manager no longer crashes as it opens and closes.
+- Picture in Picture's Now Playing card shows the right Play or Pause button, and Picture in Picture can float another playing video from a tab when the first stops.
+- On iPhone and iPad, Arma syncs with iCloud when you come back to it, and edits made just before leaving reach iCloud right away.
+- On iPad, deleting the last Space no longer quits Arma.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.12.120/Arma-0.12.120.dmg" length="334033196" type="application/octet-stream" sparkle:edSignature="4wkXi1f8oN0LV89xLPmhXgQVDmGVPS787BBCXXgKSekX11UKVz3N/T34JNHZEIr7eoxhFMqCNtkGQ0Y7VzDgDA=="/>
+        </item>
+        <item>
             <title>0.12.91</title>
             <pubDate>Sun, 06 Dec 2026 19:58:12 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1662,6 +1689,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 1RPzHM9aPYBhMnBFYR8f+YsOytUpw9MtNv21d+y7oF3JzRMUcrkPn3T/cuTQ2SAaqa68yGzRISDxI4Y6u75iBw==
-length: 126084
+edSignature: EXZK4bwyIH/q8nIc1W2xB2mTtj69HrIiUQu8wlftG1QuUMDu2XLvOwTVw32Qa04C6WkSeYLemjB28n6fk8M6Dg==
+length: 128258
 -->
