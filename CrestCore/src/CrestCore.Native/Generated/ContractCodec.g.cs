@@ -12,7 +12,7 @@ namespace CrestCore.Native;
 public static class ContractCodec {
     /// SHA-256 of the canonical contract schema.
     public static ReadOnlySpan<byte> Fingerprint => [
-        0x1d, 0x2a, 0xbc, 0x2f, 0x8d, 0x9b, 0xdb, 0xcb, 0x9c, 0x0f, 0x4b, 0x44, 0xab, 0xac, 0x4c, 0x24, 0x34, 0x5a, 0x28, 0x8a, 0xe8, 0x87, 0xf8, 0x28, 0x28, 0x94, 0x6b, 0x60, 0xcc, 0x58, 0x55, 0x13
+        0x84, 0x13, 0x6d, 0xda, 0xe6, 0xff, 0x59, 0xc4, 0x22, 0x38, 0x8a, 0x52, 0xe9, 0xb9, 0x9a, 0x55, 0x24, 0x99, 0x58, 0x52, 0xcd, 0xd5, 0x9d, 0x46, 0x7d, 0xf1, 0x05, 0xec, 0xce, 0xcb, 0x56, 0x78
     ];
 
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
@@ -25388,6 +25388,26 @@ public static class ContractCodec {
         WritePasskeyAccessStatus(writer, value.Status);
     }
 
+    public static PasswordGeneration ReadPasswordGeneration(WireReader reader) {
+        ArgumentNullException.ThrowIfNull(reader);
+        return new PasswordGeneration(
+            reader.ReadInt32(),
+            reader.ReadBool(),
+            reader.ReadBool(),
+            reader.ReadBool(),
+            reader.ReadBool());
+    }
+
+    public static void WritePasswordGeneration(WireWriter writer, PasswordGeneration value) {
+        ArgumentNullException.ThrowIfNull(writer);
+        ArgumentNullException.ThrowIfNull(value);
+        writer.WriteInt32(value.Length);
+        writer.WriteBool(value.Lowercase);
+        writer.WriteBool(value.Uppercase);
+        writer.WriteBool(value.Numbers);
+        writer.WriteBool(value.Symbols);
+    }
+
     public static PasswordHealth ReadPasswordHealth(WireReader reader) {
         ArgumentNullException.ThrowIfNull(reader);
         return new PasswordHealth(
@@ -35918,7 +35938,8 @@ public static class ContractCodec {
         ArgumentNullException.ThrowIfNull(reader);
         return new StrongPassword(
             ReadPasswordRequirements(reader),
-            ReadPasswordStyle(reader));
+            ReadPasswordStyle(reader),
+            reader.ReadPresence() ? (PasswordGeneration?)ReadPasswordGeneration(reader) : null);
     }
 
     public static void WriteStrongPassword(WireWriter writer, StrongPassword value) {
@@ -35926,6 +35947,12 @@ public static class ContractCodec {
         ArgumentNullException.ThrowIfNull(value);
         WritePasswordRequirements(writer, value.Requirements);
         WritePasswordStyle(writer, value.Style);
+        if (value.Generation is { } presentGeneration) {
+            writer.WritePresence(true);
+            WritePasswordGeneration(writer, presentGeneration);
+        } else {
+            writer.WritePresence(false);
+        }
     }
 
     public static StrongPasswordRecipe ReadStrongPasswordRecipe(WireReader reader) {
