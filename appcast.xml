@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.12.132</title>
+            <pubDate>Thu, 10 Dec 2026 09:50:45 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1200132</sparkle:version>
+            <sparkle:shortVersionString>0.12.132</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Smoother Space switching, sidebar scrolling and Space manager.
+
+### Improved
+- Switching Spaces is smoother: the address field turns to the next Space's page as the slide begins, a Start Page slides in with its recent tabs, and nothing jumps when the slide lands.
+- A mouse wheel scrolls the sidebar's tabs and the Library more smoothly.
+- The Space manager opens, closes and shows a Space's settings more smoothly.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.12.132/Arma-0.12.132.dmg" length="334159757" type="application/octet-stream" sparkle:edSignature="59kDpbsUMk8VNDgpQSuGDUWLW9/vote27/8WhUmnXW0/aHQkG5Idho7XGWJqR0PmrrXbIAHfvnglwSx6Bm4pDA=="/>
+        </item>
+        <item>
             <title>0.12.129</title>
             <pubDate>Wed, 09 Dec 2026 15:10:03 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1634,6 +1650,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: /2ZakvC5yV/DbasoOObq1S8z1oFlz6p7vjOwLPsuunyAPV6t5N1X78uK79ysV6KLqC5Ja4T2DI6H7kHSVBEeDg==
-length: 125455
+edSignature: wC21yiIqJsuUeBkujQqOkUUwit5yC9q2dwMOMJY/gOJ3bLXe/t++ocKw4zvvEmG0vqiO4PRGpI+Z4UJOIRUMBg==
+length: 126644
 -->
