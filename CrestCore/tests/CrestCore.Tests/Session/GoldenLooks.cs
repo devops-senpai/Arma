@@ -15,6 +15,10 @@ internal sealed class GoldenLooks {
     /// Each look with the house and variant it was built from, houses within variants.
     internal IReadOnlyList<(string Name, SpaceBranding Look)> Looks { get; }
 
+    /// Crest's houses, which the Mac's fixture was worked out for: Arma's own
+    /// house follows them in `SpaceHouse.All` and is outside it.
+    internal static IReadOnlyList<SpaceHouse> CrestHouses { get; } = [.. SpaceHouse.All.Where(house => house != SpaceHouse.Arma)];
+
     #endregion
 
     #region Constructors
@@ -22,7 +26,7 @@ internal sealed class GoldenLooks {
     internal GoldenLooks(JsonNode recipe) {
         ArgumentNullException.ThrowIfNull(recipe);
         var variants = recipe["looks"]!["variants"]!.AsArray();
-        Looks = [.. variants.SelectMany(variant => SpaceHouse.All.Select((house, index) =>
+        Looks = [.. variants.SelectMany(variant => CrestHouses.Select((house, index) =>
             ($"{house.Name}, {variant!["name"]!.GetValue<string>()}", Applying(variant!, house.Look, index))))];
     }
 
