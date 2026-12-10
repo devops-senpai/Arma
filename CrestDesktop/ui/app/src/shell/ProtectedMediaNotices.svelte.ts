@@ -15,7 +15,7 @@ export class ProtectedMediaNotices extends ChangeResponder<void, boolean> {
     // #region Static Variables
 
     /** What the window says when a page asks for protected video that Windows cannot play yet. */
-    private static readonly unplayable = "Crest for Windows can't play protected video yet";
+    private static readonly unplayable = "Arma for Windows can't play protected video yet";
 
     // #endregion
 

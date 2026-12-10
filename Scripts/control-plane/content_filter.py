@@ -43,7 +43,7 @@ INPUTS = (
     f"{CRATE}/include",
     "Scripts/control-plane/content_filter.py",
 )
-HEADER = "include/crest_content_filter.h"
+HEADER = "include/arma_content_filter.h"
 # The core's runtime identifiers, each with the Rust target that builds it, the
 # variable that sets its minimum OS where the platform has one (matching
 # project.yml), and the platform family whose archive carries it.
@@ -87,7 +87,7 @@ def release_tag(key: str) -> str:
 
 
 def asset_name(key: str, family: str) -> str:
-    return f"Crest-Content-Filter-{key[:16]}-{family}.zip"
+    return f"Arma-Content-Filter-{key[:16]}-{family}.zip"
 
 
 def host_family() -> str:
@@ -104,7 +104,7 @@ def runtimes(family: str) -> list:
 
 def library_name(runtime: str) -> str:
     """The static library Rust writes for the runtime's target."""
-    return "crest_content_filter.lib" if TARGETS[runtime][2] == "windows" else "libcrest_content_filter.a"
+    return "arma_content_filter.lib" if TARGETS[runtime][2] == "windows" else "libarma_content_filter.a"
 
 
 def member(runtime: str) -> str:
@@ -154,7 +154,7 @@ def cargo_environment(repo: Path = REPOSITORY) -> dict:
     cargo_home = Path(environment.get("CARGO_HOME", Path.home() / ".cargo"))
     environment["PATH"] = f"{cargo_home / 'bin'}{os.pathsep}{environment.get('PATH', '')}"
     environment["RUSTFLAGS"] = (f"--remap-path-prefix={cargo_home}=/cargo "
-                                f"--remap-path-prefix={(repo / CRATE).resolve()}=/crest-content-filter")
+                                f"--remap-path-prefix={(repo / CRATE).resolve()}=/arma-content-filter")
     environment.update(DEPLOYMENT_TARGETS)
     environment["CARGO_TARGET_DIR"] = str(target_directory(repo))
     return environment
@@ -231,7 +231,7 @@ def crates(repo: Path = REPOSITORY) -> list:
     """Every crate Cargo.lock resolves, other than Crest's own, as (name, version)."""
     text = (repo / CRATE / "Cargo.lock").read_text()
     found = re.findall(r'^\[\[package\]\]\nname = "([^"]+)"\nversion = "([^"]+)"', text, re.MULTILINE)
-    return sorted((name, version) for name, version in found if name != "crest-content-filter")
+    return sorted((name, version) for name, version in found if name != "arma-content-filter")
 
 
 def notices(repo: Path = REPOSITORY) -> str:
@@ -268,7 +268,7 @@ def notices(repo: Path = REPOSITORY) -> str:
                             f"{authors}, publish it under {license_name}:\n\n{body}")
         else:
             sections.append("Applies to " + ", ".join(covered) + ":\n\n" + text)
-    heading = ("Crest's content filter (CrestCore/native/ContentFilter) is built from Brave's adblock engine and "
+    heading = ("Arma's content filter (CrestCore/native/ContentFilter) is built from Brave's adblock engine and "
                "the Rust crates below, each under the license that follows its name.")
     return heading + "\n\n" + ("\n\n" + "=" * 78 + "\n\n").join(sections) + "\n"
 
@@ -335,7 +335,7 @@ def main():
     locked = family_archive(recorded, family)
     if locked is None:
         raise SystemExit(f"{LOCK} has no {family} archive for this key: run `content_filter.py build` on {FAMILY_HOSTS[family]}")
-    with tempfile.TemporaryDirectory(prefix="crest-content-filter-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="arma-content-filter-") as temporary:
         rebuilt = build(REPOSITORY, Path(temporary), family)
     differing = sorted(name for name, digest in rebuilt["files"].items() if locked["files"].get(name) != digest)
     if differing or set(rebuilt["files"]) != set(locked["files"]):

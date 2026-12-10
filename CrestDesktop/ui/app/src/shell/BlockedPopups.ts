@@ -48,7 +48,7 @@ interface PopupSynchronization {
 // #endregion
 
 /**
- * The pop-ups each page's engine blocked, and Crest's pop-up choice applied
+ * The pop-ups each page's engine blocked, and Arma's pop-up choice applied
  * to each page's engine, as the Mac's page keeps them
  * (PlatformPage+BlockedPopups). The core's notice rules
  * (`BlockedPopupTransition`) decide every state, so a page never stacks

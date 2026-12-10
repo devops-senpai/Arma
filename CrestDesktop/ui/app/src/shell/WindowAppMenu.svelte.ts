@@ -10,7 +10,7 @@ import type { WindowEditing } from "./WindowEditing";
 
 /**
  * The window's application menu, which Windows has in place of the Mac's
- * menu bar: the core's `AppMenu`, opened from Crest's mark at the window's
+ * menu bar: the core's `AppMenu`, opened from Arma's mark at the window's
  * top left, by a click, Enter, Space or Down Arrow on it, or by Alt pressed
  * and let go on its own, as Windows apps open theirs. Opened from the
  * keyboard, its first row is highlighted. Alt closes it again while it shows.
