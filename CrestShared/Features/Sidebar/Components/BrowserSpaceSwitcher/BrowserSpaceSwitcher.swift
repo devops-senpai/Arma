@@ -89,7 +89,7 @@ struct BrowserSpaceSwitcher<OuterCorner: View>: View {
         return BrowserSpaceSwitcherDownloads(
             items: downloadCenter.items(for: space.profileID),
             newItems: downloadCenter.unacknowledgedItems(for: space.profileID),
-            badgeColor: space.settings.look.primaryColor.color
+            badgeColor: space.settings.shownLook.primaryColor.color
         )
     }
 

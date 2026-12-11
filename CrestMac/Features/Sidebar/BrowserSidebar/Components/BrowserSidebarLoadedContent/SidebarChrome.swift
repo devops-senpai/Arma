@@ -70,7 +70,7 @@ struct SidebarChrome: View {
                 navigationAndAddress(space)
             }
         }
-        .modifier(SpaceColorScheme(branding: worn(over: space).settings.look))
+        .modifier(SpaceColorScheme(branding: worn(over: space).settings.shownLook))
         .modifier(SpaceForegroundBlend(spaces: context.availableSpaces, selectedSpaceID: space.id))
         .modifier(SidebarChromeLockedEffect(isLocked: isLocked))
         .allowsHitTesting(!isLocked)

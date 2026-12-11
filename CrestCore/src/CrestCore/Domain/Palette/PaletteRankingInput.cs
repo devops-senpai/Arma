@@ -5,7 +5,10 @@ namespace CrestCore.Domain;
 /// The captured inputs to palette ranking, after applying its surface and narrowing.
 internal sealed record PaletteRankingInput(string Text, IReadOnlyList<PaletteCommand> Commands,
     IReadOnlyList<PaletteSettingsPage> SettingsPages, IReadOnlyList<string> Remote, SearchProvider? Provider,
-    PaletteScope? Scope, bool AllowsCompletion, string? Pasteboard);
+    PaletteScope? Scope, bool AllowsCompletion, string? Pasteboard) {
+    /// Arma's saved themes, which the palette offers to put on the Space.
+    public IReadOnlyList<PaletteTheme>? Themes { get; init; }
+}
 
 /// Command text authorized by the core's catalog and the window's availability.
 internal sealed record PaletteCommand(ShortcutCommand Command, string Title, string SectionTitle, string? ExtraTerms = null);
