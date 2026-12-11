@@ -7,7 +7,7 @@ export class DesktopTypography {
     public static readonly text = '"Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif';
     public static readonly small = '"Segoe UI Variable Small", "Segoe UI", system-ui, sans-serif';
     public static readonly large = '"Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif';
-    public static readonly display = `"Crest Allo", ${DesktopTypography.large}`;
+    public static readonly display = `"Arma Allo", ${DesktopTypography.large}`;
 
     public static readonly all: readonly DesktopTypography[] = [
         new DesktopTypography(DesignTypography.displayPage, DesktopTypography.display),
