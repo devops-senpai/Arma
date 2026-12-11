@@ -17,7 +17,7 @@
   },
   "chrome/browser/BUILD.gn": {
     "before": "f2012686b24132527e7264c291b6ff020d44e9a72211d26a84af6bfed2daba90",
-    "after": "3571abf7e8139542bddfe672b7aa32dceee7be7fc8d53f48724d6bd585f57125"
+    "after": "38caa97d68e2ef001eafb88eb46dafa1d40debb4b6e3a23652ac012d965bc717"
   },
   "chrome/browser/ui/tabs/tab_features.cc": {
     "before": "aebe55fee50fe794c7494cbcfb110b92d163d3ad66cadf472e538ec488e9f3f1",
@@ -201,7 +201,7 @@
   },
   "chrome/app/chrome_main_delegate.cc": {
     "before": "4945db3fa7510bd60f8f1239735fb793a3f07735114600ef0993ae4092595047",
-    "after": "dd4656b830543156fef25a2670da8ea69e8857d0ef242a767ca870f5d9dc110f"
+    "after": "18d2728c37e622cf1a6ed88b8768b6c4d852ebe1fcd852557b9f9ab3d98744ac"
   },
   "chrome/browser/webauthn/chrome_authenticator_request_delegate.cc": {
     "before": "cbc9dffd10c4e3077a477ad2786cff2f97ae2b3246f8728a3e7e8b215ffa5c42",
@@ -640,35 +640,35 @@
     "after": "5e99dc6fa8afc6fd564300795d78fb0db85cfc469c1d0d21b297bb091552d9ce"
   },
   "chrome/browser/devtools/chrome_devtools_manager_delegate.cc": {
-    "before": "1ee569177deb31497abf9f38763b279fc68a105b67294cb2c1301905d9c94a91",
-    "after": "d0926d076d373dfceeedecc92fee734e7c86e81f06a17c75a431f1268d63af49"
+    "before": "23dfdb489196ff09f47deaa9d28833fc8e799f50dc6bb7615379b4bfe1a42cd3",
+    "after": "3eb797c7532eb375b50dc19576d42bfb4bc61da99c6553c209848714421f6e66"
   },
   "chrome/browser/devtools/chrome_devtools_manager_delegate.h": {
-    "before": "c7934fb5be32b4a2b6d3b97e773fce0df9d7af11c687ac4e2e8b696683599c45",
-    "after": "d8cb815420c19e7bd0bedc8d25f2b0a7597016d7ad2b6bc1e7dcf467899fdbf5"
+    "before": "72f8d6e42a055c1fbe1f6d3e3e6154fb812846114ee71d8a2fb3667a43cb6c85",
+    "after": "065f79e284ed84ca3aa0f535d33593b663ed567c57b8a7f4c3b78582a3469d4f"
   },
   "chrome/browser/devtools/devtools_browser_context_manager.cc": {
     "before": "27bfcfcb35063b03bb0e45f18784d942615e8ceadffc01a6acdcf5252286be10",
     "after": "dd943e26400c5639d95a9aeed29ec63f0cbac51cfcebf2392f3e0020e20cded5"
   },
   "chrome/browser/devtools/protocol/target_handler.cc": {
-    "before": "b0ebb459d58b1b1caa26349d04b007038483dbc71044447cba2d7d36c8fcc8fb",
-    "after": "06fb1539794415f7cd63afb35baeba307d231cfb4169c25499ca69cddd94c71e"
+    "before": "2f6036edac2b316bdb5f8781a0aca6770e78aa02e913b66d835f1387e73ec535",
+    "after": "a9b167c0e2339f724e3d2c0b0479de7921ca7283e1a7211784663ea61e6afdb6"
   },
   "content/browser/devtools/devtools_http_handler.cc": {
-    "before": "9772c2e5513fc185321e9f30abe887ece9231b64ffcb7f89bfef29d76dd2e4a7",
-    "after": "736166777855a3a4a5f6f388af79f9140c299f2c44ffd25109b476a143d880d4"
+    "before": "d7ea6ed45b14ed6e0aedfc477ad0ef2bac13c43afd2f5a9b0581cb32394eec00",
+    "after": "d9178f9c6c23c63d17d7350a0e8d49ffeb23d07b460557cf09ae803ebcf0d2f1"
   },
   "content/browser/devtools/protocol/target_handler.cc": {
-    "before": "ee82410b2668ed99bdb77ea3fe68933ebd8b9a237ab8449f8085a7f43ffd1e99",
-    "after": "8574c38c5a623853e3a908385306eb1c194d4617246cfd9eaa3fdd0db38db4c8"
+    "before": "9d1d2896a073f7227a7e04abe5147824ec349f0a77bc333b594179c74ca2c9f0",
+    "after": "55a12ee25a6f7f45b717195c49cec51c1438731909c0cc023b9418ba39926189"
   },
   "content/public/browser/devtools_manager_delegate.cc": {
-    "before": "e3f0528fcbf04a1f77c6fff208de214707037063cae5b82d08a82c3224d93b4a",
-    "after": "7382921a6209b28515cdd843838b3909aef5c4185f46998bd156df9612718e03"
+    "before": "054de2d8548ad97b32ddcd92b0c7e58bbd5abb3e3453d6816f87f94e1050f48f",
+    "after": "56e92ebe67566d35b02df9d8d03b7e0881d951b1c9d3af9f64c31dec3f0ae7ea"
   },
   "content/public/browser/devtools_manager_delegate.h": {
-    "before": "ec72689613e6d4ee971cfeeb5042e37cf8d39290d790a2a71a0cd56943112d8c",
-    "after": "4c2104f15605cc74ac0282cb53a59fe7a2f35db6ac02b1e7925a4c754d57fd7e"
+    "before": "d70f885dfe6eccd0209fbdbd9971a67068ba8565d5c8c6deb72ee6d51e5a9ed6",
+    "after": "4c1182e3d652104ac33a1b3bba8ac788479891ad144a0aaa4aa5303cf0dd34b5"
   }
 }
