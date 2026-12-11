@@ -64,7 +64,8 @@ public sealed record NativeTabContent(string Kind, Guid? ResourceId = null);
 /// out and take the defaults.
 public sealed record CredentialPreferences(bool IsEnabled, bool SyncsCrestPasswordsWithICloud, bool AlsoOffersSaveToSystemPasswords,
     IReadOnlyList<CredentialOrigin> NeverSavedSites, CredentialAuthentication Authentication,
-    int SavePromptSeconds = CredentialPreferences.DefaultSavePromptSeconds, bool SuggestsInPrivateWindows = false) {
+    int SavePromptSeconds = CredentialPreferences.DefaultSavePromptSeconds, bool SuggestsInPrivateWindows = false,
+    bool AllowsCommandLine = false) {
     #region Static Variables
 
     /// The most sites a Space keeps in its never-save list.
@@ -109,11 +110,12 @@ public sealed record CredentialPreferences(bool IsEnabled, bool SyncsCrestPasswo
         && NeverSavedSites.SequenceEqual(other.NeverSavedSites)
         && Authentication == other.Authentication
         && SavePromptSeconds == other.SavePromptSeconds
-        && SuggestsInPrivateWindows == other.SuggestsInPrivateWindows;
+        && SuggestsInPrivateWindows == other.SuggestsInPrivateWindows
+        && AllowsCommandLine == other.AllowsCommandLine;
 
     public override int GetHashCode() =>
         HashCode.Combine(IsEnabled, SyncsCrestPasswordsWithICloud, AlsoOffersSaveToSystemPasswords, NeverSavedSites.Count,
-            Authentication.Name, SavePromptSeconds, SuggestsInPrivateWindows);
+            Authentication.Name, SavePromptSeconds, SuggestsInPrivateWindows, AllowsCommandLine);
 
     #endregion
 }
