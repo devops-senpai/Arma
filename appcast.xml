@@ -6,6 +6,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.12.139</title>
+            <pubDate>Fri, 11 Dec 2026 20:47:14 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1200139</sparkle:version>
+            <sparkle:shortVersionString>0.12.139</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Chromium 159 with 273 security fixes, and smoother palette, Peek and sidebar.
+
+### Improved
+- Chromium is updated to 159.0.8154.59, with 273 upstream security fixes, 6 of them critical.
+- Peek appears about twice as fast and grows out of its link and back into it smoothly at your display's full frame rate.
+- The command palette arrives and leaves smoothly.
+- The sidebar slides between your tabs and the Library, and the address bar moves between the sidebar and the top of the window, smoothly at your display's full frame rate.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.12.139/Arma-0.12.139.dmg" length="335819404" type="application/octet-stream" sparkle:edSignature="amJZjGejFtjWLxJDKAgk63GCb78oRYmg9HFTaYHG3IM5zSfNL0Lob08Af17p431/hhNhOyPkd5Yv9zZxDnItDg=="/>
+        </item>
+        <item>
             <title>0.12.132</title>
             <pubDate>Thu, 10 Dec 2026 09:50:45 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1650,6 +1667,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: wC21yiIqJsuUeBkujQqOkUUwit5yC9q2dwMOMJY/gOJ3bLXe/t++ocKw4zvvEmG0vqiO4PRGpI+Z4UJOIRUMBg==
-length: 126644
+edSignature: Ahn+kQaKWQGzgn4O56r7AB0d3SBWMyjiSSApADmAQYUJSu4dRcVbzGEZkUaECekEz4/hMKooRogQYDrl4OAcCA==
+length: 127949
 -->
