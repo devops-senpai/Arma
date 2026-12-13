@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0x13, 0x0c, 0x57, 0x16, 0x7b, 0x0f, 0x2e, 0x97, 0x6d, 0xef, 0x1b, 0x4f, 0x6e, 0x17, 0x6f, 0x91, 0x70, 0x25, 0x61, 0x48, 0xf1, 0xad, 0x37, 0x39, 0x09, 0xab, 0x1c, 0xd3, 0xfb, 0x7a, 0xac, 0xc0
+        0x3c, 0x4d, 0x15, 0x02, 0x14, 0x8b, 0xa4, 0xa6, 0x61, 0xf5, 0x0e, 0xe5, 0x9c, 0xa3, 0x75, 0x18, 0x2e, 0x1f, 0x9b, 0x04, 0x96, 0x16, 0x16, 0x40, 0x7d, 0xcb, 0xa4, 0x37, 0x65, 0xff, 0xf7, 0xa4
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -355,42 +355,43 @@ enum CoreCodec {
         case 335: return try SetSiteZoom(from: &reader)
         case 336: return try SetSpaceAccess(from: &reader)
         case 337: return try SetSpaceBranding(from: &reader)
-        case 338: return try SetSpaceDownloadFolder(from: &reader)
-        case 339: return try SetSpaceDownloads(from: &reader)
-        case 340: return try SetSpaceIdentity(from: &reader)
-        case 341: return try SetSpaceRecordRetention(from: &reader)
-        case 342: return try SetSpaceSearch(from: &reader)
-        case 343: return try SetSplitIcon(from: &reader)
-        case 344: return try SetTranslationRule(from: &reader)
-        case 345: return try SettleCloudOverwrite(from: &reader)
-        case 346: return try ShowAdjacentSpace(from: &reader)
-        case 347: return try ShowAdjacentTab(from: &reader)
-        case 348: return try ShowHistoryEntry(from: &reader)
-        case 349: return try ShowImportSpace(from: &reader)
-        case 350: return try ShowLeastRecentTab(from: &reader)
-        case 351: return try ShowMostRecentTab(from: &reader)
-        case 352: return try ShowSamplePeek(from: &reader)
-        case 353: return try ShowSetupPlace(from: &reader)
-        case 354: return try ShowSpace(from: &reader)
-        case 355: return try ShowStartPage(from: &reader)
-        case 356: return try ShowTab(from: &reader)
-        case 357: return try SplitTabs(from: &reader)
-        case 358: return try StageLink(from: &reader)
-        case 359: return try StartCloudSync(from: &reader)
-        case 360: return try StartSetup(from: &reader)
-        case 361: return try StepHistory(from: &reader)
-        case 362: return try StepSplitMember(from: &reader)
-        case 363: return try StopAgentTab(from: &reader)
-        case 364: return try StopAllAgents(from: &reader)
-        case 365: return try SwapSplitMembers(from: &reader)
-        case 366: return try SweepExpiredRecords(from: &reader)
-        case 367: return try TakeReleaseNotes(from: &reader)
-        case 368: return try TidyTabs(from: &reader)
-        case 369: return try TintSplit(from: &reader)
-        case 370: return try ToggleImportSource(from: &reader)
-        case 371: return try TogglePin(from: &reader)
-        case 372: return try UnassignShortcut(from: &reader)
-        case 373: return try UnblockElements(from: &reader)
+        case 338: return try SetSpaceDarkBranding(from: &reader)
+        case 339: return try SetSpaceDownloadFolder(from: &reader)
+        case 340: return try SetSpaceDownloads(from: &reader)
+        case 341: return try SetSpaceIdentity(from: &reader)
+        case 342: return try SetSpaceRecordRetention(from: &reader)
+        case 343: return try SetSpaceSearch(from: &reader)
+        case 344: return try SetSplitIcon(from: &reader)
+        case 345: return try SetTranslationRule(from: &reader)
+        case 346: return try SettleCloudOverwrite(from: &reader)
+        case 347: return try ShowAdjacentSpace(from: &reader)
+        case 348: return try ShowAdjacentTab(from: &reader)
+        case 349: return try ShowHistoryEntry(from: &reader)
+        case 350: return try ShowImportSpace(from: &reader)
+        case 351: return try ShowLeastRecentTab(from: &reader)
+        case 352: return try ShowMostRecentTab(from: &reader)
+        case 353: return try ShowSamplePeek(from: &reader)
+        case 354: return try ShowSetupPlace(from: &reader)
+        case 355: return try ShowSpace(from: &reader)
+        case 356: return try ShowStartPage(from: &reader)
+        case 357: return try ShowTab(from: &reader)
+        case 358: return try SplitTabs(from: &reader)
+        case 359: return try StageLink(from: &reader)
+        case 360: return try StartCloudSync(from: &reader)
+        case 361: return try StartSetup(from: &reader)
+        case 362: return try StepHistory(from: &reader)
+        case 363: return try StepSplitMember(from: &reader)
+        case 364: return try StopAgentTab(from: &reader)
+        case 365: return try StopAllAgents(from: &reader)
+        case 366: return try SwapSplitMembers(from: &reader)
+        case 367: return try SweepExpiredRecords(from: &reader)
+        case 368: return try TakeReleaseNotes(from: &reader)
+        case 369: return try TidyTabs(from: &reader)
+        case 370: return try TintSplit(from: &reader)
+        case 371: return try ToggleImportSource(from: &reader)
+        case 372: return try TogglePin(from: &reader)
+        case 373: return try UnassignShortcut(from: &reader)
+        case 374: return try UnblockElements(from: &reader)
         default: throw WireError.malformed("Unknown Intent tag \(tag)")
         }
     }
@@ -1217,19 +1218,20 @@ enum CoreCodec {
         case 332: return try SetSeparatePinnedTabs(from: &reader)
         case 336: return try SetSpaceAccess(from: &reader)
         case 337: return try SetSpaceBranding(from: &reader)
-        case 340: return try SetSpaceIdentity(from: &reader)
-        case 341: return try SetSpaceRecordRetention(from: &reader)
-        case 342: return try SetSpaceSearch(from: &reader)
-        case 343: return try SetSplitIcon(from: &reader)
-        case 344: return try SetTranslationRule(from: &reader)
-        case 355: return try ShowStartPage(from: &reader)
-        case 357: return try SplitTabs(from: &reader)
-        case 362: return try StepSplitMember(from: &reader)
-        case 365: return try SwapSplitMembers(from: &reader)
-        case 366: return try SweepExpiredRecords(from: &reader)
-        case 368: return try TidyTabs(from: &reader)
-        case 369: return try TintSplit(from: &reader)
-        case 371: return try TogglePin(from: &reader)
+        case 338: return try SetSpaceDarkBranding(from: &reader)
+        case 341: return try SetSpaceIdentity(from: &reader)
+        case 342: return try SetSpaceRecordRetention(from: &reader)
+        case 343: return try SetSpaceSearch(from: &reader)
+        case 344: return try SetSplitIcon(from: &reader)
+        case 345: return try SetTranslationRule(from: &reader)
+        case 356: return try ShowStartPage(from: &reader)
+        case 358: return try SplitTabs(from: &reader)
+        case 363: return try StepSplitMember(from: &reader)
+        case 366: return try SwapSplitMembers(from: &reader)
+        case 367: return try SweepExpiredRecords(from: &reader)
+        case 369: return try TidyTabs(from: &reader)
+        case 370: return try TintSplit(from: &reader)
+        case 372: return try TogglePin(from: &reader)
         default: throw WireError.malformed("Intent tag \(tag) is not a SessionIntent")
         }
     }
@@ -2752,15 +2754,17 @@ extension PaletteMove {
         let tag = try reader.readTag()
         switch tag {
         case 0: self = .paletteAcceptMove(try PaletteAcceptMove(from: &reader))
-        case 1: self = .paletteCommandMove(try PaletteCommandMove(from: &reader))
-        case 2: self = .paletteCommitMove(try PaletteCommitMove(from: &reader))
-        case 3: self = .paletteCopyMove(try PaletteCopyMove(from: &reader))
-        case 4: self = .paletteNativeOpenMove(try PaletteNativeOpenMove(from: &reader))
-        case 5: self = .paletteNextMove(try PaletteNextMove(from: &reader))
-        case 6: self = .paletteProviderMove(try PaletteProviderMove(from: &reader))
-        case 7: self = .paletteScopeMove(try PaletteScopeMove(from: &reader))
-        case 8: self = .paletteSettingsMove(try PaletteSettingsMove(from: &reader))
-        case 9: self = .paletteSpaceMove(try PaletteSpaceMove(from: &reader))
+        case 1: self = .paletteChoiceMove(try PaletteChoiceMove(from: &reader))
+        case 2: self = .paletteCommandMove(try PaletteCommandMove(from: &reader))
+        case 3: self = .paletteCommitMove(try PaletteCommitMove(from: &reader))
+        case 4: self = .paletteCopyMove(try PaletteCopyMove(from: &reader))
+        case 5: self = .paletteNativeOpenMove(try PaletteNativeOpenMove(from: &reader))
+        case 6: self = .paletteNextMove(try PaletteNextMove(from: &reader))
+        case 7: self = .paletteProviderMove(try PaletteProviderMove(from: &reader))
+        case 8: self = .paletteScopeMove(try PaletteScopeMove(from: &reader))
+        case 9: self = .paletteSettingsMove(try PaletteSettingsMove(from: &reader))
+        case 10: self = .paletteSpaceMove(try PaletteSpaceMove(from: &reader))
+        case 11: self = .paletteThemeMove(try PaletteThemeMove(from: &reader))
         default: throw WireError.malformed("Unknown PaletteMove tag \(tag)")
         }
     }
@@ -2770,32 +2774,38 @@ extension PaletteMove {
         case .paletteAcceptMove(let value):
             writer.writeTag(0)
             value.encode(into: &writer)
-        case .paletteCommandMove(let value):
+        case .paletteChoiceMove(let value):
             writer.writeTag(1)
             value.encode(into: &writer)
-        case .paletteCommitMove(let value):
+        case .paletteCommandMove(let value):
             writer.writeTag(2)
             value.encode(into: &writer)
-        case .paletteCopyMove(let value):
+        case .paletteCommitMove(let value):
             writer.writeTag(3)
             value.encode(into: &writer)
-        case .paletteNativeOpenMove(let value):
+        case .paletteCopyMove(let value):
             writer.writeTag(4)
             value.encode(into: &writer)
-        case .paletteNextMove(let value):
+        case .paletteNativeOpenMove(let value):
             writer.writeTag(5)
             value.encode(into: &writer)
-        case .paletteProviderMove(let value):
+        case .paletteNextMove(let value):
             writer.writeTag(6)
             value.encode(into: &writer)
-        case .paletteScopeMove(let value):
+        case .paletteProviderMove(let value):
             writer.writeTag(7)
             value.encode(into: &writer)
-        case .paletteSettingsMove(let value):
+        case .paletteScopeMove(let value):
             writer.writeTag(8)
             value.encode(into: &writer)
-        case .paletteSpaceMove(let value):
+        case .paletteSettingsMove(let value):
             writer.writeTag(9)
+            value.encode(into: &writer)
+        case .paletteSpaceMove(let value):
+            writer.writeTag(10)
+            value.encode(into: &writer)
+        case .paletteThemeMove(let value):
+            writer.writeTag(11)
             value.encode(into: &writer)
         }
     }
@@ -9732,6 +9742,56 @@ extension ContinueImport {
     }
 }
 
+extension ControlsDress {
+    init(from reader: inout WireReader) throws(WireError) {
+        let fillColor: BrandColor?
+        if try reader.readPresence() {
+            let fillColorValue = try BrandColor(from: &reader)
+            fillColor = fillColorValue
+        } else {
+            fillColor = nil
+        }
+        let fillOpacity = try reader.readDouble()
+        let textColor: BrandColor?
+        if try reader.readPresence() {
+            let textColorValue = try BrandColor(from: &reader)
+            textColor = textColorValue
+        } else {
+            textColor = nil
+        }
+        let secondaryTextColor: BrandColor?
+        if try reader.readPresence() {
+            let secondaryTextColorValue = try BrandColor(from: &reader)
+            secondaryTextColor = secondaryTextColorValue
+        } else {
+            secondaryTextColor = nil
+        }
+        self.init(fillColor: fillColor, fillOpacity: fillOpacity, textColor: textColor, secondaryTextColor: secondaryTextColor)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        if let present0 = fillColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        writer.writeDouble(fillOpacity)
+        if let present0 = textColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = secondaryTextColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+    }
+}
+
 extension CopiedLink {
     init(from reader: inout WireReader) throws(WireError) {
         let cleanedURL = try reader.readString()
@@ -9973,13 +10033,39 @@ extension CreateSpace {
         let workspaceID = try reader.readUUID()
         let windowID = try reader.readUUID()
         let spaceID = try reader.readUUID()
-        self.init(workspaceID: workspaceID, windowID: windowID, spaceID: spaceID)
+        let look: SpaceBranding?
+        if try reader.readPresence() {
+            let lookValue = try SpaceBranding(from: &reader)
+            look = lookValue
+        } else {
+            look = nil
+        }
+        let darkLook: SpaceBranding?
+        if try reader.readPresence() {
+            let darkLookValue = try SpaceBranding(from: &reader)
+            darkLook = darkLookValue
+        } else {
+            darkLook = nil
+        }
+        self.init(workspaceID: workspaceID, windowID: windowID, spaceID: spaceID, look: look, darkLook: darkLook)
     }
 
     func encode(into writer: inout WireWriter) {
         writer.writeUUID(workspaceID)
         writer.writeUUID(windowID)
         writer.writeUUID(spaceID)
+        if let present0 = look {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = darkLook {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
     }
 
     func encodeIntent(into writer: inout WireWriter) {
@@ -16565,6 +16651,76 @@ extension FolderAppearance {
     }
 }
 
+extension FolderColorOverride {
+    init(from reader: inout WireReader) throws(WireError) {
+        let path = try reader.readString()
+        let color: BrandColor?
+        if try reader.readPresence() {
+            let colorValue = try BrandColor(from: &reader)
+            color = colorValue
+        } else {
+            color = nil
+        }
+        let backColor: BrandColor?
+        if try reader.readPresence() {
+            let backColorValue = try BrandColor(from: &reader)
+            backColor = backColorValue
+        } else {
+            backColor = nil
+        }
+        let outlineColor: BrandColor?
+        if try reader.readPresence() {
+            let outlineColorValue = try BrandColor(from: &reader)
+            outlineColor = outlineColorValue
+        } else {
+            outlineColor = nil
+        }
+        self.init(path: path, color: color, backColor: backColor, outlineColor: outlineColor)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeString(path)
+        if let present0 = color {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = backColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = outlineColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+    }
+}
+
+extension FolderColorOverrides {
+    init(from reader: inout WireReader) throws(WireError) {
+        let overridesCount = try reader.readCount()
+        var overrides: [FolderColorOverride] = []
+        overrides.reserveCapacity(overridesCount)
+        for _ in 0..<overridesCount {
+            let overridesElement = try FolderColorOverride(from: &reader)
+            overrides.append(overridesElement)
+        }
+        self.init(overrides: overrides)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeCount(overrides.count)
+        for element0 in overrides {
+            element0.encode(into: &writer)
+        }
+    }
+}
+
 extension FolderContextMenu {
     init(from reader: inout WireReader) throws(WireError) {
         let workspaceID = try reader.readUUID()
@@ -16636,6 +16792,93 @@ extension FolderDepthLimitReached {
 
     func encode(into writer: inout WireWriter) {
         writer.writeInt(limit)
+    }
+}
+
+extension FolderDress {
+    init(from reader: inout WireReader) throws(WireError) {
+        let color: BrandColor?
+        if try reader.readPresence() {
+            let colorValue = try BrandColor(from: &reader)
+            color = colorValue
+        } else {
+            color = nil
+        }
+        let backColor: BrandColor?
+        if try reader.readPresence() {
+            let backColorValue = try BrandColor(from: &reader)
+            backColor = backColorValue
+        } else {
+            backColor = nil
+        }
+        let outlineColor: BrandColor?
+        if try reader.readPresence() {
+            let outlineColorValue = try BrandColor(from: &reader)
+            outlineColor = outlineColorValue
+        } else {
+            outlineColor = nil
+        }
+        let highlightColor: BrandColor?
+        if try reader.readPresence() {
+            let highlightColorValue = try BrandColor(from: &reader)
+            highlightColor = highlightColorValue
+        } else {
+            highlightColor = nil
+        }
+        let highlightOpacity: Double?
+        if try reader.readPresence() {
+            let highlightOpacityValue = try reader.readDouble()
+            highlightOpacity = highlightOpacityValue
+        } else {
+            highlightOpacity = nil
+        }
+        let overrides: FolderColorOverrides?
+        if try reader.readPresence() {
+            let overridesValue = try FolderColorOverrides(from: &reader)
+            overrides = overridesValue
+        } else {
+            overrides = nil
+        }
+        self.init(color: color, backColor: backColor, outlineColor: outlineColor, highlightColor: highlightColor, highlightOpacity: highlightOpacity, overrides: overrides)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        if let present0 = color {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = backColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = outlineColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = highlightColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = highlightOpacity {
+            writer.writePresence(true)
+            writer.writeDouble(present0)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = overrides {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
     }
 }
 
@@ -25340,6 +25583,19 @@ extension PaletteArchiveTarget {
     }
 }
 
+extension PaletteChoiceMove {
+    init(from reader: inout WireReader) throws(WireError) {
+        let choiceID = try reader.readUUID()
+        let stepsInto = try reader.readBool()
+        self.init(choiceID: choiceID, stepsInto: stepsInto)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeUUID(choiceID)
+        writer.writeBool(stepsInto)
+    }
+}
+
 extension PaletteCommandAlias {
     init(from reader: inout WireReader) throws(WireError) {
         let command = try ShortcutCommand(from: &reader)
@@ -25634,7 +25890,20 @@ extension PaletteMatches {
         } else {
             pageFacts = nil
         }
-        self.init(origin: origin, text: text, narrowing: narrowing, allowsCompletion: allowsCompletion, pasteboard: pasteboard, remote: remote, pageFacts: pageFacts)
+        let themes: [PaletteTheme]?
+        if try reader.readPresence() {
+            let themesValueCount = try reader.readCount()
+            var themesValue: [PaletteTheme] = []
+            themesValue.reserveCapacity(themesValueCount)
+            for _ in 0..<themesValueCount {
+                let themesValueElement = try PaletteTheme(from: &reader)
+                themesValue.append(themesValueElement)
+            }
+            themes = themesValue
+        } else {
+            themes = nil
+        }
+        self.init(origin: origin, text: text, narrowing: narrowing, allowsCompletion: allowsCompletion, pasteboard: pasteboard, remote: remote, pageFacts: pageFacts, themes: themes)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -25657,6 +25926,15 @@ extension PaletteMatches {
         if let present0 = pageFacts {
             writer.writePresence(true)
             present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = themes {
+            writer.writePresence(true)
+            writer.writeCount(present0.count)
+            for element1 in present0 {
+                element1.encode(into: &writer)
+            }
         } else {
             writer.writePresence(false)
         }
@@ -26372,6 +26650,32 @@ extension PaletteTextAliases {
         for element0 in settings {
             element0.encode(into: &writer)
         }
+    }
+}
+
+extension PaletteTheme {
+    init(from reader: inout WireReader) throws(WireError) {
+        let id = try reader.readUUID()
+        let name = try reader.readString()
+        let detail = try reader.readString()
+        self.init(id: id, name: name, detail: detail)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeUUID(id)
+        writer.writeString(name)
+        writer.writeString(detail)
+    }
+}
+
+extension PaletteThemeMove {
+    init(from reader: inout WireReader) throws(WireError) {
+        let themeID = try reader.readUUID()
+        self.init(themeID: themeID)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeUUID(themeID)
     }
 }
 
@@ -27265,6 +27569,95 @@ extension PlatformActionRequested {
         }
         let action = try PlatformAction(from: &reader)
         self.init(windowID: windowID, action: action)
+    }
+}
+
+extension PopoverDress {
+    init(from reader: inout WireReader) throws(WireError) {
+        let backgroundColor: BrandColor?
+        if try reader.readPresence() {
+            let backgroundColorValue = try BrandColor(from: &reader)
+            backgroundColor = backgroundColorValue
+        } else {
+            backgroundColor = nil
+        }
+        let textColor: BrandColor?
+        if try reader.readPresence() {
+            let textColorValue = try BrandColor(from: &reader)
+            textColor = textColorValue
+        } else {
+            textColor = nil
+        }
+        let secondaryTextColor: BrandColor?
+        if try reader.readPresence() {
+            let secondaryTextColorValue = try BrandColor(from: &reader)
+            secondaryTextColor = secondaryTextColorValue
+        } else {
+            secondaryTextColor = nil
+        }
+        let accentColor: BrandColor?
+        if try reader.readPresence() {
+            let accentColorValue = try BrandColor(from: &reader)
+            accentColor = accentColorValue
+        } else {
+            accentColor = nil
+        }
+        let accentOpacity = try reader.readDouble()
+        let buttonColor: BrandColor?
+        if try reader.readPresence() {
+            let buttonColorValue = try BrandColor(from: &reader)
+            buttonColor = buttonColorValue
+        } else {
+            buttonColor = nil
+        }
+        let buttonOutlineColor: BrandColor?
+        if try reader.readPresence() {
+            let buttonOutlineColorValue = try BrandColor(from: &reader)
+            buttonOutlineColor = buttonOutlineColorValue
+        } else {
+            buttonOutlineColor = nil
+        }
+        self.init(backgroundColor: backgroundColor, textColor: textColor, secondaryTextColor: secondaryTextColor, accentColor: accentColor, accentOpacity: accentOpacity, buttonColor: buttonColor, buttonOutlineColor: buttonOutlineColor)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        if let present0 = backgroundColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = textColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = secondaryTextColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = accentColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        writer.writeDouble(accentOpacity)
+        if let present0 = buttonColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = buttonOutlineColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
     }
 }
 
@@ -32004,7 +32397,13 @@ extension SetFolderColor {
         let workspaceID = try reader.readUUID()
         let spaceID = try reader.readUUID()
         let folderID = try reader.readUUID()
-        let color = try BrandColor(from: &reader)
+        let color: BrandColor?
+        if try reader.readPresence() {
+            let colorValue = try BrandColor(from: &reader)
+            color = colorValue
+        } else {
+            color = nil
+        }
         self.init(workspaceID: workspaceID, spaceID: spaceID, folderID: folderID, color: color)
     }
 
@@ -32012,7 +32411,12 @@ extension SetFolderColor {
         writer.writeUUID(workspaceID)
         writer.writeUUID(spaceID)
         writer.writeUUID(folderID)
-        color.encode(into: &writer)
+        if let present0 = color {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
     }
 
     func encodeIntent(into writer: inout WireWriter) {
@@ -32421,6 +32825,37 @@ extension SetSpaceBranding {
     }
 }
 
+extension SetSpaceDarkBranding {
+    init(from reader: inout WireReader) throws(WireError) {
+        let workspaceID = try reader.readUUID()
+        let spaceID = try reader.readUUID()
+        let branding: SpaceBranding?
+        if try reader.readPresence() {
+            let brandingValue = try SpaceBranding(from: &reader)
+            branding = brandingValue
+        } else {
+            branding = nil
+        }
+        self.init(workspaceID: workspaceID, spaceID: spaceID, branding: branding)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        writer.writeUUID(workspaceID)
+        writer.writeUUID(spaceID)
+        if let present0 = branding {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+    }
+
+    func encodeIntent(into writer: inout WireWriter) {
+        writer.writeTag(338)
+        encode(into: &writer)
+    }
+}
+
 extension SetSpaceDownloadFolder {
     init(from reader: inout WireReader) throws(WireError) {
         let spaceID = try reader.readUUID()
@@ -32445,7 +32880,7 @@ extension SetSpaceDownloadFolder {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(338)
+        writer.writeTag(339)
         encode(into: &writer)
     }
 }
@@ -32461,7 +32896,7 @@ extension SetSpaceDownloads {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(339)
+        writer.writeTag(340)
         encode(into: &writer)
     }
 }
@@ -32485,7 +32920,7 @@ extension SetSpaceIdentity {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(340)
+        writer.writeTag(341)
         encode(into: &writer)
     }
 }
@@ -32507,7 +32942,7 @@ extension SetSpaceRecordRetention {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(341)
+        writer.writeTag(342)
         encode(into: &writer)
     }
 }
@@ -32551,7 +32986,7 @@ extension SetSpaceSearch {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(342)
+        writer.writeTag(343)
         encode(into: &writer)
     }
 }
@@ -32584,7 +33019,7 @@ extension SetSplitIcon {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(343)
+        writer.writeTag(344)
         encode(into: &writer)
     }
 }
@@ -32606,7 +33041,7 @@ extension SetTranslationRule {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(344)
+        writer.writeTag(345)
         encode(into: &writer)
     }
 }
@@ -33080,7 +33515,7 @@ extension SettleCloudOverwrite {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(345)
+        writer.writeTag(346)
         encode(into: &writer)
     }
 }
@@ -34394,7 +34829,7 @@ extension ShowAdjacentSpace {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(346)
+        writer.writeTag(347)
         encode(into: &writer)
     }
 }
@@ -34412,7 +34847,7 @@ extension ShowAdjacentTab {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(347)
+        writer.writeTag(348)
         encode(into: &writer)
     }
 }
@@ -34471,7 +34906,7 @@ extension ShowHistoryEntry {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(348)
+        writer.writeTag(349)
         encode(into: &writer)
     }
 }
@@ -34487,7 +34922,7 @@ extension ShowImportSpace {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(349)
+        writer.writeTag(350)
         encode(into: &writer)
     }
 }
@@ -34503,7 +34938,7 @@ extension ShowLeastRecentTab {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(350)
+        writer.writeTag(351)
         encode(into: &writer)
     }
 }
@@ -34519,7 +34954,7 @@ extension ShowMostRecentTab {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(351)
+        writer.writeTag(352)
         encode(into: &writer)
     }
 }
@@ -34589,7 +35024,7 @@ extension ShowSamplePeek {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(352)
+        writer.writeTag(353)
         encode(into: &writer)
     }
 }
@@ -34605,7 +35040,7 @@ extension ShowSetupPlace {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(353)
+        writer.writeTag(354)
         encode(into: &writer)
     }
 }
@@ -34623,7 +35058,7 @@ extension ShowSpace {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(354)
+        writer.writeTag(355)
         encode(into: &writer)
     }
 }
@@ -34649,7 +35084,7 @@ extension ShowStartPage {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(355)
+        writer.writeTag(356)
         encode(into: &writer)
     }
 }
@@ -34680,7 +35115,7 @@ extension ShowTab {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(356)
+        writer.writeTag(357)
         encode(into: &writer)
     }
 }
@@ -35191,6 +35626,41 @@ extension SidebarTabControls {
             answer.append(answerElement)
         }
         return answer
+    }
+}
+
+extension SidebarTextDress {
+    init(from reader: inout WireReader) throws(WireError) {
+        let color: BrandColor?
+        if try reader.readPresence() {
+            let colorValue = try BrandColor(from: &reader)
+            color = colorValue
+        } else {
+            color = nil
+        }
+        let secondaryColor: BrandColor?
+        if try reader.readPresence() {
+            let secondaryColorValue = try BrandColor(from: &reader)
+            secondaryColor = secondaryColorValue
+        } else {
+            secondaryColor = nil
+        }
+        self.init(color: color, secondaryColor: secondaryColor)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        if let present0 = color {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = secondaryColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
     }
 }
 
@@ -36917,7 +37387,14 @@ extension SpaceBranding {
         } else {
             colorGradients = nil
         }
-        self.init(colors: colors, bannerPattern: bannerPattern, bannerStrength: bannerStrength, readabilityFade: readabilityFade, keepsControlsReadable: keepsControlsReadable, themeMode: themeMode, gradientAngle: gradientAngle, textureStrength: textureStrength, iconStyle: iconStyle, symbolColor: symbolColor, crest: crest, renderingVersion: renderingVersion, folderColorIntensity: folderColorIntensity, textColorMode: textColorMode, hasCustomAppearance: hasCustomAppearance, gradientKind: gradientKind, symbolGradient: symbolGradient, colorGradients: colorGradients)
+        let dress: SpaceDress?
+        if try reader.readPresence() {
+            let dressValue = try SpaceDress(from: &reader)
+            dress = dressValue
+        } else {
+            dress = nil
+        }
+        self.init(colors: colors, bannerPattern: bannerPattern, bannerStrength: bannerStrength, readabilityFade: readabilityFade, keepsControlsReadable: keepsControlsReadable, themeMode: themeMode, gradientAngle: gradientAngle, textureStrength: textureStrength, iconStyle: iconStyle, symbolColor: symbolColor, crest: crest, renderingVersion: renderingVersion, folderColorIntensity: folderColorIntensity, textColorMode: textColorMode, hasCustomAppearance: hasCustomAppearance, gradientKind: gradientKind, symbolGradient: symbolGradient, colorGradients: colorGradients, dress: dress)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -36959,6 +37436,12 @@ extension SpaceBranding {
             writer.writePresence(false)
         }
         if let present0 = colorGradients {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = dress {
             writer.writePresence(true)
             present0.encode(into: &writer)
         } else {
@@ -37348,6 +37831,80 @@ extension SpaceDownloadPreferences {
     }
 }
 
+extension SpaceDress {
+    init(from reader: inout WireReader) throws(WireError) {
+        let text: SidebarTextDress?
+        if try reader.readPresence() {
+            let textValue = try SidebarTextDress(from: &reader)
+            text = textValue
+        } else {
+            text = nil
+        }
+        let folders: FolderDress?
+        if try reader.readPresence() {
+            let foldersValue = try FolderDress(from: &reader)
+            folders = foldersValue
+        } else {
+            folders = nil
+        }
+        let commandPalette: SpacePaletteLook?
+        if try reader.readPresence() {
+            let commandPaletteValue = try SpacePaletteLook(from: &reader)
+            commandPalette = commandPaletteValue
+        } else {
+            commandPalette = nil
+        }
+        let popovers: PopoverDress?
+        if try reader.readPresence() {
+            let popoversValue = try PopoverDress(from: &reader)
+            popovers = popoversValue
+        } else {
+            popovers = nil
+        }
+        let controls: ControlsDress?
+        if try reader.readPresence() {
+            let controlsValue = try ControlsDress(from: &reader)
+            controls = controlsValue
+        } else {
+            controls = nil
+        }
+        self.init(text: text, folders: folders, commandPalette: commandPalette, popovers: popovers, controls: controls)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        if let present0 = text {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = folders {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = commandPalette {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = popovers {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = controls {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+    }
+}
+
 extension SpaceGroupCrestMenu {
     init(from reader: inout WireReader) throws(WireError) {
         let workspaceID = try reader.readUUID()
@@ -37603,6 +38160,69 @@ extension SpacePaint {
     }
 }
 
+extension SpacePaletteLook {
+    init(from reader: inout WireReader) throws(WireError) {
+        let light = try SpacePaletteSurface(from: &reader)
+        let dark = try SpacePaletteSurface(from: &reader)
+        self.init(light: light, dark: dark)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        light.encode(into: &writer)
+        dark.encode(into: &writer)
+    }
+}
+
+extension SpacePaletteSurface {
+    init(from reader: inout WireReader) throws(WireError) {
+        let tint: BrandColor?
+        if try reader.readPresence() {
+            let tintValue = try BrandColor(from: &reader)
+            tint = tintValue
+        } else {
+            tint = nil
+        }
+        let opacity = try reader.readDouble()
+        let textColor: BrandColor?
+        if try reader.readPresence() {
+            let textColorValue = try BrandColor(from: &reader)
+            textColor = textColorValue
+        } else {
+            textColor = nil
+        }
+        let selectedTextColor: BrandColor?
+        if try reader.readPresence() {
+            let selectedTextColorValue = try BrandColor(from: &reader)
+            selectedTextColor = selectedTextColorValue
+        } else {
+            selectedTextColor = nil
+        }
+        self.init(tint: tint, opacity: opacity, textColor: textColor, selectedTextColor: selectedTextColor)
+    }
+
+    func encode(into writer: inout WireWriter) {
+        if let present0 = tint {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        writer.writeDouble(opacity)
+        if let present0 = textColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = selectedTextColor {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
+    }
+}
+
 extension SpacePickerCrestMenu {
     init(from reader: inout WireReader) throws(WireError) {
         let workspaceID = try reader.readUUID()
@@ -37738,10 +38358,18 @@ extension SpaceSettings {
         } else {
             protectionModifiedAt = nil
         }
+        let darkBranding: SpaceBranding?
+        if try reader.readPresence() {
+            let darkBrandingValue = try SpaceBranding(from: &reader)
+            darkBranding = darkBrandingValue
+        } else {
+            darkBranding = nil
+        }
         let look = try SpaceBranding(from: &reader)
         let paint = try SpacePaint(from: &reader)
         let requiresAuthentication = try reader.readBool()
-        self.init(name: name, symbol: symbol, accent: accent, branding: branding, browsingPreferences: browsingPreferences, credentialPreferences: credentialPreferences, accessPolicy: accessPolicy, isSavedTabsExpanded: isSavedTabsExpanded, savedTabsExpansionModifiedAt: savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt: credentialsEnabledModifiedAt, accessPolicyModifiedAt: accessPolicyModifiedAt, separatesPinnedTabs: separatesPinnedTabs, separatesPinnedTabsModifiedAt: separatesPinnedTabsModifiedAt, protectionModifiedAt: protectionModifiedAt, look: look, paint: paint, requiresAuthentication: requiresAuthentication)
+        let darkLook = try SpaceBranding(from: &reader)
+        self.init(name: name, symbol: symbol, accent: accent, branding: branding, browsingPreferences: browsingPreferences, credentialPreferences: credentialPreferences, accessPolicy: accessPolicy, isSavedTabsExpanded: isSavedTabsExpanded, savedTabsExpansionModifiedAt: savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt: credentialsEnabledModifiedAt, accessPolicyModifiedAt: accessPolicyModifiedAt, separatesPinnedTabs: separatesPinnedTabs, separatesPinnedTabsModifiedAt: separatesPinnedTabsModifiedAt, protectionModifiedAt: protectionModifiedAt, darkBranding: darkBranding, look: look, paint: paint, requiresAuthentication: requiresAuthentication, darkLook: darkLook)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -37789,9 +38417,16 @@ extension SpaceSettings {
         } else {
             writer.writePresence(false)
         }
+        if let present0 = darkBranding {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
+        } else {
+            writer.writePresence(false)
+        }
         look.encode(into: &writer)
         paint.encode(into: &writer)
         writer.writeBool(requiresAuthentication)
+        darkLook.encode(into: &writer)
     }
 }
 
@@ -37847,7 +38482,14 @@ extension SpaceSettings.Seed {
         } else {
             protectionModifiedAt = nil
         }
-        self.init(name: name, symbol: symbol, accent: accent, branding: branding, browsingPreferences: browsingPreferences, credentialPreferences: credentialPreferences, accessPolicy: accessPolicy, isSavedTabsExpanded: isSavedTabsExpanded, savedTabsExpansionModifiedAt: savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt: credentialsEnabledModifiedAt, accessPolicyModifiedAt: accessPolicyModifiedAt, separatesPinnedTabs: separatesPinnedTabs, separatesPinnedTabsModifiedAt: separatesPinnedTabsModifiedAt, protectionModifiedAt: protectionModifiedAt)
+        let darkBranding: SpaceBranding?
+        if try reader.readPresence() {
+            let darkBrandingValue = try SpaceBranding(from: &reader)
+            darkBranding = darkBrandingValue
+        } else {
+            darkBranding = nil
+        }
+        self.init(name: name, symbol: symbol, accent: accent, branding: branding, browsingPreferences: browsingPreferences, credentialPreferences: credentialPreferences, accessPolicy: accessPolicy, isSavedTabsExpanded: isSavedTabsExpanded, savedTabsExpansionModifiedAt: savedTabsExpansionModifiedAt, credentialsEnabledModifiedAt: credentialsEnabledModifiedAt, accessPolicyModifiedAt: accessPolicyModifiedAt, separatesPinnedTabs: separatesPinnedTabs, separatesPinnedTabsModifiedAt: separatesPinnedTabsModifiedAt, protectionModifiedAt: protectionModifiedAt, darkBranding: darkBranding)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -37892,6 +38534,12 @@ extension SpaceSettings.Seed {
         if let present0 = protectionModifiedAt {
             writer.writePresence(true)
             writer.writeDate(present0)
+        } else {
+            writer.writePresence(false)
+        }
+        if let present0 = darkBranding {
+            writer.writePresence(true)
+            present0.encode(into: &writer)
         } else {
             writer.writePresence(false)
         }
@@ -38776,7 +39424,7 @@ extension SplitTabs {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(357)
+        writer.writeTag(358)
         encode(into: &writer)
     }
 }
@@ -38821,7 +39469,7 @@ extension StageLink {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(358)
+        writer.writeTag(359)
         encode(into: &writer)
     }
 }
@@ -38951,7 +39599,7 @@ extension StartCloudSync {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(359)
+        writer.writeTag(360)
         encode(into: &writer)
     }
 }
@@ -38993,7 +39641,7 @@ extension StartSetup {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(360)
+        writer.writeTag(361)
         encode(into: &writer)
     }
 }
@@ -39011,7 +39659,7 @@ extension StepHistory {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(361)
+        writer.writeTag(362)
         encode(into: &writer)
     }
 }
@@ -39033,7 +39681,7 @@ extension StepSplitMember {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(362)
+        writer.writeTag(363)
         encode(into: &writer)
     }
 }
@@ -39049,7 +39697,7 @@ extension StopAgentTab {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(363)
+        writer.writeTag(364)
         encode(into: &writer)
     }
 }
@@ -39063,7 +39711,7 @@ extension StopAllAgents {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(364)
+        writer.writeTag(365)
         encode(into: &writer)
     }
 }
@@ -39424,7 +40072,7 @@ extension SwapSplitMembers {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(365)
+        writer.writeTag(366)
         encode(into: &writer)
     }
 }
@@ -39440,7 +40088,7 @@ extension SweepExpiredRecords {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(366)
+        writer.writeTag(367)
         encode(into: &writer)
     }
 }
@@ -40679,7 +41327,7 @@ extension TakeReleaseNotes {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(367)
+        writer.writeTag(368)
         encode(into: &writer)
     }
 }
@@ -40811,7 +41459,7 @@ extension TidyTabs {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(368)
+        writer.writeTag(369)
         encode(into: &writer)
     }
 }
@@ -40877,7 +41525,7 @@ extension TintSplit {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(369)
+        writer.writeTag(370)
         encode(into: &writer)
     }
 }
@@ -40917,7 +41565,7 @@ extension ToggleImportSource {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(370)
+        writer.writeTag(371)
         encode(into: &writer)
     }
 }
@@ -40948,7 +41596,7 @@ extension TogglePin {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(371)
+        writer.writeTag(372)
         encode(into: &writer)
     }
 }
@@ -41189,7 +41837,7 @@ extension UnassignShortcut {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(372)
+        writer.writeTag(373)
         encode(into: &writer)
     }
 }
@@ -41226,7 +41874,7 @@ extension UnblockElements {
     }
 
     func encodeIntent(into writer: inout WireWriter) {
-        writer.writeTag(373)
+        writer.writeTag(374)
         encode(into: &writer)
     }
 }
