@@ -8,7 +8,7 @@ set -euo pipefail
 # instead.
 
 repository_root="${0:A:h:h}"
-application_path="/Applications/Crest.app"
+application_path="/Applications/Arma.app"
 repository="$(/usr/bin/python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); from repository import REPOSITORY; print(REPOSITORY)' "$repository_root/Scripts/control-plane")"
 # Crest signs as the team project.yml builds with.
 team_id="$(sed -n 's/^    DEVELOPMENT_TEAM: //p' "$repository_root/project.yml")"
@@ -93,7 +93,7 @@ if [[ ! "$build_number" =~ '^[0-9]+([.][0-9]+)*$' ]]; then
 fi
 
 release_root="$(mktemp -d "${TMPDIR%/}/crest-local-release.XXXXXX")"
-built_application_path="$release_root/product/Crest.app"
+built_application_path="$release_root/product/Arma.app"
 previous_application_path="$release_root/Crest.previous.app"
 installation_staging_path="/Applications/.Crest-local-install-${$}.app"
 installation_complete=false
@@ -177,11 +177,11 @@ python3 Scripts/resolve-release-entitlements.py \
   --signing-identity "$signing_identity_hash" \
   --output "$product_entitlements"
 entitlement() { /usr/libexec/PlistBuddy -c "Print :$1" "$product_entitlements"; }
-[[ "$(entitlement com.apple.application-identifier)" == "$team_id.com.pauldavis.crest" ]]
+[[ "$(entitlement com.apple.application-identifier)" == "$team_id.com.senpaimedia.arma" ]]
 [[ "$(entitlement com.apple.developer.aps-environment)" == "production" ]]
 [[ "$(entitlement com.apple.developer.icloud-container-environment)" == "Production" ]]
-[[ "$(entitlement com.apple.developer.icloud-container-identifiers:0)" == "iCloud.com.pauldavis.crest" ]]
-[[ "$(entitlement keychain-access-groups:0)" == "$team_id.com.pauldavis.crest" ]]
+[[ "$(entitlement com.apple.developer.icloud-container-identifiers:0)" == "iCloud.com.senpaimedia.arma" ]]
+[[ "$(entitlement keychain-access-groups:0)" == "$team_id.com.senpaimedia.arma" ]]
 if entitlement com.apple.security.app-sandbox >/dev/null 2>&1; then
   print -u2 "The product entitlements must not enable the app sandbox; it would strand installed data."
   exit 1
@@ -229,7 +229,7 @@ CREST_DEFAULT_UPDATE_CHANNEL=development python3 Scripts/control-plane/package-c
 
 codesign --verify --deep --strict --verbose=2 "$built_application_path"
 [[ "$(defaults read "$built_application_path/Contents/Info" CFBundleIdentifier)" \
-  == "com.pauldavis.crest" ]]
+  == "com.senpaimedia.arma" ]]
 [[ "$(defaults read "$built_application_path/Contents/Info" CFBundleVersion)" == "$build_number" ]]
 
 # Match only the installed app's own main executable, whatever it is named:

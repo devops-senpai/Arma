@@ -63,7 +63,7 @@ export class MenuPanel {
         return `crest-menu-panel-${this.key}`;
     }
 
-    /** The native menu's compositor fade, approximated with Crest's content reveal timing. */
+    /** The native menu's compositor fade, approximated with Arma's content reveal timing. */
     public readonly presence: PresenceOptions = { pose: { opacity: 0 }, timing: motion.contentReveal };
 
     // #endregion

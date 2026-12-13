@@ -9,7 +9,7 @@ import { QuitPreparation } from "./QuitPreparation";
  * Quitting Crest from a window, as the Mac's `BrowserMacQuit` quits for the
  * person, from the application menu's Quit Crest or by closing the last
  * browser window, which quits Crest on Windows; a closing window holds its
- * close while it asks: "Quit Crest?" first where the person
+ * close while it asks: "Quit Arma?" first where the person
  * chose to be asked (Ask before quitting), then the core prepares the quit,
  * whose pages and downloads in progress may ask too. Once the core allows
  * it, every window closes and remembers itself for the next launch; else
@@ -92,7 +92,7 @@ export class Quitting {
         try {
             if (await this.ask()) {
                 const reply = await shell.quit();
-                if (reply.status !== CoreStatus.ok) throw new CoreFailure(reply.status, "Quitting Crest");
+                if (reply.status !== CoreStatus.ok) throw new CoreFailure(reply.status, "Quitting Arma");
                 quitSent = true;
             }
         } finally {
