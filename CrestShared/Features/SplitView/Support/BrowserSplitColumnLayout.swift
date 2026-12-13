@@ -156,12 +156,15 @@ enum BrowserSplitColumnLayout {
 
     /// The baseline a divider actually draws at this width, after flooring.
     static func renderedFractions(
-        containerWidth: CGFloat, fractions: [Double], gap: CGFloat
+        containerWidth: CGFloat, fractions: [Double], gap: CGFloat,
+        minimum: CGFloat = BrowserSplitLayoutMetrics.minimumCardWidth
     ) -> [Double]? {
         let available = availableWidth(containerWidth: containerWidth, columnCount: fractions.count, gap: gap)
-        guard fractions.count > 1, available > BrowserSplitLayoutMetrics.minimumCardWidth * CGFloat(fractions.count)
+        guard fractions.count > 1, available > minimum * CGFloat(fractions.count)
         else { return nil }
-        return widths(containerWidth: containerWidth, fractions: fractions, gap: gap).map { Double($0 / available) }
+        return widths(containerWidth: containerWidth, fractions: fractions, gap: gap, minimum: minimum).map {
+            Double($0 / available)
+        }
     }
 
     /// The fractions a divider drag lands on.
