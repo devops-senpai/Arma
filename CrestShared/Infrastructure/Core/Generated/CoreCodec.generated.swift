@@ -7,7 +7,7 @@ import Foundation
 enum CoreCodec {
     /// SHA-256 of the canonical contract schema. The core refuses any other.
     static let fingerprint: [UInt8] = [
-        0x9e, 0xfd, 0x56, 0xb5, 0x40, 0x27, 0x93, 0xdf, 0xd1, 0x24, 0xfb, 0x51, 0xe4, 0x55, 0x5d, 0x07, 0x99, 0xb2, 0x61, 0x29, 0xf7, 0x65, 0x71, 0xf3, 0xe4, 0x2a, 0xfe, 0x36, 0x97, 0x84, 0x40, 0xb7
+        0x2f, 0x3d, 0xcb, 0x72, 0xca, 0x31, 0xc7, 0x6f, 0x1c, 0x11, 0x1c, 0xc1, 0xd8, 0xce, 0x5b, 0xe2, 0xdc, 0x8a, 0x9c, 0xd2, 0x6b, 0x9f, 0xb8, 0x6b, 0x00, 0xeb, 0x7e, 0x49, 0x9b, 0x63, 0x4d, 0xa3
     ]
     /// SHA-256 of the engine contract alone, which an engine binding registers with.
     static let engineFingerprint: [UInt8] = [
@@ -10819,7 +10819,8 @@ extension CredentialPreferences {
         let authentication = try CredentialAuthentication(from: &reader)
         let savePromptSeconds = try reader.readInt()
         let suggestsInPrivateWindows = try reader.readBool()
-        self.init(isEnabled: isEnabled, syncsCrestPasswordsWithICloud: syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords: alsoOffersSaveToSystemPasswords, neverSavedSites: neverSavedSites, authentication: authentication, savePromptSeconds: savePromptSeconds, suggestsInPrivateWindows: suggestsInPrivateWindows)
+        let allowsCommandLine = try reader.readBool()
+        self.init(isEnabled: isEnabled, syncsCrestPasswordsWithICloud: syncsCrestPasswordsWithICloud, alsoOffersSaveToSystemPasswords: alsoOffersSaveToSystemPasswords, neverSavedSites: neverSavedSites, authentication: authentication, savePromptSeconds: savePromptSeconds, suggestsInPrivateWindows: suggestsInPrivateWindows, allowsCommandLine: allowsCommandLine)
     }
 
     func encode(into writer: inout WireWriter) {
@@ -10833,6 +10834,7 @@ extension CredentialPreferences {
         authentication.encode(into: &writer)
         writer.writeInt(savePromptSeconds)
         writer.writeBool(suggestsInPrivateWindows)
+        writer.writeBool(allowsCommandLine)
     }
 }
 
