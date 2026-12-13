@@ -6,9 +6,9 @@ import { WireReader, WireWriter } from "./wire";
 import { type PluralForms, TextFormat } from "./TextFormat";
 
 /** SHA-256 of the canonical contract schema, which the core refuses any other than. */
-export const fingerprint = Uint8Array.of(0x53, 0xe7, 0xd2, 0x00, 0xc3, 0xb4, 0xda, 0xa2, 0xff, 0xc0, 0x4f, 0x5a, 0xe9, 0xce, 0xaa, 0xff, 0x81, 0xdd, 0xaf, 0xfa, 0xc8, 0xba, 0xd6, 0x31, 0xdc, 0xe4, 0x9e, 0xaf, 0x4e, 0xf1, 0x4f, 0x24);
+export const fingerprint = Uint8Array.of(0x13, 0x0c, 0x57, 0x16, 0x7b, 0x0f, 0x2e, 0x97, 0x6d, 0xef, 0x1b, 0x4f, 0x6e, 0x17, 0x6f, 0x91, 0x70, 0x25, 0x61, 0x48, 0xf1, 0xad, 0x37, 0x39, 0x09, 0xab, 0x1c, 0xd3, 0xfb, 0x7a, 0xac, 0xc0);
 /** SHA-256 of the engine contract alone, which an engine binding registers with. */
-export const engineFingerprint = Uint8Array.of(0xea, 0x3e, 0xd0, 0xd9, 0x77, 0x59, 0x8d, 0x98, 0x86, 0x78, 0x71, 0xe1, 0x27, 0xfc, 0x1f, 0x9a, 0x36, 0x48, 0x11, 0xa2, 0x8c, 0xc9, 0x69, 0x8d, 0xd1, 0xa8, 0x6f, 0xea, 0x11, 0x94, 0xc9, 0xba);
+export const engineFingerprint = Uint8Array.of(0xb9, 0xb8, 0xad, 0x88, 0x91, 0x6e, 0x17, 0x93, 0xbe, 0x2b, 0x96, 0x9d, 0xba, 0x6c, 0x8d, 0xc7, 0xdd, 0xe1, 0x22, 0x53, 0xba, 0xf3, 0x5c, 0x43, 0x69, 0x06, 0x70, 0x21, 0x1b, 0xa0, 0xb9, 0x43);
 
 // Enums
 
@@ -97,6 +97,7 @@ export enum EngineDownloadWarning {
 export enum EngineMark {
     StackedTile = 0,
     Globe = 1,
+    Gears = 2,
 }
 
 export enum ExtensionChange {
@@ -5129,10 +5130,12 @@ export interface EngineKind {
 
 const EngineKind_Chromium: EngineKind = Object.freeze({ tag: 0, name: "chromium", title: "Chromium", mark: EngineMark.Globe, pageDescription: "Runs in Chromium" });
 const EngineKind_WebKit: EngineKind = Object.freeze({ tag: 1, name: "webkit", title: "WebKit", mark: EngineMark.StackedTile, pageDescription: "Runs in WebKit" });
+const EngineKind_Servo: EngineKind = Object.freeze({ tag: 2, name: "servo", title: "Servo", mark: EngineMark.Gears, pageDescription: "Runs in Servo" });
 export const EngineKind = Object.freeze({
     chromium: EngineKind_Chromium,
     webKit: EngineKind_WebKit,
-    all: [EngineKind_Chromium, EngineKind_WebKit] as readonly EngineKind[],
+    servo: EngineKind_Servo,
+    all: [EngineKind_Chromium, EngineKind_WebKit, EngineKind_Servo] as readonly EngineKind[],
     named(name: string | null | undefined): EngineKind | undefined {
         return EngineKind.all.find(member => member.name === name);
     },
@@ -59206,7 +59209,7 @@ export function writeEngineDownloadWarning(writer: WireWriter, value: EngineDown
 }
 
 export function readEngineMark(reader: WireReader): EngineMark {
-    return reader.readEnum(2) as EngineMark;
+    return reader.readEnum(3) as EngineMark;
 }
 export function writeEngineMark(writer: WireWriter, value: EngineMark): void {
     writer.writeEnum(value);
