@@ -539,11 +539,18 @@ void EngineBrowsers::Use(KeptBrowser& kept) {
 // popup, joins the window the person is using as a tab. Either keeps its tabs,
 // and neither holds the other pages of the window it shows in, which its
 // extension could otherwise close with its window.
+//
+// A Browser of a browser context DevTools automation browses in, which is
+// lent to a Space's profile, keeps its tabs the same way: they show in that
+// Space, but their store is the context's, so they never join the Space's own
+// Browser.
 bool EngineBrowsers::Place(Browser* browser) {
   const bool requested = own_window_profile_ == browser->GetProfile();
   own_window_profile_ = nullptr;
-  const bool own_window = requested && browser->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL;
   const EngineProfiles& profiles = binding_->Profiles();
+  const bool lent = profiles.IsLent(browser->GetProfile());
+  const bool own_window = requested && !lent && browser->GetType() == BrowserWindowInterface::Type::TYPE_NORMAL;
+  const bool keeps = requested || lent;
   const std::string profile_id = profiles.IdFor(browser->GetProfile());
   if (profile_id.empty() || profiles.IsDeleting(profile_id)) {
     return false;
@@ -552,12 +559,12 @@ bool EngineBrowsers::Place(Browser* browser) {
   if (!placement) {
     return false;
   }
-  const bool holds_window_pages = !requested && !WindowBrowser(profile_id, placement->window);
+  const bool holds_window_pages = !keeps && !WindowBrowser(profile_id, placement->window);
   const bool opens_window = own_window && !browser->GetProfile()->IsOffTheRecord();
   kept_.push_back(std::make_unique<KeptBrowser>(
       *this, browser, profile_id, placement->window, holds_window_pages,
       EngineWindow{.space = placement->space, .own = opens_window ? placement->window : std::string()},
-      /*keeps=*/requested));
+      /*keeps=*/keeps));
   return true;
 }
 
