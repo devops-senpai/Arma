@@ -6,6 +6,34 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.12.156</title>
+            <pubDate>Sun, 13 Dec 2026 17:41:30 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1200156</sparkle:version>
+            <sparkle:shortVersionString>0.12.156</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. A native, smoother sidebar, and many Space manager fixes from Crest.
+
+### Improved
+- The sidebar's tabs scroll, open, close and fold away in folders smoothly at your display's full frame rate, tabs slide aside as you drag one through the list, and the selection glides to the tab you pick.
+- When the selected tab scrolls out of view, it waits at the edge of the sidebar with its icon and an arrow; click it to bring the tab back.
+- The sidebar highlight glides to, from and between pinned tabs and blends into each pin's color.
+- The address bar keeps showing the current page until the next one loads.
+- The command palette responds faster as you type in a Space with many tabs.
+- Ads a page adds while it loads are hidden right away.
+
+### Fixed
+- Tab menu actions, Show History and Collapse All Folders in the Space manager act on that card's own Space, and clicking there no longer switches the window underneath.
+- Minimize and Close work while the Space manager is open.
+- Buttons along the top of the window take clicks instead of moving the window.
+- Quitting during a download no longer asks twice or leaves Arma open with blank pages.
+- Searching saved passwords in Settings filters the list again.
+- Opening Arma on a device you haven't used for a while no longer closes tabs on your other devices.
+- Filling a saved login checks that the page still shows the form you chose it for, and going past a certificate warning trusts only that site.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.12.156/Arma-0.12.156.dmg" length="336334822" type="application/octet-stream" sparkle:edSignature="bsqpI7T5KziDpBEI7AlD63SmBGQxGpb4PPub5LVelF3+WYwYJ9T4p9oH1mmOGqMo/TXaKRAZyhdrnOpBxsi1AQ=="/>
+        </item>
+        <item>
             <title>0.12.139</title>
             <pubDate>Fri, 11 Dec 2026 20:47:14 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1667,6 +1695,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Ahn+kQaKWQGzgn4O56r7AB0d3SBWMyjiSSApADmAQYUJSu4dRcVbzGEZkUaECekEz4/hMKooRogQYDrl4OAcCA==
-length: 127949
+edSignature: wIU37b0cienHkq/nwVXmUEPNaT11CI7rTngAux31OjnDwLtHPnkI/co1XYLehUrKLqMskQErwJqJ/N9hD3FqAA==
+length: 130176
 -->
