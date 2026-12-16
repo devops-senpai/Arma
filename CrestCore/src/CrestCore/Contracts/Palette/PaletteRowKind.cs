@@ -64,9 +64,13 @@ public sealed class PaletteRowKind {
         PaletteActivation.OpensExternalApplication, symbol: "arrow.up.forward.app", action: null, label: "External App",
         isPrimary: true, forgetsFromHistory: false, destination: (_, _) => null);
 
+    public static readonly PaletteRowKind Theme = new(name: "theme", PaletteActivation.AppliesTheme,
+        symbol: "paintpalette", action: "Apply Theme", label: "Theme", isPrimary: false, forgetsFromHistory: false,
+        destination: (_, _) => null);
+
     public static IReadOnlyList<PaletteRowKind> All { get; } =
         [OpenAddress, Search, SearchSuggestion, Tab, PinnedTab, SavedTab, Folder, Command, History, Space, ArchivedTab,
-            SettingsPage, Calculation, PasteAndGo, Scope, OpenExternalApplication];
+            SettingsPage, Calculation, PasteAndGo, Scope, OpenExternalApplication, Theme, Choice, ChoiceStep];
 
     #endregion
 
