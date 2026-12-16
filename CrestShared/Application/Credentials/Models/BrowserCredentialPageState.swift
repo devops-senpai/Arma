@@ -569,7 +569,10 @@ extension BrowserCredentialPageState: CredentialCapturePerformer {
     }
 
     func offerSave(_ observation: BrowserCredentialObservation<FillTarget>) {
-        guard let candidate = pendingSaveCandidate, offersPrompts(at: observation.now) else { return }
+        // Closing a prompt keeps the fill popup away for a moment, not the
+        // offer to save: a login sent in that moment is still the person's to
+        // keep, and a candidate dropped here never comes back.
+        guard let candidate = pendingSaveCandidate, !isPaused else { return }
         pendingSaveCandidate = nil
         saveCandidate = candidate
     }
