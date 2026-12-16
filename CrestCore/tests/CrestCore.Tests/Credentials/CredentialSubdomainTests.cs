@@ -34,5 +34,7 @@ public sealed class CredentialSubdomainTests {
         Assert.True(app.Query(new CredentialSubdomainReach(new("https", "example.com", 443))).IsAllowed);
         Assert.IsType<SubdomainsOfPublicSuffix>(
             Assert.Throws<Rejected>(() => app.Query(new CredentialSubdomainReach(new("https", "github.io", 443)))).Rejection);
+        Assert.IsType<SubdomainsOfAddress>(
+            Assert.Throws<Rejected>(() => app.Query(new CredentialSubdomainReach(new("https", "127.0.0.1", 8765)))).Rejection);
     }
 }

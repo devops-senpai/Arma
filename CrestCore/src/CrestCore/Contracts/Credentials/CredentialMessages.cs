@@ -104,6 +104,18 @@ public sealed record SubdomainsOfPublicSuffix(string Host) : Rejection {
     #endregion
 }
 
+/// A saved password would reach the subdomains of `Host`, an IP address,
+/// which has none.
+public sealed record SubdomainsOfAddress(string Host) : Rejection {
+    #region Variables
+
+    /// What the editor tells the person.
+    [Localized]
+    public string Message => "An address like this has no subdomains to include.";
+
+    #endregion
+}
+
 /// A record an account match needs has no username.
 public sealed record InvalidCredentialRecord() : Rejection;
 
