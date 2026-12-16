@@ -456,6 +456,8 @@ extension BrowserStore {
         for url: URL,
         in spaceID: UUID,
         displayName: String? = nil,
+        includesSubdomains: Bool = false,
+        notes: String = "",
         replacing existing: CredentialDescriptor? = nil,
         isSynchronizable: Bool? = nil,
         now: Date = Date()
@@ -474,7 +476,7 @@ extension BrowserStore {
 
         // A group keeps new passwords in its primary, and each one where it is.
         let vaultID = try credentialVaultID(of: spaceID, keeping: existing)
-        let descriptor: CredentialDescriptor
+        var descriptor: CredentialDescriptor
         if var existing {
             // A login saved on the site above, reaching this page, is updated where it is.
             guard existing.origins.contains(origin) || existing.includesSubdomains && reaches(existing, origin) else {
@@ -496,10 +498,20 @@ extension BrowserStore {
                 isSynchronizable: resolvedSynchronization
             )
         }
+        // Asked before anything is written, so a site whose subdomains aren't
+        // its own, such as github.io, refuses the login rather than saving it
+        // without them.
+        if includesSubdomains {
+            descriptor.includesSubdomains = try subdomainReach(true, for: descriptor)
+        }
         try await credentialVault.save(
             BrowserCredential(descriptor: descriptor, password: password),
             in: vaultID
         )
+        if !notes.isEmpty {
+            try await credentialVault.saveExtras(
+                BrowserCredentialExtras(notes: notes, codeLink: nil), for: descriptor, in: vaultID)
+        }
         return descriptor
     }
 
