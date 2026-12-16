@@ -105,7 +105,7 @@ export class PasswordFilesModel {
                 WindowNotices.shared.post({ message: "Passwords exported", symbol: "checkmark.circle.fill" });
             }
         } catch {
-            this.report(request, "Crest couldn’t export those passwords.");
+            this.report(request, "Arma couldn’t export those passwords.");
         } finally {
             this.exporting = false;
             this.finish(request);
@@ -122,7 +122,7 @@ export class PasswordFilesModel {
             if (preview.error) WindowNotices.shared.postFailure(preview.error);
             if (preview.id) this.review = new PasswordImportModel(preview.id, preview);
         } catch {
-            this.report(request, "Crest couldn’t read that password file.");
+            this.report(request, "Arma couldn’t read that password file.");
         } finally {
             this.finish(request);
         }
@@ -137,7 +137,7 @@ export class PasswordFilesModel {
         try {
             await shell.comparePasswordImport(review.id, row, request.signal);
         } catch {
-            this.report(request, "Crest couldn’t show these passwords.");
+            this.report(request, "Arma couldn’t show these passwords.");
         } finally {
             this.finish(request);
         }
@@ -170,7 +170,7 @@ export class PasswordFilesModel {
                 symbol: "checkmark.circle.fill",
             });
         } catch {
-            this.report(request, "Crest couldn’t import these passwords.");
+            this.report(request, "Arma couldn’t import these passwords.");
             if (!request.signal.aborted) this.stop();
         } finally {
             this.finish(request);

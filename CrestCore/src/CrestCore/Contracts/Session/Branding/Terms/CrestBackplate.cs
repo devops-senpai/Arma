@@ -12,7 +12,7 @@ public sealed class CrestBackplate {
     /// Each platform draws each shape's outline, so its renderer switches over the kind.
     public enum Kinds {
         None, Circle, Shield, FrenchShield, Diamond, Seal, Hexagon, Octagon, RoundedSquare, Oval, Banner, Badge, SoftShield,
-        SoftHexagon, Ribbon
+        SoftHexagon, Ribbon, Flag
     }
 
     #endregion
@@ -94,10 +94,15 @@ public sealed class CrestBackplate {
         drawnSince: CrestVocabulary.Simple,
         unitPath: "M0.14 0.16Q0.14 0.06 0.24 0.06L0.76 0.06Q0.86 0.06 0.86 0.16L0.86 0.84Q0.86 0.94 0.7726 0.8914L0.5874 0.7886Q0.5 0.74 0.4126 0.7886L0.2274 0.8914Q0.14 0.94 0.14 0.84Z");
 
+    /// The guidon of Arma's logo: a swallowtailed banner hung from its top edge,
+    /// its foot cut into two tails. Its stored name stays "flag".
+    public static readonly CrestBackplate Flag = new(kind: Kinds.Flag, name: "flag", title: "Guidon",
+        drawnSince: CrestVocabulary.Studio, unitPath: "M0.11 0.02L0.89 0.02L0.89 0.98L0.5 0.755L0.11 0.98Z");
+
     /// Every backplate shape, in wire tag order.
     public static IReadOnlyList<CrestBackplate> All { get; } =
         [None, Circle, Shield, FrenchShield, Diamond, Seal, Hexagon, Octagon, RoundedSquare, Oval, Banner, Badge, SoftShield, SoftHexagon,
-            Ribbon];
+            Ribbon, Flag];
 
     /// The shapes More Customization offers, in the order its gallery shows them, as the Mac's `CrestBackplate.offered`.
     internal static IReadOnlyList<CrestBackplate> Offered { get; } = [Shield, FrenchShield, Circle, Seal, Hexagon, Octagon, Diamond, Banner];
