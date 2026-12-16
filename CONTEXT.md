@@ -23,15 +23,16 @@ whose engines are interchangeable behind one adapter boundary.
 | `CrestAgents/` | The agent link protocol and tool definitions shared by the Mac app and its helper ([CONTEXT](CrestAgents/CONTEXT.md)) |
 | `CrestAgentHelper/` | `crest-browser`, the MCP helper agents run to reach Crest ([CONTEXT](CrestAgentHelper/CONTEXT.md)) |
 | `CrestShareExtension/` | The iPhone and iPad share-sheet entry that hands links to Crest ([CONTEXT](CrestShareExtension/CONTEXT.md)) |
-| `Brand/` | Arma's source artwork: the logo (`Arma.svg`, `Arma.png`), the app icon banner SVGs in `AppIcons/` that `Scripts/fork/generate-arma-icons.py` reads, the JellyFish theme's drawing (`JellyFish.svg`), the README's screenshots and collage in `Readme/`, and the installer window's background and its generator in `Installer/` |
+| `Brand/` | Arma's source artwork: the logo (`Arma.svg`, `Arma.png`), the app icon banner SVGs in `AppIcons/` that `.config/mise/tasks/fork/generate-arma-icons.py` reads, the JellyFish theme's drawing (`JellyFish.svg`), the README's screenshots and collage in `Readme/`, and the installer window's background and its generator in `Installer/` |
 | `CrestDockTilePlugin/` | The macOS Dock tile plug-in that draws the chosen icon palette ([CONTEXT](CrestDockTilePlugin/CONTEXT.md)) |
 | `CrestTests/` | macOS Swift tests for durable contracts, with support harnesses and fixtures ([CONTEXT](CrestTests/CONTEXT.md)) |
 | `CrestMobileTests/` | iOS Swift tests for mobile-only adapter behavior ([CONTEXT](CrestMobileTests/CONTEXT.md)) |
 | `CrestTestFixtures/` | Web pages and a counting local server for validation runs ([CONTEXT](CrestTestFixtures/CONTEXT.md)) |
 | `Config/` | Version, architecture exception register, dependency register, export options, debugger settings ([CONTEXT](Config/CONTEXT.md)) |
-| `Scripts/` | Bootstrap, checks, validation, versioning, release and control-plane tooling ([CONTEXT](Scripts/CONTEXT.md)) |
+| `.config/mise/` | The pinned toolchain and every task: checks, generation, versioning, the core and Chromium build and publish tooling, their tests, and Arma's own fork flow under `tasks/fork/` ([CONTEXT](.config/mise/CONTEXT.md)) |
 | `Documentation/` | Architecture and contributor references ([CONTEXT](Documentation/CONTEXT.md), [index](Documentation/README.md)) |
 | `HelpCenter/` | Crest Help, the Docusaurus user guides ([CONTEXT](HelpCenter/CONTEXT.md)) |
+| `.agents/skills/` | Agent skills: the contribution skill for changing Arma, and six for using it (setup, basics, the `arma` command, themes, acting inside pages, power-user recipes; [index](.agents/skills/README.md)); `.claude/skills/` and `.kiro/skills/` link to them for agents that read only their own folder |
 | `ThirdParty/` | Retained license notices for redistributed dependencies ([CONTEXT](ThirdParty/CONTEXT.md)) |
 | `ci_scripts/` | Xcode Cloud archive guard hooks ([CONTEXT](ci_scripts/CONTEXT.md)) |
 
