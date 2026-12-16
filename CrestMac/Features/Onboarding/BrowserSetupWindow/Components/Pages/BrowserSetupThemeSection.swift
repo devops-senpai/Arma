@@ -10,12 +10,16 @@ struct BrowserSetupThemeSection: View {
 
     let flow: BrowserOnboardingFlow
 
+    /// A column wide enough for a theme's name, "Catppuccin Macchiato" the
+    /// longest, on two lines: the palette's column hyphenated it.
+    private static let column: CGFloat = 84
+
     // MARK: - Actions - Drawing
 
     var body: some View {
         Section("Theme") {
             LazyVGrid(
-                columns: [GridItem(.adaptive(minimum: BrowserSpacePalettePickerMetrics.column), spacing: 6)],
+                columns: [GridItem(.adaptive(minimum: Self.column), spacing: 6)],
                 spacing: 6
             ) {
                 ForEach(BrowserBundledTheme.all) { offered in

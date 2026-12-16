@@ -125,9 +125,14 @@ struct BrowserSpaceIconPicker: View {
     /// theme. A crest's menu renames it or drops it from the theme; the
     /// name is asked for in place.
     @ViewBuilder private var themeCrests: some View {
-        if let themeChoice, themeChoice.chosenID != nil {
+        if let themeChoice, let worn = themeChoice.options.first(where: { $0.id == themeChoice.chosenID }),
+            worn.id != nil
+        {
             VStack(alignment: .leading, spacing: CrestSpacing.small) {
-                Text("Theme")
+                // Headed by the theme's name, as Simple and Heraldic are by
+                // theirs: a second "Theme" under the Theme picker read as the
+                // same thing twice.
+                Text(worn.name)
                     .crestCapsLabel()
                     .accessibilityAddTraits(.isHeader)
                 LazyVGrid(
