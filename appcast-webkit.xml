@@ -6,6 +6,45 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.12.157</title>
+            <pubDate>Thu, 17 Dec 2026 13:19:01 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1200157</sparkle:version>
+            <sparkle:shortVersionString>0.12.157</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview. Heraldic and Modern are back as themes, Arc Sky is light again, pausing password prompts lives in the prompts, and Crest's latest sidebar, sync and Peek fixes.
+
+### New
+- The Heraldic and Modern looks are back as themes, offered in setup and under Settings › Themes: claret and gold banners under a layered crest, and slate in one quiet gradient.
+- Add Password in a Space's Passwords settings keeps Include Subdomains and notes with the new password.
+- The sidebar has a button that shows all your Spaces, in the bottom corner across from the Library button.
+- Right-click a tab in Archive to restore all the tabs that the same sync closed in that Space.
+- Turn off Animate the highlight when switching tabs in Appearance settings to have the sidebar's highlight move at once.
+
+### Improved
+- Pausing Arma's password prompts on a tab now sits in the prompts themselves: a pause button beside Close at the foot of the fill popups, and the Save Password prompt's menu.
+- The sidebar shows more of each tab title until you hover over the tab to reveal its controls, and keeps the selected tab in view with Next Tab and Previous Tab.
+- Arma writes much less to disk while pages change their title or address, when syncing to iCloud, and saves your tabs and history as your Mac goes to sleep.
+- Typing in the command palette is faster in Spaces with many archived tabs, and open tabs with the exact title you typed come first.
+- On a Space's Appearance page, the crests a theme keeps are headed by the theme's name.
+
+### Fixed
+- Arc Sky no longer turns dark with the system: it is one light look with teal control text, as it was made. Arc Blush, the Catppuccin themes, JellyFish and Textured color their folders a little.
+- Shuffle on a Space's Appearance page draws a new crest and leaves the Space's theme alone.
+- Password, one-time code, address and card suggestions have a Close button and no longer come back when you switch apps, and signing in right after closing them still offers to save the password.
+- Choosing a saved login fills both fields when the username and password are in separate web components within the same form.
+- Chromium pages ask before opening another app and respect the choices you saved for each site, and the address bar asks before opening a typed app link in its registered app.
+- Unloading a tab closes its Peek and asks first if you've typed something there; a Peek no longer goes blank when you open another window, and uses the size you choose.
+- Tabs archived by another device reopen if your Space's setting to keep them arrives later, restored tabs stay open when the same Archive entry syncs again, and a reopened tab keeps your custom name.
+- Resizing the sidebar no longer leaves pages blurry, swiping between Spaces works when the swipe starts slowly, and tab titles stay in place as the highlight moves.
+- Long feeds are less likely to pause while Arma checks for Reader, and pages with thousands of empty ad slots stay responsive.
+- Closing the focused tab in Split View keeps the remaining tab on screen, and Select All Tabs stays within the sidebar section you started from.
+- The address bar keeps www. in addresses you type or paste.
+- arma theme show answers for a theme whose picture is large.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.12.157/Arma-0.12.157.dmg" length="336330651" type="application/octet-stream" sparkle:edSignature="El+xQa689/94S69SM9A6twX5dyQK372KoXk3j6qEEuAzm0WL/E4yl6QoX30eob0uIe9eEQDu5b2zkeIxr5hGDw=="/>
+        </item>
+        <item>
             <title>0.12.156</title>
             <pubDate>Sun, 13 Dec 2026 17:41:52 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1695,6 +1734,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 52KtQXMtoOJLqQ1zwce7LEeZfQehlHEsZAEHCFwf3kdAgTHW0F+ch5TIhd9Urqe00kfQz5WoJtgC2JgIrfr0Dw==
-length: 130176
+edSignature: CsYu5IUkfT48BPtQ4Xi3PfWLsomenP2iBOR+RC+K6zE+Smcu46Xz/nELWPyDb8L+9iC/9oZgw9qyHpYGfMTDCQ==
+length: 134198
 -->
