@@ -114,12 +114,7 @@ struct BrowserCredentialSavePromptContent: View {
                         .accessibilityIdentifier("crest-password-save-never")
                     if let pause {
                         Menu("Pause Passwords on This Tab", systemImage: "pause.circle") {
-                            Group {
-                                ForEach(BrowserCredentialPauseLength.all) { length in
-                                    Button(length.title, systemImage: length.systemImage) { pause(length) }
-                                }
-                            }
-                            .crestMenuActionLabelStyle()
+                            BrowserCredentialPauseMenuItems(pause: pause)
                         }
                         .accessibilityIdentifier("crest-password-save-pause")
                     }

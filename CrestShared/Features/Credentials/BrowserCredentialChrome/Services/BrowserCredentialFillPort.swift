@@ -70,9 +70,9 @@ struct BrowserCredentialFillPort {
     /// Opens Settings at the Space's passwords, where the shell can.
     var openPasswords: (() -> Void)? = nil
 
-    /// What the person closing the prompt does: it goes, the prompts stay
-    /// away a moment and the page offers to pause them. A shell that can't
-    /// pause leaves it nil, and closing dismisses.
+    /// What the person closing the prompt does: it goes and the prompts stay
+    /// away a moment. A shell that can't pause leaves it nil, and closing
+    /// dismisses.
     var close: (() -> Void)? = nil
 
     /// Pauses Arma's password prompts on the page, where the shell can.

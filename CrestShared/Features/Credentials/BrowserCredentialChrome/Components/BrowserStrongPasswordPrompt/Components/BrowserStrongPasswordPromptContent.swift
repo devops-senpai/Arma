@@ -18,6 +18,8 @@ struct BrowserStrongPasswordPromptContent: View {
     /// The person's length and characters for the password, folded away
     /// under Options until asked for.
     var generation: Binding<PasswordGeneration>? = nil
+    /// Pauses Arma's password prompts on the tab, where the shell can.
+    var pause: ((BrowserCredentialPauseLength) -> Void)? = nil
 
     @State private var showsOptions = false
 
@@ -82,7 +84,8 @@ struct BrowserStrongPasswordPromptContent: View {
                     title: "Passwords…",
                     metrics: metrics,
                     open: openPasswords,
-                    dismiss: dismiss
+                    dismiss: dismiss,
+                    pause: pause
                 )
             }
         }

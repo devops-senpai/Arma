@@ -35,7 +35,8 @@ struct BrowserCredentialSuggestionPrompt: View {
                 metrics: metrics,
                 dismiss: port.closePrompt,
                 openPasswords: port.openPasswords,
-                fill: fill
+                fill: fill,
+                pause: port.pause
             )
         }
         .task(id: request.id) {

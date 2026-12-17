@@ -51,9 +51,6 @@ struct BrowserCredentialSavePort {
     /// Pauses Arma's password prompts on the page, where the shell can.
     var pause: ((BrowserCredentialPauseLength) -> Void)? = nil
 
-    /// Answers the offer to pause the prompts: nil once answered or gone.
-    var dismissPauseOffer: () -> Void = {}
-
     typealias SystemPasswordsOffer =
         (BrowserCredentialSaveCandidate, String) async throws -> Void
 }
@@ -72,7 +69,6 @@ extension BrowserCredentialSavePort {
             dismissAutofill: page.dismissAutofillSaveCandidate,
             offerToSystemPasswords: offerToSystemPasswords,
             close: page.closeCredentialPrompt,
-            pause: page.pauseCredentialPrompts(for:),
-            dismissPauseOffer: page.dismissCredentialPauseOffer)
+            pause: page.pauseCredentialPrompts(for:))
     }
 }

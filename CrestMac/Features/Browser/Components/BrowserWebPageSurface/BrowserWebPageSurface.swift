@@ -110,8 +110,7 @@ struct BrowserWebPageSurface: View {
                 presentation: BrowserCredentialChromePresentation.resolve(
                     saveCandidate: page.credentialSaveCandidate,
                     fillRequest: page.credentialFillRequest,
-                    autofillSaveCandidate: page.autofillSaveCandidate,
-                    pauseOffer: page.credentialPauseOffer
+                    autofillSaveCandidate: page.autofillSaveCandidate
                 ),
                 fillPort: credentialFillPort,
                 savePort: credentialSavePort,

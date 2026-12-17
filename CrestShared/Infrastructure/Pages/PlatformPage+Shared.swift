@@ -127,11 +127,7 @@ extension BrowserPlatformPage {
     /// Whether Arma's password prompts are paused on this page.
     var credentialPromptsArePaused: Bool { credentialState.isPaused }
 
-    /// The offer to pause the prompts on this page, while it stands.
-    var credentialPauseOffer: UUID? { credentialState.pauseOffer }
-
-    /// The person closed a prompt: it goes, the prompts stay away a moment,
-    /// and the page offers to pause them.
+    /// The person closed a prompt: it goes and the prompts stay away a moment.
     func closeCredentialPrompt() {
         credentialState.snooze()
     }
@@ -142,10 +138,6 @@ extension BrowserPlatformPage {
 
     func resumeCredentialPrompts() {
         credentialState.resume()
-    }
-
-    func dismissCredentialPauseOffer() {
-        credentialState.dismissPauseOffer()
     }
 
     func setCredentialAccessEnabled(_ isEnabled: Bool) {

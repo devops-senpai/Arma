@@ -81,9 +81,6 @@ final class BrowserCredentialPageState<FillTarget> {
     /// When a timed pause ends on its own, or nil for one until resumed.
     var pausedUntil: Date?
     @ObservationIgnored var pauseExpiry: Task<Void, Never>?
-    /// The offer to pause the prompts on this page, made when the person
-    /// closes one, until they answer it or it goes.
-    var pauseOffer: UUID?
     /// Until when the prompts stay away after the person closed one.
     @ObservationIgnored var snoozedUntil: Date?
 

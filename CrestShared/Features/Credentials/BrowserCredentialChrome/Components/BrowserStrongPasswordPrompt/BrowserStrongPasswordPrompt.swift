@@ -58,7 +58,8 @@ struct BrowserStrongPasswordPrompt: View {
                         generation = chosen
                         usesGeneration = true
                         redrawToGeneration()
-                    })
+                    }),
+                pause: port.pause
             )
         }
         .task(id: request.id) {
