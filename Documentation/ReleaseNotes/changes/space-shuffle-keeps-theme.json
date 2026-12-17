@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "space-shuffle-keeps-theme",
+      "category": "fixed",
+      "message": "Shuffle on a Space's Appearance page draws a new crest and leaves the Space's theme alone; before, it also recolored the sidebar."
+    }
+  ]
+}

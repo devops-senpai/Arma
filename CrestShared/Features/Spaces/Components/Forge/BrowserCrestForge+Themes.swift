@@ -81,14 +81,14 @@ extension BrowserCrestForge {
         Task { @MainActor in themeFileProblem = await action() }
     }
 
-    /// The look shuffled in what this Forge edits: a theme keeps the crest
-    /// and icon of the Space it is shown on.
+    /// The look shuffled in what this Forge edits: a Space gets a new crest
+    /// and keeps the sidebar its theme colors, and a theme gets new colors
+    /// and keeps the crest and icon of the Space it is shown on.
     func shuffledInOffer() -> SpaceBranding {
+        if offersIcon { return branding.shuffledCrest() }
         var look = Self.shuffled(branding)
-        if !offersIcon {
-            look.crest = branding.crest
-            look.iconStyle = branding.iconStyle
-        }
+        look.crest = branding.crest
+        look.iconStyle = branding.iconStyle
         return look.normalized()
     }
 }
