@@ -27,6 +27,9 @@ extension CommandLinkRequest {
     /// The link's revision; a helper and a Crest of different revisions never
     /// talk.
     static let version = 2
-    /// The longest line a helper sends over this socket.
-    static let maximumBytes = 1 << 20
+    /// The longest line either side sends over this socket: a theme file
+    /// travels whole in both directions, and one edited in Settings carries
+    /// its picture as a PNG of the whole screen, tens of megabytes once
+    /// written as text.
+    static let maximumBytes = 64 << 20
 }

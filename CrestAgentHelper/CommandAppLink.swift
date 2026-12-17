@@ -34,7 +34,8 @@ struct CommandAppLink {
     /// when Crest could not be reached or hung up.
     func send(_ request: CommandLinkRequest) async throws -> CommandLinkResponse {
         guard let path, let descriptor = AgentAppLink.connect(path) else { throw Failure.unreachable }
-        let channel = AgentLineChannel(input: descriptor, output: descriptor)
+        let channel = AgentLineChannel(
+            input: descriptor, output: descriptor, maximumLineLength: CommandLinkRequest.maximumBytes)
         defer { channel.close() }
         guard let line = try? JSONEncoder().encode(request), channel.send(line) else { throw Failure.unreachable }
         for await answer in channel.lines() {

@@ -45,7 +45,9 @@ final class BrowserMacTerminalEndpoint {
     /// Opens the socket for as long as Crest runs.
     func start() {
         guard listener == nil, let path, let helper else { return }
-        let listener = BrowserAgentListener(path: path, helper: helper) { [weak self] connection in
+        let listener = BrowserAgentListener(
+            path: path, helper: helper, maximumLineLength: CommandLinkRequest.maximumBytes
+        ) { [weak self] connection in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.admit(connection) } }
         }
         do {
