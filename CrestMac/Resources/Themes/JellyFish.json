@@ -44,10 +44,10 @@
   }
  },
  "controls": {
-  "fill": "#22345a",
-  "fillOpacity": 0.85,
-  "secondaryText": "#b9c7e6",
-  "text": "#f7fcf1"
+  "fill": "#559dd8",
+  "fillOpacity": 0.9,
+  "secondaryText": "#ffd7f4",
+  "text": "#ffffff"
  },
  "dark": {
   "background": {
@@ -88,7 +88,8 @@
    "color": "#ffd2f2",
    "highlightColor": "#ffd2f2",
    "highlightOpacity": 0.34,
-   "outlineColor": "#9b3fd6"
+   "outlineColor": "#9b3fd6",
+   "intensity": 0.25
   },
   "icon": {
    "color": "#cba6f7"

@@ -46,7 +46,7 @@
  "controls": {
   "fill": "#3a3352",
   "fillOpacity": 0.9,
-  "secondaryText": "#cbc3e3",
+  "secondaryText": "#dae3f9",
   "text": "#ffffff"
  },
  "dark": {
@@ -109,7 +109,8 @@
   "color": "#fdf370",
   "highlightColor": "#8839ef",
   "highlightOpacity": 0.15987723214285715,
-  "outlineColor": "default"
+  "outlineColor": "default",
+  "intensity": 0.25
  },
  "icon": {
   "color": "#969696"

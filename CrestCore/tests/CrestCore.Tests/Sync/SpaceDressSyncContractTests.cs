@@ -58,7 +58,7 @@ public sealed partial class BrowserContractsTests {
         mac.Stage(baseline);
         phone.Merge(mac.Records);
         mac.MarkUploaded();
-        var scheme = SpaceScheme.ArcSky;
+        var scheme = SpaceScheme.ArcBlush;
         var macEdit = baseline.DeepClone().AsObject();
         FirstSpace(macEdit)["branding"] = StoredSessionCodec.Encode(scheme.Look);
         FirstSpace(macEdit)[StoredSessionCodec.DressKey.DarkBranding] = StoredSessionCodec.Encode(scheme.DarkLook!);
