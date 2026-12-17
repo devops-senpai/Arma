@@ -78,11 +78,19 @@ struct BrowserBundledTheme: Identifiable, Sendable {
     static let textured = BrowserBundledTheme(
         id: "A2C0B1E5-5A11-4C3B-9F1E-0A7C5B1D2E09", resource: "Textured",
         pitch: "Macchiato's glow and a fine hatch behind your tabs")
+    // The looks Crest's first setup offered; Modern keeps the identity its
+    // theme file had.
+    static let heraldic = BrowserBundledTheme(
+        id: "A2C0B1E5-5A11-4C3B-9F1E-0A7C5B1D2E0C", scheme: .heraldic,
+        pitch: "Claret and gold banners under a layered crest")
+    static let modern = BrowserBundledTheme(
+        id: "A2C0B1E5-5A11-4C3B-9F1E-0A7C5B1D2E0B", scheme: .modern,
+        pitch: "Slate in one quiet gradient")
 
     /// Every bundled theme, in the order setup offers them.
     static let all = [
         crestDefault, blossom, lagoon, lilac, linen, sunset, ocean, orchid, citrus, midnight, forest, ember,
-        plum, arcSky, arcBlush, latte, catppuccin, macchiato, mocha, frappe, jellyFish, textured,
+        plum, arcSky, arcBlush, latte, catppuccin, macchiato, mocha, frappe, jellyFish, textured, heraldic, modern,
     ]
 
     // MARK: - Variables

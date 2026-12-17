@@ -192,9 +192,32 @@ public sealed partial class SpaceScheme {
                 Controls: new(new(0.192, 0.196, 0.267), 0.9, new(0.804, 0.839, 0.957), new(0.651, 0.678, 0.784))),
             folderColors: 0.23));
 
+    // The looks Crest's first setup offered, as themes: Heraldic, a claret
+    // chevron banner trimmed in gold under a layered crest, and Modern, a
+    // slate gradient under the Space's icon; each fades under its text.
+    public static readonly SpaceScheme Heraldic = new("heraldic", "Heraldic", StageLook(
+        [new(0.235, 0.055, 0.102), new(0.447, 0.125, 0.188), new(0.788, 0.635, 0.329)],
+        SpaceThemeMode.Banner, SpaceBannerPattern.Chevron, angle: 0, fade: 0.45, SpaceIconStyle.LayeredCrest, new(
+            Text: null,
+            Folders: new(null, null, null, null, 0.12, Overrides: null),
+            CommandPalette: null,
+            Popovers: new(new(0.180, 0.043, 0.078), new(0.957, 0.914, 0.847), new(0.788, 0.706, 0.541),
+                new(0.878, 0.741, 0.424), 1, new(0.290, 0.082, 0.133), new(0.788, 0.635, 0.329)),
+            Controls: new(new(0.290, 0.082, 0.133), 0.9, new(0.957, 0.914, 0.847), new(0.788, 0.706, 0.541)))));
+
+    public static readonly SpaceScheme Modern = new("modern", "Modern", StageLook(
+        [new(0.118, 0.157, 0.200), new(0.243, 0.306, 0.369), new(0.525, 0.678, 0.769)],
+        SpaceThemeMode.Gradient, SpaceBannerPattern.Diagonal, angle: 87, fade: 0.34, SpaceIconStyle.SimpleSymbol, new(
+            Text: null,
+            Folders: new(null, null, null, new(0.678, 0.757, 0.855), 0.3, Overrides: null),
+            CommandPalette: null,
+            Popovers: new(new(0.118, 0.157, 0.200), new(0.902, 0.929, 0.953), new(0.624, 0.702, 0.769),
+                new(0.678, 0.757, 0.855), 1, new(0.173, 0.227, 0.282), new(0.310, 0.388, 0.459)),
+            Controls: new(new(0.173, 0.227, 0.282), 0.9, new(0.902, 0.929, 0.953), new(0.624, 0.702, 0.769)))));
+
     /// The themes, in the order the gallery lists them after Crest's own schemes.
     private static IReadOnlyList<SpaceScheme> Themes => [CrestDefault, Blossom, Lagoon, Lilac, Linen, Sunset, Ocean, Orchid, Citrus,
-        Midnight, Forest, Ember, Plum, ArcSky, ArcBlush, Latte, LatteMocha, Frappe, Macchiato, Mocha];
+        Midnight, Forest, Ember, Plum, ArcSky, ArcBlush, Latte, LatteMocha, Frappe, Macchiato, Mocha, Heraldic, Modern];
 
     #endregion
 
@@ -226,6 +249,16 @@ public sealed partial class SpaceScheme {
             GradientAngle: 45, textureStrength, SpaceIconStyle.SimpleSymbol, symbol, SpaceBranding.Neutral.Crest,
             CrestVocabulary.Customization.Version, FolderColorIntensity: folderColors, text, HasCustomAppearance: false, Dress: dress);
 
+
+    /// A setup look as a theme: its colors as a full banner in `pattern`, or
+    /// as one gradient running toward `angle`, faded under its text by `fade`
+    /// so the controls stay readable, its text as the colors ask, the Space's
+    /// identity in `icon` with its own color, dressed in `dress`.
+    private static SpaceBranding StageLook(BrandColor[] colors, SpaceThemeMode mode, SpaceBannerPattern pattern, double angle,
+        double fade, SpaceIconStyle icon, SpaceDress dress) =>
+        new(new(colors), pattern, BannerStrength: 1, fade, KeepsControlsReadable: true, mode, angle, TextureStrength: 0, icon,
+            SymbolColor: null, SpaceBranding.Neutral.Crest, pattern.DrawnSince.Version, FolderColorIntensity: 0,
+            SpaceTextColorMode.Automatic, HasCustomAppearance: false, Dress: dress);
 
     /// A theme's look that draws its colors as one gradient, `colors` running
     /// toward `angle`, with light text, and the Space's icon in place of a
