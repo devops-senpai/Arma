@@ -23,7 +23,7 @@ struct SpacePagerColorScheme: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .modifier(SpaceColorScheme(branding: worn?.settings.look))
+            .modifier(SpaceColorScheme(branding: worn?.settings.shownLook))
             .onAppear { heading.connect(presentation) }
             .onChange(of: presentation.map(ObjectIdentifier.init)) { _, _ in heading.connect(presentation) }
             .onDisappear { heading.disconnect() }

@@ -13,6 +13,7 @@ namespace CrestCore.Contracts;
 /// `PageFacts`: Page-owned facts for command availability.
 /// `ExternalApplicationName`: The display name of the registered application
 /// that handles `Text` as an external URL scheme, when the host verified one.
+/// `Themes`: Arma's saved themes, which the palette offers to put on the Space, or null for none.
 [RefreshedBy(typeof(WindowChanged), typeof(WindowClosed), typeof(WorkspaceChanged), typeof(WorkspaceClosed),
     typeof(SpacesChanged), typeof(TabsChanged), typeof(FoldersChanged), typeof(HistoryChanged), typeof(ArchiveChanged),
     typeof(SpaceLockChanged), typeof(SpaceSettingsChanged), typeof(AppPreferencesChanged),
@@ -20,7 +21,8 @@ namespace CrestCore.Contracts;
     typeof(TransientPagePromoted))]
 public sealed record PaletteMatches(PaletteOrigin Origin, string Text, PaletteNarrowing Narrowing, bool AllowsCompletion,
     string? Pasteboard, PaletteRemoteReply? Remote, CommandPageFacts? PageFacts = null,
-    string? ExternalApplicationName = null) : Query<PaletteFrame> {
+    string? ExternalApplicationName = null,
+    IReadOnlyList<PaletteTheme>? Themes = null, IReadOnlyList<PaletteToolChoice>? Choices = null) : Query<PaletteFrame> {
     #region Variables
 
     /// Only capture holds the app lock.
@@ -52,7 +54,10 @@ public sealed record PaletteMatches(PaletteOrigin Origin, string Text, PaletteNa
             var settings = surface.OffersSettings ? catalog.Pages : [];
             inputs = Narrowing.Apply(new PaletteRankingInput(Text, commands, settings, [], Provider: null, Scope: null,
                 AllowsCompletion, platform.Palette.SupportsPasteAndGo ? Pasteboard : null,
-                workspace.IsLocked(space) ? null : ExternalApplicationName), device.SearchCatalog);
+                workspace.IsLocked(space) ? null : ExternalApplicationName) {
+                Themes = Themes,
+                Choices = Choices
+            }, device.SearchCatalog);
         }
         if (aliases is not null) {
             var commandText = aliases.Commands.ToLookup(alias => alias.Command);

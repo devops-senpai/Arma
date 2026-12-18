@@ -212,12 +212,42 @@ public sealed class SettingsDestination {
         parent: LookAndFeel,
         page: new MoreCustomizationSettingsPage());
 
+    /// Arma's saved themes, which a Space's page only picks from. Only the
+    /// Mac draws Arma's Themes and Automation pages.
+    public static readonly SettingsDestination Themes = new(
+        name: "themes",
+        title: "Themes",
+        subtitle: "Saved themes for Spaces",
+        searchTerms: "themes saved theme new duplicate rename delete import export colors look dark light background image picture tab backing Catppuccin",
+        symbol: "swatchpalette",
+        color: Butter,
+        placement: SettingsSidebarPlacement.Leading,
+        supportedOn: platform => platform == DevicePlatform.Desktop);
+
+    /// Arma's testing-framework access to its Chromium engine.
+    public static readonly SettingsDestination Automation = new(
+        name: "automation",
+        title: "Automation",
+        subtitle: "Testing frameworks",
+        searchTerms: "automation testing frameworks Playwright Puppeteer Selenium WebdriverIO Katalon TestCafe Cypress ChromeDriver DevTools CDP remote debugging port",
+        symbol: "testtube.2",
+        color: Coral,
+        placement: SettingsSidebarPlacement.Trailing,
+        supportedOn: platform => platform == DevicePlatform.Desktop);
+
     /// Every destination, in sidebar catalog order (with `FeatureFlags`
     /// declared after its parent `Advanced`), then those added since, as
     /// `All` only grows at its end.
     public static IReadOnlyList<SettingsDestination> All { get; } = [
         General, Tabs, Search, LookAndFeel, Links, Engines, Shortcuts, Spaces, Sync, Privacy, AdBlocking, Passwords,
-        Extensions, Agents, Advanced, FeatureFlags, About, MoreCustomization
+        Extensions, Agents, Advanced, FeatureFlags, About, MoreCustomization, Themes, Automation
+    ];
+
+    /// `All` in the order the sidebar lists it: Arma's Themes beside
+    /// Appearance and Automation beside Agents, while `All` keeps its wire order.
+    internal static IReadOnlyList<SettingsDestination> SidebarOrder { get; } = [
+        General, Tabs, Search, LookAndFeel, Themes, Links, Engines, Shortcuts, Spaces, Sync, Privacy, AdBlocking,
+        Passwords, Extensions, Agents, Automation, Advanced, FeatureFlags, About, MoreCustomization
     ];
 
     #endregion
