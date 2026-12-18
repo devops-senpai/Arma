@@ -49,13 +49,20 @@ struct BrowserCommandActions: BrowserNumberedSelectionPerformer {
         shortcuts: BrowserShortcutStore?,
         openSettings: @escaping (BrowserSettingsDestination) -> Bool = { _ in false }
     ) -> BrowserCommandPaletteCommandRegistry {
-        BrowserCommandPaletteCommandRegistry(
+        BrowserCommandLineInstall.shared.readSearchPath()
+        return BrowserCommandPaletteCommandRegistry(
             shortcut: { shortcuts?.shortcut(for: $0) },
             perform: performFromPalette,
             openSettings: openSettings,
             copy: copy,
             externalApplicationName: externalApplicationName,
-            openExternalApplication: openExternalApplication
+            openExternalApplication: openExternalApplication,
+            themes: { BrowserThemeLibrary.shared.paletteThemes },
+            applyTheme: applySavedTheme,
+            choiceProvider: { paletteChoices(in: $0, openSettings: { _ = openSettings($0) }) },
+            stepBack: { [chrome] scope in
+                scope.name == PaletteScope.passwords.name && chrome.palettePasswords.stepBack()
+            }
         )
     }
 
