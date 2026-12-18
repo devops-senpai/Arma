@@ -6,6 +6,27 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.13.80</title>
+            <pubDate>Thu, 17 Dec 2026 23:06:34 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1300080</sparkle:version>
+            <sparkle:shortVersionString>0.13.80</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma preview on the Crest 0.13 line: the Library's filters redesigned and its views sliding like Spaces, and the sidebar highlight landing cleanly.
+
+### Improved
+- Combine Library filters by site, date and more in a compact flyout under Filters, pick a date range on a calendar, remove a filter with the × on its chip, and clear just the matching records in the current view.
+- Switch between All, History, Archive and Downloads right under the Library's search; each view slides in the way Spaces do, and a page in both History and Archive appears once with both badges.
+- With iCloud sync on, a page that keeps changing its title no longer makes Arma save its sync data twice in a row.
+
+### Fixed
+- The sidebar highlight glides to the selected tab or pinned tab in one smooth motion and stops exactly in place, without pausing, jittering or snapping at the end.
+- Space passwords, the Space manager and Ad Blocking are described where they now live in the settings reference, and the Arma Passwords guide follows the Autofill page.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.13.80/Arma-0.13.80.dmg" length="336892431" type="application/octet-stream" sparkle:edSignature="l0ndEqXRXI/ose1H34weXpJp+tbCYUCtM1sMqNxjmUrscerq8GIoZy//+NvpbTwZsoslGiOSWXuF8ATmBPNKAQ=="/>
+        </item>
+        <item>
             <title>0.12.157</title>
             <pubDate>Thu, 17 Dec 2026 13:19:05 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1817,6 +1838,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Fgxea872MoTTjQ2DYzsDwEP6tTf47i28hdw8qAJnKK5P0P7bAKU67SeEFDfBTI1Y9fZ+uTmzf1DUBAF32cS+BQ==
-length: 139095
+edSignature: oKHnjz49fUGGzOqCLqml3yWxggZYQmkNGjsXWg+pCr7s8HmYwWNw1ag3fqL8s6bALlZsRUqo7iFDsTG0rPmEDg==
+length: 140944
 -->
