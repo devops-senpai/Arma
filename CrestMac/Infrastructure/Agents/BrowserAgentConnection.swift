@@ -17,6 +17,7 @@ final class BrowserAgentConnection: @unchecked Sendable {
     // MARK: - Variables
 
     let peer: BrowserAgentPeer
+    private let maximumLineLength: Int
     private let queue = DispatchQueue(label: "com.pauldavis.crest.agents.connection")
     private let channel: DispatchIO
     // Touched only on `queue`: what arrived after the last complete line, the
@@ -30,8 +31,11 @@ final class BrowserAgentConnection: @unchecked Sendable {
 
     // MARK: - Initializers
 
-    init(descriptor: Int32, peer: BrowserAgentPeer) {
+    /// A connection over `descriptor` that ends at a line longer than
+    /// `maximumLineLength`.
+    init(descriptor: Int32, peer: BrowserAgentPeer, maximumLineLength: Int = BrowserAgentConnection.maximumLineLength) {
         self.peer = peer
+        self.maximumLineLength = maximumLineLength
         var noSignal: Int32 = 1
         setsockopt(descriptor, SOL_SOCKET, SO_NOSIGPIPE, &noSignal, socklen_t(MemoryLayout<Int32>.size))
         _ = fcntl(descriptor, F_SETFD, FD_CLOEXEC)
@@ -82,11 +86,15 @@ final class BrowserAgentConnection: @unchecked Sendable {
 
     private func take(_ data: DispatchData, receive: (Data) -> Void) {
         guard !ended, !closing else { return }
+        // A long line arrives in many pieces; the bytes held from the last
+        // pieces have been searched already, so each byte is searched once.
+        var searched = pending.count
         pending.append(contentsOf: data)
-        while let newline = pending.firstIndex(of: 0x0A) {
+        while let newline = pending[pending.index(pending.startIndex, offsetBy: searched)...].firstIndex(of: 0x0A) {
             let line = pending[pending.startIndex..<newline]
             pending.removeSubrange(pending.startIndex...newline)
-            guard line.count <= Self.maximumLineLength else {
+            searched = 0
+            guard line.count <= maximumLineLength else {
                 finish()
                 return
             }
@@ -98,7 +106,7 @@ final class BrowserAgentConnection: @unchecked Sendable {
             }
             receive(Data(line))
         }
-        if pending.count > Self.maximumLineLength { finish() }
+        if pending.count > maximumLineLength { finish() }
     }
 
     /// Stops reading and writing and releases the socket. The read in
