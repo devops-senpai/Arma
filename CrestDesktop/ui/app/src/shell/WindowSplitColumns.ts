@@ -111,7 +111,7 @@ export class WindowSplitColumns {
             if (core.state.windows.get(windowId)?.workspaceId !== workspaceId) return;
             WindowNotices.shared.post({
                 key,
-                message: "Crest couldn’t refresh the card order. Refresh Split View to reorder the cards.",
+                message: "Arma couldn’t refresh the card order. Refresh Split View to reorder the cards.",
                 symbol: "exclamationmark.triangle.fill",
                 announcesFailure: true,
                 action: { title: "Refresh", perform: () => void this.catchUp(true) },

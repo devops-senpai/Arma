@@ -54,7 +54,7 @@ export class EnginePageMenu {
 
     // #region Actions - Lines
 
-    /** The menu's lines around Crest's rows `crest`, in the Mac's order. */
+    /** The menu's lines around Arma's rows `crest`, in the Mac's order. */
     public lines(crest: PageContentMenuAnswer): MenuLine[] {
         const newTab = crest.leadsWithNewTab
             ? this.menu.rows.find((row) => row.role === ShellPageMenuRole.openLinkInNewTab)

@@ -21,9 +21,12 @@ HEADERS = (
     "CrestContracts/include/crest_app.h",
     "CrestContracts/include/crest_engine.h",
     "CrestContracts/include/crest_engine_contract.h",
-    "CrestCore/native/ContentFilter/include/crest_content_filter.h",
+    "CrestCore/native/ContentFilter/include/arma_content_filter.h",
 )
 MAC_HEADER = "CrestEngines/Chromium/Apple/CrestChromiumHost.h"
+# The engine's sources include the content filter's header under the name they
+# were written with; Arma's header takes that name inside the engine tree.
+ENGINE_TREE_NAMES = {"arma_content_filter.h": "crest_content_filter.h"}
 
 # ADR 0002: a source archive is not a Git tree, so DEPS takes gclient's non-Git variables
 MAC_DEPS_VARIABLES = {"host_os": "mac", "host_cpu": "arm64", "checkout_mac": True, "checkout_arm64": True,
@@ -95,6 +98,11 @@ def host_patch(repo: Path, host: str = MAC) -> str:
 
 def headers(host: str) -> tuple:
     return (*HEADERS, MAC_HEADER) if host == MAC else HEADERS
+
+
+def installed_header_name(header) -> str:
+    """The name a header takes inside the engine tree."""
+    return ENGINE_TREE_NAMES.get(Path(header).name, Path(header).name)
 
 
 def sha256(path) -> str:
