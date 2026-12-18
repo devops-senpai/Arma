@@ -13,7 +13,7 @@ from input_key import repository_root
 
 REPOSITORY = repository_root(__file__)
 CRATE = "CrestCore/native/ContentFilter"
-HEADER = "include/crest_content_filter.h"
+HEADER = "include/arma_content_filter.h"
 TARGETS = {
     "osx-arm64": ("aarch64-apple-darwin", "MACOSX_DEPLOYMENT_TARGET", "apple"),
     "osx-x64": ("x86_64-apple-darwin", "MACOSX_DEPLOYMENT_TARGET", "apple"),
@@ -44,7 +44,7 @@ def runtimes(family: str) -> list:
 
 
 def library_name(runtime: str) -> str:
-    return "crest_content_filter.lib" if TARGETS[runtime][2] == "windows" else "libcrest_content_filter.a"
+    return "arma_content_filter.lib" if TARGETS[runtime][2] == "windows" else "libarma_content_filter.a"
 
 
 def member(runtime: str) -> str:
@@ -72,7 +72,7 @@ def cargo_environment(repo: Path = REPOSITORY) -> dict:
     cargo_home = Path(environment.get("CARGO_HOME", Path.home() / ".cargo"))
     environment["PATH"] = f"{cargo_home / 'bin'}{os.pathsep}{environment.get('PATH', '')}"
     environment["RUSTFLAGS"] = (f"--remap-path-prefix={cargo_home}=/cargo "
-                                f"--remap-path-prefix={(repo / CRATE).resolve()}=/crest-content-filter")
+                                f"--remap-path-prefix={(repo / CRATE).resolve()}=/arma-content-filter")
     environment.update(DEPLOYMENT_TARGETS)
     environment["CARGO_TARGET_DIR"] = str(target_directory(repo))
     return environment

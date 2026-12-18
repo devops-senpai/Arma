@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="macOS: build, sign and install a local Release copy of Crest"
-#MISE confirm="Replace /Applications/Crest.app with a local Release build?"
+#MISE confirm="Replace /Applications/Arma.app with a local Release build?"
 set -euo pipefail
 
 # ADR 0001: stays compatible with the bash 3.2 macOS ships
@@ -8,8 +8,8 @@ set -euo pipefail
 [[ $OSTYPE == darwin* ]] || { echo "install:local-release needs macOS and Xcode." >&2; exit 1; }
 
 repository_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
-application_path="/Applications/Crest.app"
-repository="crest-browser/Crest"
+application_path="/Applications/Arma.app"
+repository="devops-senpai/Arma"
 # Crest signs as the team project.yml builds with.
 team_id="$(sed -n 's/^    DEVELOPMENT_TEAM: //p' "$repository_root/project.yml")"
 [[ -n "$team_id" ]] || { echo "project.yml names no DEVELOPMENT_TEAM." >&2; exit 1; }
@@ -84,7 +84,7 @@ if [[ ! "$build_number" =~ $build_number_pattern ]]; then
 fi
 
 release_root="$(mktemp -d "${TMPDIR%/}/crest-local-release.XXXXXX")"
-built_application_path="$release_root/product/Crest.app"
+built_application_path="$release_root/product/Arma.app"
 previous_application_path="$release_root/Crest.previous.app"
 installation_staging_path="/Applications/.Crest-local-install-$$.app"
 installation_complete=false
@@ -171,11 +171,11 @@ mise run --quiet release:resolve-release-entitlements \
   --signing-identity "$signing_identity_hash" \
   --output "$product_entitlements"
 entitlement() { /usr/libexec/PlistBuddy -c "Print :$1" "$product_entitlements"; }
-[[ "$(entitlement com.apple.application-identifier)" == "$team_id.com.pauldavis.crest" ]]
+[[ "$(entitlement com.apple.application-identifier)" == "$team_id.com.senpaimedia.arma" ]]
 [[ "$(entitlement com.apple.developer.aps-environment)" == "production" ]]
 [[ "$(entitlement com.apple.developer.icloud-container-environment)" == "Production" ]]
-[[ "$(entitlement com.apple.developer.icloud-container-identifiers:0)" == "iCloud.com.pauldavis.crest" ]]
-[[ "$(entitlement keychain-access-groups:0)" == "$team_id.com.pauldavis.crest" ]]
+[[ "$(entitlement com.apple.developer.icloud-container-identifiers:0)" == "iCloud.com.senpaimedia.arma" ]]
+[[ "$(entitlement keychain-access-groups:0)" == "$team_id.com.senpaimedia.arma" ]]
 if entitlement com.apple.security.app-sandbox >/dev/null 2>&1; then
   echo "The product entitlements must not enable the app sandbox; it would strand installed data." >&2
   exit 1
@@ -223,7 +223,7 @@ CREST_DEFAULT_UPDATE_CHANNEL=development mise run package:chromium-host \
 
 codesign --verify --deep --strict --verbose=2 "$built_application_path"
 [[ "$(defaults read "$built_application_path/Contents/Info" CFBundleIdentifier)" \
-  == "com.pauldavis.crest" ]]
+  == "com.senpaimedia.arma" ]]
 [[ "$(defaults read "$built_application_path/Contents/Info" CFBundleVersion)" == "$build_number" ]]
 
 # Match only the installed app's own main executable, whatever it is named:

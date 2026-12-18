@@ -22,7 +22,7 @@ struct BrowserAboutSettingsPane: View {
 
     private func supportLink(_ item: SettingsItem, title: String) -> SupportLinkRow? {
         let links: [SettingsItem: (SupportLink, String)] = [
-            .shareFeedback: (.feedback, "AboutReddit"),
+            .shareFeedback: (.feedback, "AboutGitHub"),
             .reportIssue: (.issues, "AboutGitHub"),
             .viewRoadmap: (.roadmap, "AboutGitHub"),
         ]

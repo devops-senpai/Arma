@@ -148,9 +148,9 @@ public sealed partial class BrowserContractsTests {
             Assert.Equal(new PlatformActionRequested(WindowId: null, new OpenWebLink(link.Url)), requested);
         }
 
-        Assert.Equal("https://www.reddit.com/r/CrestBrowser", SupportLink.Feedback.Url);
-        Assert.Equal("https://github.com/crest-browser/Crest/issues/new/choose", SupportLink.Issues.Url);
-        Assert.Equal("https://github.com/orgs/crest-browser/projects/1", SupportLink.Roadmap.Url);
+        Assert.Equal("https://github.com/devops-senpai/Arma/issues", SupportLink.Feedback.Url);
+        Assert.Equal("https://github.com/devops-senpai/Arma/issues/new/choose", SupportLink.Issues.Url);
+        Assert.Equal("https://github.com/devops-senpai/Arma/issues", SupportLink.Roadmap.Url);
     }
 
     [Fact]
