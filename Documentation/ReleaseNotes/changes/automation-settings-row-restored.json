@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "automation-settings-row-restored",
+      "category": "fixed",
+      "message": "Settings shows Automation beside Agents again.",
+      "platforms": ["mac"]
+    },
+    {
+      "id": "about-links-arma-github",
+      "category": "fixed",
+      "message": "About's feedback, issue and roadmap links open Arma's GitHub, and its note no longer mentions Reddit.",
+      "platforms": ["mac", "ios"]
+    }
+  ]
+}
