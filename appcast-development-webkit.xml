@@ -6,6 +6,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.13.85</title>
+            <pubDate>Sat, 19 Dec 2026 22:33:50 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1300085</sparkle:version>
+            <sparkle:shortVersionString>0.13.85</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.13 line, rebuilt from the same source as 0.13.84 and checked again on a fresh install. Nothing in the app changed since 0.13.84.
+
+### Fixed
+- Links on Chromium pages that open another app work in Quick Windows again, asking first unless you allowed the site, instead of doing nothing.
+- Chromium pages can open apps whose links carry a whole web address, as some sites' Open in app buttons do, instead of doing nothing.
+- On Chromium, an Open in app button in a tab that opens its link in a new window now asks to open the app, or opens it as you chose for the site, instead of leaving a blank tab.
+- A site set to Block for External Apps in Site Controls now stays blocked, even for apps you allowed it to open before, and Site Controls names the apps a site may open without asking or may never open.
+- Swiping sideways with two fingers over the sidebar's tabs switches Spaces again on a Magic Trackpad or Magic Mouse.
+- What you type right after opening a Quick Window with its shortcut from another app goes into its address field again.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.13.85/Arma-0.13.85.dmg" length="336973799" type="application/octet-stream" sparkle:edSignature="LUG9Raf8CQR1RnYKDRZGwx7iQRFhGIbyDCZOyENDpk/870Uk9n4IZghLzagCqSECAlh8eJu5E8klcnVm5rHaDg=="/>
+        </item>
+        <item>
             <title>0.13.84</title>
             <pubDate>Fri, 18 Dec 2026 16:28:33 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1858,6 +1878,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: WDNZu3Vpna4tYwDT5CrYJh9QMq+JYRyDFdAMo0Plr8o3IGB8JaVEgKdK55dDABm94wyw+jvdr+H1mfNThTM4BA==
-length: 142946
+edSignature: GHoabQ1kN9E0UF4w5tihwczDNNGomnABEONug6y34ZbfTEFrsBnnSexmEeJDxNbWf6Gp0DGyetBNmv01xeraBw==
+length: 144822
 -->
