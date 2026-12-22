@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "engine-sdk-from-performance-inputs",
+      "category": "internal",
+      "message": "The fork's engine tasks read the macOS SDK version from the source lock's performanceInputs, where upstream keeps it now, so task engine:publish and engine:build run again."
+    }
+  ]
+}
