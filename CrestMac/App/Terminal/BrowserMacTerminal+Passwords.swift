@@ -251,17 +251,9 @@ extension TerminalPasswordsCommand {
         let password = try Self.password(account.password, in: space, terminal: terminal)
         try Self.checkNotes(account.notes)
         do {
-            var descriptor = try await terminal.browser.saveCredential(
-                username: username, password: password, for: address, in: space.id, displayName: account.title)
-            // Subdomains and notes are part of an edit, as in Settings.
-            if account.includesSubdomains == true || account.notes != nil {
-                descriptor = try await terminal.browser.editCredential(
-                    id: descriptor.id, in: space.id,
-                    edit: BrowserCredentialEdit(
-                        title: descriptor.displayName ?? "", username: descriptor.username, sites: descriptor.sites,
-                        includesSubdomains: account.includesSubdomains ?? false, password: nil,
-                        extras: account.notes.map { BrowserCredentialExtras(notes: $0, codeLink: nil) }))
-            }
+            let descriptor = try await terminal.browser.saveCredential(
+                username: username, password: password, for: address, in: space.id, displayName: account.title,
+                includesSubdomains: account.includesSubdomains ?? false, notes: account.notes ?? "")
             let id = descriptor.id.uuidString.lowercased()
             return TerminalOutput(
                 text: "Saved \(username) on \(descriptor.origin.host) (\(id.prefix(8))).", value: ["id": id])
