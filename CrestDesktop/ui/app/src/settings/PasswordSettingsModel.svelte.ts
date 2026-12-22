@@ -193,7 +193,7 @@ export class PasswordSettingsModel {
                     if (changed) this.selectedIds = new Set();
                 },
                 () => {
-                    WindowNotices.shared.postFailure("Crest couldn’t complete the password action.");
+                    WindowNotices.shared.postFailure("Arma couldn’t complete the password action.");
                 },
             )
             .finally(() => {

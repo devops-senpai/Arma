@@ -125,7 +125,7 @@ def publish(args):
             if path.is_file() and (source / path.relative_to(overlay)).read_bytes() != path.read_bytes():
                 raise SystemExit(f"The checkout's overlay differs from the branch: {path.relative_to(overlay)}")
     for header in (repo / name for name in chromium_host.headers(host)):
-        if (source / "chrome/browser/ui/crest" / header.name).read_bytes() != header.read_bytes():
+        if (source / "chrome/browser/ui/crest" / chromium_host.installed_header_name(header)).read_bytes() != header.read_bytes():
             raise SystemExit(f"The checkout's contract header differs from the branch: {header.name}")
 
     # And every architecture's build must have nothing left to do.
@@ -192,13 +192,13 @@ def publish(args):
             encoding="utf-8", newline="\n")
         purpose = ("an unpublished candidate for review. Release packaging never reads it; merging its update "
                    f"publishes it as `{chromium_engine.release_tag(key)}`" if args.candidate else "for release packaging")
-        hosted = "Crest's native host" if mac else f"Crest's desktop host, for {host}"
+        hosted = "Arma's native host" if mac else f"Arma's desktop host, for {host}"
         notes = (f"Chromium {lock['chromium']['version']} with {hosted}, {purpose}.\n\n"
                  f"Engine key `{key}`, computed by `.config/mise/lib/chromium_engine.py` over the "
                  f"engine inputs of commit `{source_commit}`.\n"
-                 "This is not an installable browser; releases package it with Crest's UI and sign it.")
+                 "This is not an installable browser; releases package it with Arma's UI and sign it.")
         if release is None:
-            title = f"Crest Chromium engine {'candidate ' if args.candidate else ''}{key[:16]}"
+            title = f"Arma Chromium engine {'candidate ' if args.candidate else ''}{key[:16]}"
             run("gh", "release", "create", tag, "--repo", args.repository, "--draft", "--prerelease", "--latest=false",
                 "--title", title, "--notes", notes)
         # Only an unpublished draft can be resumed or replaced. The release becomes
@@ -324,7 +324,7 @@ def promote(repository, dry_run=False):
                  f"Engine key `{key}`, computed by `.config/mise/lib/chromium_engine.py` over the "
                  f"engine inputs of commit `{provenance.get('sourceCommit')}`, built as the candidate of a scheduled "
                  f"update and published when commit `{commit}` merged it.\n"
-                 "This is not an installable browser; releases package it with Crest's UI and sign it.")
+                 "This is not an installable browser; releases package it with Arma's UI and sign it.")
         run("gh", "release", "edit", candidate, "--repo", repository, "--tag", tag, "--target", commit,
             "--title", f"Crest Chromium engine {key[:16]}", "--notes", notes, "--draft=false", "--latest=false")
     except subprocess.CalledProcessError:

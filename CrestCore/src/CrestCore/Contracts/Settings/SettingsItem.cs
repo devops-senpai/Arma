@@ -158,7 +158,7 @@ public sealed class SettingsItem {
         accessibilityIdentifier: "about-whats-new-link");
 
     /// The link to Crest's Reddit community.
-    public static readonly SettingsItem ShareFeedback = new(name: "shareFeedback", title: "Share Feedback on r/CrestBrowser",
+    public static readonly SettingsItem ShareFeedback = new(name: "shareFeedback", title: "Share Feedback on GitHub",
         accessibilityIdentifier: "about-feedback-link");
 
     /// The link to Crest's issue tracker.

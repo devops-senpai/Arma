@@ -14,7 +14,7 @@ def input_key(repo: Path, names, kind: str) -> str:
     digest = hashlib.sha256()
     for name in names:
         path = repo / name
-        files = sorted((p for p in path.rglob("*") if p.is_file()),
+        files = sorted((p for p in path.rglob("*") if p.is_file() and not p.name.startswith(".")),
                        key=lambda p: p.relative_to(path).parts) if path.is_dir() else [path]
         if not files or not files[0].is_file():
             raise SystemExit(f"Missing {kind} input: {name}")
