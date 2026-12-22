@@ -6,6 +6,44 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.13.88</title>
+            <pubDate>Tue, 22 Dec 2026 15:41:26 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1300088</sparkle:version>
+            <sparkle:shortVersionString>0.13.88</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.13 line, synced to Crest 0.13.9 development (f0f317f0e): the new layout editor, with Arma's themes, crests, split tiling, windows and terminal carried over onto it.
+
+### New
+- Arrange Arma your way. Choose View › Layout › Customize Layout, then drag the address field, tabs, buttons and Spaces to any edge of the window, or start from a preset such as a tab strip or an icon rail.
+- Sides and bars take the size you drag them to, and each can hide until you point at its edge of the window. View › Page Only hides them all at once.
+- Put your open tabs across the top or bottom as a strip, with folders and splits in it, and drag tabs freely between the strip, the pinned tabs and the sidebar.
+- Add a Space Selector, an Extensions list, Downloads, Archive, History, Share or Copy Link anywhere in the window, or hold buttons inside the address field.
+- With a Space Selector in your layout, Open Tabs can hide the Space’s title: pick Open Tabs in Customize Layout and turn on Hide Space Title. Saved tabs stay open while it’s hidden.
+- Right-click an empty part of the sidebar, a bar or the window’s frame to open Customize Layout.
+
+### Improved
+- The sidebar's side, the address bar's place, spacing, corners and pins per row are set in Customize Layout now, instead of in Appearance.
+- The sidebar's buttons line up on even columns, a row that runs out of room folds its buttons into a More menu, and what a button opens comes out toward the middle of the window.
+- With the address bar on top, one bar serves the focused card of a split, instead of a bar on every card.
+- Drop a tab on another to make a split on either side of it, or a folder in the middle, with each choice shown on the tab as you hold it there. Saved tabs offer the same.
+- A split shows in one row, its tabs side by side, with a chevron that opens it out. Compact splits, in Appearance, sets which way splits show, and each split's chevron changes that split alone.
+- Customize Layout shows each component once, as it looks in the sidebar, instead of two pictures side by side.
+
+### Fixed
+- In a right-to-left language, new downloads pile up on the Library button and list from it, instead of at the other end of the sidebar.
+- A Split View in a short tab list no longer leaves a wide gap above and below its name.
+- Folders and tabs look and work the same wherever they stand: a tab strip or an icon rail keeps folder emoji and colors, the names you gave tabs, dimmed tabs and the tab count setting, and its menus rename and restyle folders, tabs and splits.
+- In Customize Layout, a piece narrower than its sidebar keeps the width you gave it and goes where you drop it: left, center, right, or beside another piece, buttons included.
+- Hide Until Pointed At works for a top bar that holds the window’s buttons, as the tab strip’s does.
+- View › Layout › Customize Layout is available even when another Arma window is in front.
+- Buttons that show on hover at the start of the address field move the address over instead of covering it.
+- The chevron on a sidebar widget points down to collapse it and up to expand it, and the widget's title fades out under the chevron instead of running into it.
+- Now Playing shows the same placeholder for missing artwork in its compact and full sizes.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.13.88/Arma-0.13.88.dmg" length="342163151" type="application/octet-stream" sparkle:edSignature="XAvo2V+Uq9pRoKhopG67J8zHgUPIel5Yr5RdoCtHHIiTq4+r7dFvMB39IHWtv+BRcnnqCplF0w3qNbszc+wGDQ=="/>
+        </item>
+        <item>
             <title>0.13.87</title>
             <pubDate>Mon, 21 Dec 2026 23:02:16 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1825,6 +1863,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 5l94rl3Udcm6ER5TLlL3W+IjE0B9+N0KHVG/11NQykrl1x2MN7OYyxVNRdomKz8uoDiRIZOasHjAAC3xoJvsBA==
-length: 142601
+edSignature: BcmvS0pka/bPtIGOj2GVVdgZXMcJJtDGyzMEWhpFERBpE23yh0VgbPBVrcsFXt3+6TAKtRIqg2U2VoMelJVNBA==
+length: 146663
 -->
