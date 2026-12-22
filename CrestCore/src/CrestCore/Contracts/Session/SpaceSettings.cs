@@ -15,7 +15,7 @@ namespace CrestCore.Contracts;
 /// <see cref="Branding"/> is null for a Space stored before branding existed, which
 /// wears the look its accent and symbol give it; <see cref="Look"/> is what it wears.
 [Observed]
-public sealed record SpaceSettings(
+public sealed partial record SpaceSettings(
     string Name,
     string Symbol,
     SpaceAccent Accent,
@@ -29,7 +29,8 @@ public sealed record SpaceSettings(
     DateTimeOffset? AccessPolicyModifiedAt = null,
     bool SeparatesPinnedTabs = false,
     DateTimeOffset? SeparatesPinnedTabsModifiedAt = null,
-    DateTimeOffset? ProtectionModifiedAt = null) {
+    DateTimeOffset? ProtectionModifiedAt = null,
+    SpaceBranding? DarkBranding = null) {
     #region Variables
 
     /// The branding the Space wears: its own, with a banner strength stored

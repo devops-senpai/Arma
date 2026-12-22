@@ -31,7 +31,7 @@ struct BrowserLayoutSpacePages<Page: View>: View {
                     Group {
                         if inks {
                             page(space, spaceID == shownID)
-                                .modifier(SpaceColorScheme(branding: space.settings.look))
+                                .modifier(SpaceColorScheme(branding: space.settings.shownLook))
                         } else {
                             page(space, spaceID == shownID)
                         }

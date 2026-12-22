@@ -62,7 +62,7 @@ struct BrowserLayoutAddressPicture: View {
             morphNamespace: morph,
             spaceID: space.id,
             spaceHasAddress: tab?.url?.isEmpty == false,
-            branding: space.settings.look,
+            branding: space.settings.shownLook,
             heldButtons: heldButtons
         )
     }

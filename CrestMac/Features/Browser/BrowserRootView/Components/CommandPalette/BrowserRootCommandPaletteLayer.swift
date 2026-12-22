@@ -61,7 +61,7 @@ struct BrowserRootCommandPaletteLayer: View {
 
     /// The palette's scheme: the material color's, over the Space it searches.
     private var paletteColorScheme: ColorScheme {
-        let spaceScheme = paletteSpace?.settings.look.shown.colorScheme(over: colorScheme) ?? colorScheme
+        let spaceScheme = paletteSpace?.settings.shownLook.shown.colorScheme(over: colorScheme) ?? colorScheme
         return CrestSurfaceTone.shownScheme(over: spaceScheme, window: colorScheme)
     }
 

@@ -91,7 +91,7 @@ struct BrowserLayoutAddressFieldRenderer: BrowserLayoutComponentRenderer {
                 progressProvider: { page?.estimatedProgress ?? 0 },
                 isLoading: page?.live.isLoading == true,
                 isEditing: model.isAddressEditingBinding.wrappedValue,
-                branding: space.settings.look,
+                branding: space.settings.shownLook,
                 activate: { model.chrome.openLocation(model.address) }
             )
             .modifier(SurfaceToneAppearance())

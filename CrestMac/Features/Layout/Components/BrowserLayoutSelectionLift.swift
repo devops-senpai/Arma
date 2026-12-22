@@ -28,7 +28,7 @@ struct BrowserLayoutSelectionLift: View {
                 if glide.pose != nil {
                     BrowserSidebarSelectionGlideSlice(glide: glide)
                         .mask { outside(selection.rooms) }
-                        .modifier(SpaceColorScheme(branding: model.browser.shownSpace?.settings.look))
+                        .modifier(SpaceColorScheme(branding: model.browser.shownSpace?.settings.shownLook))
                         // It is whole from its first frame, as the pieces'
                         // slices are, rather than fading in as it moves.
                         .transition(.identity)
