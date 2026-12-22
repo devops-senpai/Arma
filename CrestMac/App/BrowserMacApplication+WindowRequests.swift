@@ -47,7 +47,6 @@ extension BrowserMacApplication {
         else { return false }
         uncover(host)
         host.pages.select()
-        host.pages.load(url)
         host.chrome.dismissCommandPalette()
         return true
     }
