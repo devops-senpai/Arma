@@ -23,7 +23,8 @@ public sealed class ShortcutCatalogTests {
         "toggleTranslationToolbar", "openFile", "findNext", "findPrevious", "capturePage",
         "mostRecentTabBackward", "clearSiteCookies", "clearSiteCache", "toggleSelectedTabSaved", "openNextExtension",
         "clearAllTabs", "collapseAllFolders", "copyPageTitle", "showPageQRCode", "openPageInPrivateWindow",
-        "returnToSavedAddress", "showSpaces"
+        "returnToSavedAddress", "showSpaces",
+        "saveSpaceTheme", "importTheme", "exportTheme"
     ];
 
     private static readonly IReadOnlyList<ShortcutCommand> Offered = ShortcutCommand.All;
