@@ -15,6 +15,8 @@ struct BrowserCredentialSuggestionPromptContent: View {
     let dismiss: () -> Void
     let openPasswords: (() -> Void)?
     let fill: (CredentialDescriptor) -> Void
+    /// Pauses Arma's password prompts on the tab, where the shell can.
+    var pause: ((BrowserCredentialPauseLength) -> Void)? = nil
 
     var body: some View {
         VStack(
@@ -58,7 +60,8 @@ struct BrowserCredentialSuggestionPromptContent: View {
                     metrics: metrics,
                     hasRows: !model.suggestions.isEmpty,
                     open: openPasswords,
-                    dismiss: dismiss
+                    dismiss: dismiss,
+                    pause: pause
                 )
             }
         }
