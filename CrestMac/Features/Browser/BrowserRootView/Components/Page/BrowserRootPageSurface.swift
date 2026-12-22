@@ -123,7 +123,7 @@ struct BrowserRootPageSurface: View, @MainActor Equatable {
     private func surface(
         _ presentation: BrowserPageSurfacePresentation
     ) -> some View {
-        if case .columns(let space, let members, let placeholderIndex) =
+        if case .columns(let space, let members, let placeholderIndex, let placeholderShape) =
             presentation
         {
             BrowserSplitPageSurface(
@@ -131,6 +131,7 @@ struct BrowserRootPageSurface: View, @MainActor Equatable {
                 space: space,
                 members: members,
                 placeholderIndex: placeholderIndex,
+                placeholderShape: placeholderShape,
                 tabPromotionNamespace: tabPromotionNamespace,
                 shortcuts: shortcuts
             )

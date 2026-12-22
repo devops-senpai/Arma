@@ -111,6 +111,9 @@ final class BrowserSidebarReorderState {
     /// Non-nil only while a drag hovers the page area for Split View insertion,
     /// keeping `BrowserRootPageSurface` completely idle during sidebar drags.
     private(set) var splitInsertionTarget: CarryTarget?
+    /// The cards a lift over the page aims at: as they stood when it reached
+    /// them, for as long as it stays over them.
+    @ObservationIgnored private var splitAimCards: [CarryCard] = []
     /// Folder currently targeted for dropping inside, or nil when reordering
     /// between rows, so folder surfaces stay idle during row reordering.
     private(set) var targetedFolderID: UUID?
@@ -832,9 +835,13 @@ final class BrowserSidebarReorderState {
     /// sidebar measured, and shows its answer. A lift with no plan aims
     /// nowhere.
     private func aim(contentMoved: Bool = false) {
+        // Cards stepping aside for the placeholder would aim the lift at a
+        // different tile every frame, so it keeps the cards it reached.
+        if splitInsertionTarget == nil { splitAimCards = geometry.carryCards }
         guard let lift, let plan = lift.plan, let carried = lift.carried,
             let next = plan.aim(
-                carried, over: geometry.scene(metrics: Self.metrics), at: pointer, contentMoved: contentMoved,
+                carried, over: geometry.scene(metrics: Self.metrics, cards: splitAimCards), at: pointer,
+                contentMoved: contentMoved,
                 rests: rests, from: carry)
         else { return }
         show(next)

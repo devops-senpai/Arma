@@ -5,9 +5,9 @@ using CrestCore.Domain;
 
 namespace CrestCore.Application;
 
-/// One split's synced metadata: its name, emoji icon, tint, collapse and compactness, each
-/// with the clock of its last edit, so edits on different devices merge per
-/// field.
+/// One split's synced metadata: its name, emoji icon, tint, collapse, compactness
+/// and shape, each with the clock of its last edit, so edits on different
+/// devices merge per field.
 internal sealed record SplitGroupPayload(
     Guid Id,
     string? CustomTitle,
@@ -21,7 +21,9 @@ internal sealed record SplitGroupPayload(
     bool? IsCompact,
     SyncTime? CompactModifiedAt,
     bool IsCollapsedToIcons,
-    SyncTime? IconCollapseModifiedAt) {
+    SyncTime? IconCollapseModifiedAt,
+    SplitShape? Shape,
+    SyncTime? ShapeModifiedAt) {
     #region Static Variables
 
     /// The members a split's metadata carries; a record keeps what a newer
@@ -31,7 +33,7 @@ internal sealed record SplitGroupPayload(
         StoredSessionCodec.Key.CustomIconSymbol, StoredSessionCodec.Key.IconModifiedAt, StoredSessionCodec.Key.Tint,
         StoredSessionCodec.Key.TintModifiedAt, StoredSessionCodec.Key.IsCollapsed, StoredSessionCodec.Key.CollapseModifiedAt,
         StoredSessionCodec.Key.IsCompact, StoredSessionCodec.Key.CompactModifiedAt, StoredSessionCodec.Key.IsCollapsedToIcons,
-        StoredSessionCodec.Key.IconCollapseModifiedAt
+        StoredSessionCodec.Key.IconCollapseModifiedAt, StoredSessionCodec.Key.SplitShape, StoredSessionCodec.Key.SplitShapeModifiedAt
     ];
 
     /// The synced fields version from which the stored session keeps whether a
@@ -76,7 +78,20 @@ internal sealed record SplitGroupPayload(
             value.OptionalFlag(StoredSessionCodec.Key.IsCompact),
             value.OptionalTime(StoredSessionCodec.Key.CompactModifiedAt)?.ToWholeMilliseconds(),
             value.OptionalFlag(StoredSessionCodec.Key.IsCollapsedToIcons) ?? false,
-            value.OptionalTime(StoredSessionCodec.Key.IconCollapseModifiedAt)?.ToWholeMilliseconds());
+            value.OptionalTime(StoredSessionCodec.Key.IconCollapseModifiedAt)?.ToWholeMilliseconds(),
+            ReadShape(value),
+            (value.OptionalTime(StoredSessionCodec.Key.SplitShapeModifiedAt)
+                ?? value.OptionalTime(StoredSessionCodec.Key.LegacySplitLayoutModifiedAt))?.ToWholeMilliseconds());
+    }
+
+    /// The shape as every client reads it, from `shape` or an earlier Arma
+    /// build's `layout`; see `StoredSessionCodec.DecodeSplitShape`.
+    private static SplitShape? ReadShape(SyncPayloadReader value) {
+        try {
+            return StoredSessionCodec.DecodeSplitShape(value.Value);
+        } catch (Exception error) when (StoredSession.IsUndecodable(error)) {
+            throw new UnreadableSyncPayloadException();
+        }
     }
 
     public JsonObject Encode(SyncPayloadForm form) {
@@ -94,6 +109,8 @@ internal sealed record SplitGroupPayload(
         if (IsCollapsedToIcons) value[StoredSessionCodec.Key.IsCollapsedToIcons] = true;
         if (IconCollapseModifiedAt is { } iconCollapsedAt)
             value[StoredSessionCodec.Key.IconCollapseModifiedAt] = form.Seconds(iconCollapsedAt);
+        if (Shape is { } shape) value[StoredSessionCodec.Key.SplitShape] = StoredSessionCodec.Encode(shape);
+        if (ShapeModifiedAt is { } shapedAt) value[StoredSessionCodec.Key.SplitShapeModifiedAt] = form.Seconds(shapedAt);
         return value;
     }
 
@@ -105,6 +122,7 @@ internal sealed record SplitGroupPayload(
         var collapsed = Later(CollapseModifiedAt, older.CollapseModifiedAt) ? older : this;
         var compacted = Later(CompactModifiedAt, older.CompactModifiedAt) ? older : this;
         var iconCollapsed = Later(IconCollapseModifiedAt, older.IconCollapseModifiedAt) ? older : this;
+        var shaped = Later(ShapeModifiedAt, older.ShapeModifiedAt) ? older : this;
         return this with {
             CustomTitle = titled.CustomTitle,
             TitleModifiedAt = titled.TitleModifiedAt,
@@ -117,7 +135,9 @@ internal sealed record SplitGroupPayload(
             IsCompact = compacted.IsCompact,
             CompactModifiedAt = compacted.CompactModifiedAt,
             IsCollapsedToIcons = iconCollapsed.IsCollapsedToIcons,
-            IconCollapseModifiedAt = iconCollapsed.IconCollapseModifiedAt
+            IconCollapseModifiedAt = iconCollapsed.IconCollapseModifiedAt,
+            Shape = shaped.Shape,
+            ShapeModifiedAt = shaped.ShapeModifiedAt
         };
     }
 

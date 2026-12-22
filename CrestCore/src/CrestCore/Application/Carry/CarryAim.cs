@@ -111,13 +111,17 @@ internal sealed class CarryAim {
         };
     }
 
-    /// The slot among the cards the page shows for `spaceId` the pointer has
-    /// passed, left to right.
+    /// The slot among the cards the page shows for `spaceId` the pointer aims
+    /// at, and how the cards tile once it lands there; or, for a card of the
+    /// split lifted alone and held over the middle of another, the two
+    /// trading places.
     internal CarryTarget? SplitInsertTarget(Guid spaceId) {
-        List<LayoutFrame> cards = [.. scene.Cards.Where(card => card.SpaceId == spaceId && !card.Frame.IsEmpty)
-            .Select(card => card.Frame).OrderBy(frame => frame.X)];
+        List<CarryCard> cards = [.. scene.Cards.Where(card => card.SpaceId == spaceId && !card.Frame.IsEmpty)];
         if (cards.Count == 0) return null;
-        return new CarryIntoSplit(spaceId, cards.TakeWhile(frame => pointer.X > frame.MidX).Count());
+        if (Lift.Picks is null && Lift.Item is CarriedTab tab && CarrySplitLanding.Swapping(tab.TabId, pointer, cards) is { } other)
+            return new CarryIntoSplit(spaceId, 0, Swap: new CarryCardSwap(tab.TabId, other));
+        if (CarrySplitLanding.Joining(pointer, [.. cards.Select(card => card.Frame)]) is not { } landed) return null;
+        return new CarryIntoSplit(spaceId, landed.MemberIndex, landed.Shape.IsColumns ? null : landed.Shape);
     }
 
     /// How far into a row's edges its middle starts, for a row `length` long

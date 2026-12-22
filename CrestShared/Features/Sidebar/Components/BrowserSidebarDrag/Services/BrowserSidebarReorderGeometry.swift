@@ -90,6 +90,9 @@ final class BrowserSidebarReorderGeometry {
 
     struct SplitCard {
         let owner: UUID
+        /// The tab the card shows, which a split member dragged onto its
+        /// middle swaps with.
+        var tabID: UUID? = nil
         let space: BrowserSpaceRuntimeAssignment
         let frame: CGRect
     }
@@ -752,7 +755,7 @@ final class BrowserSidebarReorderGeometry {
         splitCardFrame frame: CGRect, for tabID: UUID, in space: BrowserSpaceRuntimeAssignment,
         owner: UUID
     ) {
-        splitCards[Key(id: tabID, space: space)] = SplitCard(owner: owner, space: space, frame: frame)
+        splitCards[Key(id: tabID, space: space)] = SplitCard(owner: owner, tabID: tabID, space: space, frame: frame)
     }
 
     func removeSplitCardFrame(for tabID: UUID, owner: UUID) {
@@ -776,9 +779,14 @@ final class BrowserSidebarReorderGeometry {
 
     // MARK: - Carrying
 
+    /// The cards the page shows, as the core reads them.
+    var carryCards: [CarryCard] {
+        splitCards.values.map { CarryCard(spaceID: $0.space.spaceID, frame: LayoutFrame($0.frame), tabID: $0.tabID) }
+    }
+
     /// What the registry measured, as the core reads it to aim a lift, with
-    /// the sidebar's `metrics`.
-    func scene(metrics: CarryMetrics) -> CarryScene {
+    /// the sidebar's `metrics`, over `cards` in place of the cards it measured.
+    func scene(metrics: CarryMetrics, cards: [CarryCard]? = nil) -> CarryScene {
         CarryScene(
             rows: carryRows(),
             marks: marks.values.map(\.mark),
@@ -790,7 +798,7 @@ final class BrowserSidebarReorderGeometry {
             },
             viewports: sidebarViewports.map { CarryClip(id: $0.key, frame: LayoutFrame($0.value)) },
             scrollRegions: scrollRegions.map { CarryClip(id: $0.key, frame: LayoutFrame($0.value)) },
-            cards: splitCards.values.map { CarryCard(spaceID: $0.space.spaceID, frame: LayoutFrame($0.frame)) },
+            cards: cards ?? carryCards,
             holders: holderEdges.map { CarryHolder(id: $0.key, edge: $0.value) },
             bounds: bounds.map(LayoutFrame.init),
             metrics: metrics)
