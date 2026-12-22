@@ -22,7 +22,7 @@ export interface MenuPoint {
 // #endregion
 
 /**
- * The window's menus, drawn in the interface on Crest's flyout as the Mac's
+ * The window's menus, drawn in the interface on Arma's flyout as the Mac's
  * menus wear the system's: one menu at a time, a panel where the person
  * asked for it, kept inside the window, with each submenu beside the row
  * that opens it. While a menu shows, a layer over the window takes every

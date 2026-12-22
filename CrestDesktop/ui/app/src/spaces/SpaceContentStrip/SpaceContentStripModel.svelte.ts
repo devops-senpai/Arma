@@ -15,7 +15,7 @@ import { ContentStripOrder } from "./ContentStripOrder";
 /** The window supplies the cards, appearance and focus handoff. */
 export interface SpaceContentStripProps {
     readonly spaces: readonly SpaceState[];
-    /** Whether cards embed their pages' surfaces, as inside Crest's own window. */
+    /** Whether cards embed their pages' surfaces, as inside Arma's own window. */
     readonly embedsPages: boolean;
     /** The Space the window shows, whose card is the live one. */
     readonly liveId: string;
