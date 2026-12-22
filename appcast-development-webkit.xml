@@ -6,6 +6,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.13.87</title>
+            <pubDate>Mon, 21 Dec 2026 23:02:20 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1300087</sparkle:version>
+            <sparkle:shortVersionString>0.13.87</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.13 line, synced to Crest 586a47cc0 (Crest 0.13.9 development, #1975).
+
+### Fixed
+- Arma no longer closes shortly after opening while Ad Blocking updates its filter lists or loads its rules. A list that can’t be saved keeps the copy you had and updates later.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.13.87/Arma-0.13.87.dmg" length="336976604" type="application/octet-stream" sparkle:edSignature="Kk/59NEoUiEBCVqZ3QAyfN+Zv8ykzyJeu2RCNcbTgJOjNZAlxEs4dBT/0z/jmyp8LElRDJ9pIjvJuK07ivinBQ=="/>
+        </item>
+        <item>
             <title>0.13.86</title>
             <pubDate>Sun, 20 Dec 2026 21:55:18 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1898,6 +1913,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: XDeqR3w6CcTzTHGTGSY8m3Cuc1qrahR/DEk1uVOKA+FC/uCJpWxUxvkvAAEfu84YVzz7Px1Kfu0GEMqQqHuyAg==
-length: 146698
+edSignature: Ge9zUgG7WMGbjBFJ+avTaqomuoEs21k1E8qLjxqa354LCG5KpmGYrQBjvUzY7l5p7stcr97r5YyPqD3ICr3PCg==
+length: 147793
 -->
