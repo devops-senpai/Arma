@@ -146,7 +146,7 @@ def main():
                 if not destination.is_file() or destination.read_bytes() != path.read_bytes():
                     shutil.copy(path, destination)
     for header in (repo / name for name in chromium_host.headers(host_name)):
-        destination = source / "chrome/browser/ui/crest" / header.name
+        destination = source / "chrome/browser/ui/crest" / chromium_host.installed_header_name(header)
         if not destination.is_file() or destination.read_bytes() != header.read_bytes():
             shutil.copy(header, destination)
     print("Installed host sources. Regenerate GN and build before packaging the native UI framework.")

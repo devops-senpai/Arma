@@ -207,7 +207,7 @@ export class SpaceQuestions {
             if (change.then !== null) await this.session.core.send(change.then);
         } catch (error: unknown) {
             const reason = error instanceof CoreRejection ? messageOfRejection(error.rejection) : null;
-            WindowNotices.shared.postFailure(reason ?? "Crest couldn’t change the Space’s group.");
+            WindowNotices.shared.postFailure(reason ?? "Arma couldn’t change the Space’s group.");
         }
     }
 
@@ -222,7 +222,7 @@ export class SpaceQuestions {
                     : error instanceof Error
                       ? error.message
                       : null;
-            WindowNotices.shared.postFailure(reason ?? "Crest couldn’t delete the Space.");
+            WindowNotices.shared.postFailure(reason ?? "Arma couldn’t delete the Space.");
         }
     }
 
