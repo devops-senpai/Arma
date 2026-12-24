@@ -79,7 +79,7 @@ extension TerminalPasswordsCommand {
             let space = try Self.space(for: key, sessions: sessions, terminal: terminal)
             let descriptor = try await Self.descriptor(item, username: username, in: space, terminal: terminal)
             do {
-                try await terminal.browser.deleteCredential(id: descriptor.id, in: descriptor.spaceID)
+                try await terminal.browser.passwords.deleteCredential(id: descriptor.id, in: descriptor.spaceID)
             } catch {
                 throw Refusal("Arma couldn't delete that password.")
             }
@@ -174,10 +174,15 @@ extension TerminalPasswordsCommand {
     private func list(
         in space: SpaceModel, search: String?, site: String?, terminal: BrowserMacTerminal
     ) async throws(Refusal) -> TerminalOutput {
-        let descriptors = try await Self.descriptors(in: space, terminal: terminal).filter { descriptor in
-            (search.map { descriptor.matches(settingsQuery: $0) } ?? true)
-                && (site.map { site in descriptor.origins.contains { $0.host.localizedCaseInsensitiveContains(site) } }
-                    ?? true)
+        let saved = try await Self.descriptors(in: space, terminal: terminal)
+        // The core searches and orders the logins as Settings' list does.
+        let listed = try? terminal.browser.core.query(
+            PasswordListOrder(
+                entries: saved.map { ListedPassword($0, notes: nil, concerns: []) }, search: search ?? "",
+                sort: .byName, concern: nil))
+        let found = Dictionary(uniqueKeysWithValues: saved.map { ($0.id, $0) })
+        let descriptors = (listed?.ids ?? saved.map(\.id)).compactMap { found[$0] }.filter { descriptor in
+            site.map { site in descriptor.origins.contains { $0.host.localizedCaseInsensitiveContains(site) } } ?? true
         }
         let rows = descriptors.map { descriptor in
             PasswordRow(
@@ -209,8 +214,9 @@ extension TerminalPasswordsCommand {
             let credential: BrowserCredential?
             let notes: String?
             do {
-                credential = try await terminal.browser.credential(id: descriptor.id, in: descriptor.spaceID)
-                notes = try await terminal.browser.credentialExtras(id: descriptor.id, in: descriptor.spaceID)?
+                credential = try await terminal.browser.passwords.credential(id: descriptor.id, in: descriptor.spaceID)
+                notes = try await terminal.browser.passwords.credentialExtras(
+                    id: descriptor.id, in: descriptor.spaceID)?
                     .notes.nilIfEmpty
             } catch {
                 throw Refusal("Arma couldn't read that password.")
@@ -251,23 +257,15 @@ extension TerminalPasswordsCommand {
         let password = try Self.password(account.password, in: space, terminal: terminal)
         try Self.checkNotes(account.notes)
         do {
-            var descriptor = try await terminal.browser.saveCredential(
-                username: username, password: password, for: address, in: space.id, displayName: account.title)
-            // Subdomains and notes are part of an edit, as in Settings.
-            if account.includesSubdomains == true || account.notes != nil {
-                descriptor = try await terminal.browser.editCredential(
-                    id: descriptor.id, in: space.id,
-                    edit: BrowserCredentialEdit(
-                        title: descriptor.displayName ?? "", username: descriptor.username, sites: descriptor.sites,
-                        includesSubdomains: account.includesSubdomains ?? false, password: nil,
-                        extras: account.notes.map { BrowserCredentialExtras(notes: $0, codeLink: nil) }))
-            }
+            let descriptor = try await terminal.browser.passwords.saveCredential(
+                username: username, password: password, for: address, in: space.id, displayName: account.title,
+                includesSubdomains: account.includesSubdomains ?? false, notes: account.notes ?? "")
             let id = descriptor.id.uuidString.lowercased()
             return TerminalOutput(
                 text: "Saved \(username) on \(descriptor.origin.host) (\(id.prefix(8))).", value: ["id": id])
         } catch let rejection as Rejection {
             throw Refusal(rejection.explanation)
-        } catch CredentialVaultError.insecureOrigin {
+        } catch CredentialVaultError.refused(.insecureOrigin) {
             throw Refusal("Arma saves passwords only for https websites.")
         } catch {
             throw Refusal("Arma couldn't save that password.")
@@ -281,7 +279,7 @@ extension TerminalPasswordsCommand {
     ) async throws(Refusal) -> TerminalOutput {
         let current: BrowserCredential?
         do {
-            current = try await terminal.browser.credential(id: descriptor.id, in: descriptor.spaceID)
+            current = try await terminal.browser.passwords.credential(id: descriptor.id, in: descriptor.spaceID)
         } catch {
             throw Refusal("Arma couldn't read that password.")
         }
@@ -293,10 +291,11 @@ extension TerminalPasswordsCommand {
             // Notes change alongside the code the login keeps, which stays.
             var extras: BrowserCredentialExtras?
             if let notes = changes.notes {
-                let kept = try await terminal.browser.credentialExtras(id: descriptor.id, in: descriptor.spaceID)
+                let kept = try await terminal.browser.passwords.credentialExtras(
+                    id: descriptor.id, in: descriptor.spaceID)
                 extras = BrowserCredentialExtras(notes: notes, codeLink: kept?.codeLink)
             }
-            let saved = try await terminal.browser.editCredential(
+            let saved = try await terminal.browser.passwords.editCredential(
                 id: descriptor.id, in: descriptor.spaceID,
                 edit: BrowserCredentialEdit(
                     title: changes.title ?? current.descriptor.displayName ?? "",
@@ -318,7 +317,7 @@ extension TerminalPasswordsCommand {
         in space: SpaceModel, terminal: BrowserMacTerminal
     ) async throws(Refusal) -> [CredentialDescriptor] {
         do {
-            return try await terminal.browser.savedCredentialDescriptors(in: space.id)
+            return try await terminal.browser.passwords.savedCredentialDescriptors(in: space.id)
                 .sorted { ($0.origin.host, $0.username) < ($1.origin.host, $1.username) }
         } catch {
             throw Refusal("Arma couldn't read this Space's passwords.")
@@ -396,7 +395,7 @@ extension TerminalPasswordsCommand {
         }
         do {
             return try BrowserStrongPasswordGenerator.generate(
-                from: terminal.browser.strongPasswordRecipe(generation: generation))
+                from: terminal.browser.passwords.strongPasswordRecipe(generation: generation))
         } catch {
             throw Refusal("Arma couldn't make a password.")
         }
