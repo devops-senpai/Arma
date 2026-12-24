@@ -91,14 +91,35 @@ struct SpaceTextColor: ViewModifier {
     let color: BrandColor?
     var secondary: BrandColor? = nil
 
-    @ViewBuilder
     func body(content: Content) -> some View {
+        // One modifier whatever the Space chose. A branch for each case gives
+        // the content a new identity as the window moves between a Space that
+        // chose a color and one that did not, and SwiftUI then builds the
+        // sidebar under it anew, its Space pager included, while the old one
+        // still slides; both publish into the window's one pager presentation
+        // and keep each other's observers changing until the window hangs.
+        let levels = levels
+        content.foregroundStyle(levels.primary, levels.secondary, levels.tertiary)
+    }
+
+    /// The three levels the content draws in: the colors the Space chose,
+    /// the levels of the one color it chose, or the scheme's own.
+    private var levels: (primary: AnyShapeStyle, secondary: AnyShapeStyle, tertiary: AnyShapeStyle) {
         if let secondary {
-            content.foregroundStyle(color?.color ?? Color.primary, secondary.color)
-        } else if let color {
-            content.foregroundStyle(color.color)
-        } else {
-            content
+            return (
+                AnyShapeStyle(color?.color ?? Color.primary), AnyShapeStyle(secondary.color),
+                AnyShapeStyle(secondary.color)
+            )
         }
+        if let color {
+            return (
+                AnyShapeStyle(color.color), AnyShapeStyle(color.color.secondary),
+                AnyShapeStyle(color.color.tertiary)
+            )
+        }
+        return (
+            AnyShapeStyle(HierarchicalShapeStyle.primary), AnyShapeStyle(HierarchicalShapeStyle.secondary),
+            AnyShapeStyle(HierarchicalShapeStyle.tertiary)
+        )
     }
 }
