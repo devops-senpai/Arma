@@ -19,6 +19,7 @@ public sealed record FolderContextMenu(Guid WorkspaceId, Guid WindowId, Guid Spa
             .Add(FolderMenuAction.FolderIcon.Row(subject))
             .Add(FolderMenuAction.FolderColor.Row(subject))
             .Add(FolderMenuAction.GroupColor.Row(subject))
+            .Add(FolderMenuAction.UseSpaceFolderColors.Row(subject))
             .Add(FolderMenuAction.ConvertToGroup.Row(subject))
             .Add(FolderMenuAction.ConvertToFolder.Row(subject))
             .Add(FolderMenuAction.MoveToSavedTabs.Row(subject))

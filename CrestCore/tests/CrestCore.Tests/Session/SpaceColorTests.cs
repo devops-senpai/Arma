@@ -43,7 +43,9 @@ public sealed partial class SpaceColorTests(ITestOutputHelper output) {
             int greys = colors["greys"]!.GetValue<int>();
             Add("greys", [.. Enumerable.Range(0, greys).Select(step => (double)step / (greys - 1)).Select(level => new BrandColor(level, level, level))]);
             Add("extras", [.. colors["extras"]!.AsArray().Select(extra => Numbers(extra!)).Select(rgb => new BrandColor(rgb[0], rgb[1], rgb[2]))]);
-            Add("tinctures", colors["tinctures"]!.GetValue<bool>() ? [.. Tincture.All.Select(tincture => tincture.Color)] : []);
+            // Arma's own tinctures follow Crest's in `All` and are outside the Mac's fixture.
+            Add("tinctures", colors["tinctures"]!.GetValue<bool>()
+                ? [.. Tincture.All.TakeWhile(tincture => tincture != Tincture.ArmaNavy).Select(tincture => tincture.Color)] : []);
             uint state = colors["random"]!["seed"]!.GetValue<uint>();
             double Next() {
                 state = unchecked((state * 1_664_525u) + 1_013_904_223u);

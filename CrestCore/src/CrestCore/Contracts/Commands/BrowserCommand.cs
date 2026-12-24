@@ -109,7 +109,10 @@ public sealed partial class BrowserCommand {
         ReloadOrStop,
         ShowSiteControls,
         ToggleLibrary,
-        ListExtensions
+        ListExtensions,
+        SaveSpaceTheme,
+        ImportTheme,
+        ExportTheme
     }
 
     #endregion

@@ -15,8 +15,8 @@ struct SidebarSpacePresentation: Equatable {
     init(space: SpaceModel, isUnlocked: Bool) {
         assignment = BrowserSpaceRuntimeAssignment(spaceID: space.id, profileID: space.profileID)
         self.isUnlocked = isUnlocked
-        branding = space.settings.look
-        accent = space.settings.paint.primary
+        branding = space.chosen.look
+        accent = space.chosen.paint.primary
     }
 
     func isAvailable(matching assignment: BrowserSpaceRuntimeAssignment) -> Bool {

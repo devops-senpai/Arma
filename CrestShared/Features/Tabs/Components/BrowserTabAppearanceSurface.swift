@@ -122,6 +122,8 @@ struct BrowserTabAppearanceSurface: ViewModifier {
                 )
             }
         }
+        // The Space's tab backing lies under the row's fills and glow, which draw over it.
+        .background { BrowserSidebarTabBackingPlate(cornerRadius: radius) }
     }
 
     // MARK: - Actions - Drawing

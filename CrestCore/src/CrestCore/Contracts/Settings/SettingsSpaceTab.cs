@@ -14,7 +14,7 @@ public sealed class SettingsSpaceTab {
     public static readonly SettingsSpaceTab Appearance = new(
         name: "appearance",
         title: "Appearance",
-        searchTerms: "crest studio name icon emblem colors theme banner background sidebar pattern gradient accent",
+        searchTerms: "crest studio name icon emblem colors theme banner background image picture tab backing sidebar pattern gradient accent",
         destination: SettingsDestination.Spaces);
 
     public static readonly SettingsSpaceTab Browsing = new(
