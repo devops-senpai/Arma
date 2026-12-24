@@ -35,6 +35,9 @@ final class BrowserPasswords {
     /// The saves under way, so a second save of one login waits for the first.
     var saveOperations: [BrowserCredentialSaveKey: BrowserCredentialSaveOperation] = [:]
     let isPrivateBrowsing: Bool
+    /// For a private window: the Spaces whose passwords it suggests, which
+    /// chose to be suggested in private windows. None for any other window.
+    var privateWindowPasswordSources: @MainActor () -> [UUID] = { [] }
     private let family: BrowserStoreFamily
 
     // MARK: - Initializers
@@ -162,7 +165,13 @@ final class BrowserPasswords {
     ) async throws -> [CredentialDescriptor] {
         _ = try requireSpace(spaceID)
         let origin = CredentialOrigin(url: url)
-        guard try credentialAccess(.fill, in: spaceID, origin: origin).refusal == nil else { return [] }
+        // A private window's vault holds only what other Spaces chose to
+        // suggest there, on secure sites, so its own Space's switch, which is
+        // off, is not asked.
+        let serves =
+            try isPrivateBrowsing
+            ? origin?.isSecure == true : credentialAccess(.fill, in: spaceID, origin: origin).refusal == nil
+        guard serves else { return [] }
         guard let origin else {
             throw CredentialVaultError.invalidOrigin
         }
@@ -249,10 +258,11 @@ final class BrowserPasswords {
     /// `requirements`, the limits of the field it is for. The password itself
     /// is drawn natively, so it never enters the core.
     func strongPasswordRecipe(
-        for requirements: PasswordRequirements = .none, style: PasswordStyle = .grouped
+        for requirements: PasswordRequirements = .none, style: PasswordStyle = .grouped,
+        generation: PasswordGeneration? = nil
     ) throws -> StrongPasswordRecipe {
         do {
-            return try core.query(StrongPassword(requirements: requirements, style: style))
+            return try core.query(StrongPassword(requirements: requirements, style: style, generation: generation))
         } catch {
             throw BrowserStrongPasswordGenerationError.unavailable
         }
