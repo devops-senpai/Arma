@@ -138,7 +138,8 @@ internal static partial class StoredSessionCodec {
             value[Key.Tint] is JsonObject tint ? DecodeColor(tint) : null, OptionalDate(value[Key.TintModifiedAt]),
             Flag(value[Key.IsCollapsed]) ?? false, OptionalDate(value[Key.CollapseModifiedAt]),
             Flag(value[Key.IsCompact]), OptionalDate(value[Key.CompactModifiedAt]),
-            Flag(value[Key.IsCollapsedToIcons]) ?? false, OptionalDate(value[Key.IconCollapseModifiedAt]));
+            Flag(value[Key.IsCollapsedToIcons]) ?? false, OptionalDate(value[Key.IconCollapseModifiedAt]),
+            DecodeSplitShape(value), OptionalDate(value[Key.SplitShapeModifiedAt] ?? value[Key.LegacySplitLayoutModifiedAt]));
     }
 
     internal static JsonObject Encode(SplitGroupState group) {
@@ -160,6 +161,8 @@ internal static partial class StoredSessionCodec {
         // Nor does one a bar shows whole.
         if (group.IsCollapsedToIcons) value[Key.IsCollapsedToIcons] = true;
         PutEdit(value, Key.IconCollapseModifiedAt, group.IconCollapseModifiedAt);
+        if (group.Shape is { } shape) value[Key.SplitShape] = Encode(shape);
+        PutEdit(value, Key.SplitShapeModifiedAt, group.ShapeModifiedAt);
         return value;
     }
 

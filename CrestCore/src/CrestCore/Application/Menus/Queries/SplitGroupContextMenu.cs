@@ -14,6 +14,8 @@ public sealed record SplitGroupContextMenu(Guid WorkspaceId, Guid WindowId, Guid
             .Add(SplitGroupMenuAction.Rename.Row(subject))
             .Add(SplitGroupMenuAction.ChangeIcon.Row(subject))
             .Add(SplitGroupMenuAction.ChangeColor.Row(subject))
+            .Submenu(MenuLabel.Arrange, "rectangle.split.2x2", arrange => arrange
+                .Add(SplitArrangement.For(subject.Members.Count).Select(arrangement => SplitShapeChoice.Row(subject, arrangement))))
             .Separator()
             .Add(SplitGroupMenuAction.SeparateAllTabs.Row(subject))
             .Separator()
