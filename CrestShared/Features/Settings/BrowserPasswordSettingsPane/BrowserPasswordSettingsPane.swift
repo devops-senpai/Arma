@@ -174,8 +174,8 @@ struct BrowserPasswordSettingsPane<Header: View>: View {
         }
         .sheet(item: $newPasswordPresentation) { presentation in
             BrowserNewPasswordEditor(
-                makeStrongPassword: {
-                    (try? browser.passwords.strongPasswordRecipe()).flatMap {
+                makeStrongPassword: { generation in
+                    (try? browser.passwords.strongPasswordRecipe(generation: generation)).flatMap {
                         try? BrowserStrongPasswordGenerator.generate(from: $0)
                     }
                 },
@@ -698,7 +698,7 @@ struct BrowserPasswordSettingsPane<Header: View>: View {
             let selectedSpaceID
         else {
             if case .failure = result {
-                credentials.errorMessage = String(localized: "Crest couldn’t open that password file.")
+                credentials.errorMessage = String(localized: "Arma couldn’t open that password file.")
             }
             return
         }
