@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "space-switch-no-longer-freezes",
+      "category": "fixed",
+      "message": "Switching Spaces no longer freezes a window that was mid-slide between Spaces.",
+      "platforms": ["mac"]
+    }
+  ]
+}
