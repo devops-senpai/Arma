@@ -57,6 +57,10 @@ final class BrowserCredentialSpaceStore {
     var importReview: BrowserCredentialImportReview?
 
     @ObservationIgnored private let browser: BrowserStore
+    /// Counts the loads begun. A Keychain read doesn't stop when SwiftUI
+    /// cancels the load it belongs to, so a load that resumes after a later
+    /// one began compares against this and writes nothing.
+    @ObservationIgnored private var loadGeneration = 0
 
     /// The Spaces whose stored spellings this launch already mended.
     private static var respelledSpaces: Set<UUID> = []
@@ -104,6 +108,8 @@ final class BrowserCredentialSpaceStore {
         in spaceID: UUID?,
         accessController: BrowserSpaceAccessController
     ) async {
+        loadGeneration &+= 1
+        let generation = loadGeneration
         guard let spaceID,
             unlockedSpace(spaceID, accessController: accessController) != nil
         else {
@@ -112,13 +118,18 @@ final class BrowserCredentialSpaceStore {
         }
         isLoading = true
         errorMessage = nil
-        defer { isLoading = false }
+        defer {
+            if generation == loadGeneration { isLoading = false }
+        }
         do {
             // Old spellings of IP addresses are mended once per launch.
             if Self.respelledSpaces.insert(spaceID).inserted {
                 _ = try? await browser.passwords.respellCredentials(in: spaceID)
             }
             let inventory = try await browser.passwords.savedCredentialInventory(in: spaceID)
+            // A later load owns the store now, and clearing for a Space change
+            // or lock was that load's to do.
+            guard generation == loadGeneration else { return }
             guard !Task.isCancelled,
                 unlockedSpace(spaceID, accessController: accessController) != nil
             else {
@@ -129,9 +140,11 @@ final class BrowserCredentialSpaceStore {
             unreadableCount = inventory.unreadableCount
             extras = inventory.extras
             await readNotes(in: spaceID, accessController: accessController)
+            guard generation == loadGeneration else { return }
             await checkHealth(in: spaceID, accessController: accessController)
             await orderList()
         } catch {
+            guard generation == loadGeneration else { return }
             guard !Task.isCancelled,
                 unlockedSpace(spaceID, accessController: accessController) != nil
             else {
@@ -140,7 +153,7 @@ final class BrowserCredentialSpaceStore {
             }
             descriptors = []
             unreadableCount = 0
-            errorMessage = String(localized: "Crest couldn’t read this Space’s saved-password metadata.")
+            errorMessage = String(localized: "Arma couldn’t read this Space’s saved-password metadata.")
         }
     }
 
@@ -215,7 +228,7 @@ final class BrowserCredentialSpaceStore {
                 )
                 await load(in: spaceID, accessController: accessController)
             } catch {
-                errorMessage = String(localized: "Crest couldn’t delete that password from this Space.")
+                errorMessage = String(localized: "Arma couldn’t delete that password from this Space.")
             }
         }
     }
@@ -233,7 +246,7 @@ final class BrowserCredentialSpaceStore {
                 try await browser.passwords.deleteUnreadableCredentials(in: spaceID)
                 await load(in: spaceID, accessController: accessController)
             } catch {
-                errorMessage = String(localized: "Crest couldn’t remove the passwords it can’t read.")
+                errorMessage = String(localized: "Arma couldn’t remove the passwords it can’t read.")
             }
         }
     }
@@ -255,7 +268,7 @@ final class BrowserCredentialSpaceStore {
                 try await browser.setCrestPasswordSynchronization(enabled, in: spaceID)
                 await load(in: spaceID, accessController: accessController)
             } catch {
-                errorMessage = String(localized: "Crest couldn’t update iCloud synchronization.")
+                errorMessage = String(localized: "Arma couldn’t update iCloud synchronization.")
             }
         }
     }
@@ -300,13 +313,13 @@ final class BrowserCredentialSpaceStore {
         } catch BrowserCredentialSensitiveAccessError.authenticationDenied {
             return false
         } catch {
-            errorMessage = String(localized: "Crest couldn’t authenticate and export this Space’s passwords.")
+            errorMessage = String(localized: "Arma couldn’t authenticate and export this Space’s passwords.")
             return false
         }
     }
 
     func reportExportFailure() {
-        errorMessage = String(localized: "Crest couldn’t export those passwords.")
+        errorMessage = String(localized: "Arma couldn’t export those passwords.")
     }
 
     func prepareImport(
@@ -343,7 +356,7 @@ final class BrowserCredentialSpaceStore {
         } catch BrowserCredentialSensitiveAccessError.authenticationDenied {
             return
         } catch {
-            errorMessage = String(localized: "Crest couldn’t read this Space’s passwords.")
+            errorMessage = String(localized: "Arma couldn’t read this Space’s passwords.")
             return
         }
         guard isStillSelected(), browser.spaceModel(matching: assignment) != nil else { return }
@@ -367,7 +380,7 @@ final class BrowserCredentialSpaceStore {
                 errorMessage = rejection.explanation
             }
         } catch {
-            errorMessage = String(localized: "Crest couldn’t read that password file.")
+            errorMessage = String(localized: "Arma couldn’t read that password file.")
         }
     }
 
@@ -432,7 +445,7 @@ final class BrowserCredentialSpaceStore {
         } catch BrowserCredentialSensitiveAccessError.authenticationDenied {
             return
         } catch {
-            errorMessage = String(localized: "Crest couldn’t read this Space’s passwords. Nothing was imported.")
+            errorMessage = String(localized: "Arma couldn’t read this Space’s passwords. Nothing was imported.")
             return
         }
         guard plan.matchesExistingInventory(currentInventory) else {
@@ -524,7 +537,7 @@ final class BrowserCredentialSpaceStore {
             await load(in: spaceID, accessController: accessController)
             return true
         } catch {
-            errorMessage = String(localized: "Crest couldn’t delete every selected password.")
+            errorMessage = String(localized: "Arma couldn’t delete every selected password.")
             await load(in: spaceID, accessController: accessController)
             return false
         }
@@ -555,7 +568,7 @@ final class BrowserCredentialSpaceStore {
             BrowserNoticeCenter.shared.post(.passwordsMoved(count: ids.count, to: target.settings.name))
             return true
         } catch {
-            errorMessage = String(localized: "Crest couldn’t move every selected password.")
+            errorMessage = String(localized: "Arma couldn’t move every selected password.")
             await load(in: spaceID, accessController: accessController)
             return false
         }
