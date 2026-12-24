@@ -5467,9 +5467,6 @@
     "Division" : {
 
     },
-    "Do you want to try to reopen them?" : {
-
-    },
     "Dock Sidebar" : {
 
     },
@@ -5480,9 +5477,6 @@
 
     },
     "Don’t ask again until it disconnects" : {
-
-    },
-    "Don’t Reopen" : {
 
     },
     "Don't Share" : {
@@ -13261,12 +13255,6 @@
         }
       }
     },
-    "Shift (⇧)" : {
-
-    },
-    "Shift-click" : {
-
-    },
     "shift" : {
       "localizations" : {
         "ar" : {
@@ -15044,6 +15032,12 @@
           }
         }
       }
+    },
+    "The other key opens a new tab. Hold Option to drag the link itself." : {
+
+    },
+    "The other key opens the link in a new tab." : {
+
     },
     "The others fill its place while it can’t be used. It comes back once you’ve moved away." : {
 

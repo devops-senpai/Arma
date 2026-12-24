@@ -14,13 +14,17 @@ final class AgentLineChannel: @unchecked Sendable {
 
     private let input: Int32
     private let output: Int32
+    private let maximumLineLength: Int
     private let writing = NSLock()
 
     // MARK: - Initializers
 
-    init(input: Int32, output: Int32) {
+    /// A channel over `input` and `output` that ends at a line longer than
+    /// `maximumLineLength`.
+    init(input: Int32, output: Int32, maximumLineLength: Int = AgentLineChannel.maximumLineLength) {
         self.input = input
         self.output = output
+        self.maximumLineLength = maximumLineLength
     }
 
     // MARK: - Actions - Reading
@@ -29,6 +33,7 @@ final class AgentLineChannel: @unchecked Sendable {
     /// long.
     func lines() -> AsyncStream<Data> {
         let input = input
+        let maximumLineLength = maximumLineLength
         return AsyncStream { continuation in
             Thread.detachNewThread {
                 var pending = Data()
@@ -37,13 +42,20 @@ final class AgentLineChannel: @unchecked Sendable {
                     let count = read(input, &buffer, buffer.count)
                     if count < 0, errno == EINTR { continue }
                     guard count > 0 else { break }
+                    // A long line arrives in many reads; the bytes held from
+                    // the last reads have been searched already, so each byte
+                    // is searched once.
+                    var searched = pending.count
                     pending.append(contentsOf: buffer[0..<count])
-                    while let newline = pending.firstIndex(of: 0x0A) {
+                    while let newline = pending[pending.index(pending.startIndex, offsetBy: searched)...].firstIndex(
+                        of: 0x0A)
+                    {
                         let line = pending[pending.startIndex..<newline]
                         pending.removeSubrange(pending.startIndex...newline)
+                        searched = 0
                         if !line.isEmpty { continuation.yield(Data(line)) }
                     }
-                    if pending.count > Self.maximumLineLength { break }
+                    if pending.count > maximumLineLength { break }
                 }
                 continuation.finish()
             }
