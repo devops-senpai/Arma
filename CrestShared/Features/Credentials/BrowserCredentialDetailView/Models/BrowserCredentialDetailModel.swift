@@ -39,6 +39,8 @@ struct BrowserCredentialDraft: Equatable {
     var username: String
     var password: String
     var sites: [String]
+    /// Whether the login also fills the hosts under its sites.
+    var includesSubdomains = false
     var notes: String
     /// The `otpauth` link of the login's code, or nil for none.
     var codeLink: String?
@@ -290,6 +292,7 @@ final class BrowserCredentialDetailModel {
             self.draft = BrowserCredentialDraft(
                 title: self.descriptor.displayName ?? "", username: self.descriptor.username,
                 password: credential.password, sites: self.descriptor.sites.map(\.description),
+                includesSubdomains: self.descriptor.includesSubdomains,
                 notes: extras?.notes ?? "", codeLink: extras?.codeLink)
         }
     }
@@ -325,7 +328,8 @@ final class BrowserCredentialDetailModel {
             descriptor = try await saveEdit(
                 descriptor.id, spaceAssignment,
                 BrowserCredentialEdit(
-                    title: draft.title, username: draft.username, sites: sites, password: draft.password,
+                    title: draft.title, username: draft.username, sites: sites,
+                    includesSubdomains: draft.includesSubdomains, password: draft.password,
                     extras: extras == revealedExtras ? nil : extras))
             revealedExtras = extras
             if let extras {
@@ -334,6 +338,11 @@ final class BrowserCredentialDetailModel {
             }
             self.draft = nil
             return true
+        } catch let rejection as Rejection {
+            errorMessage =
+                rejection.message.map { String(localized: $0) }
+                ?? String(localized: "Crest couldn’t save those changes.")
+            return false
         } catch {
             errorMessage = String(localized: "Crest couldn’t save those changes.")
             return false
