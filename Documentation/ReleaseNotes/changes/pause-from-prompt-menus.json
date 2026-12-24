@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "pause-from-prompt-menus",
+      "category": "improved",
+      "message": "Pausing Arma's password prompts on a tab now sits in the prompts themselves: a pause button beside Close at the foot of the fill popups, and the Save Password prompt's menu. Closing a prompt no longer raises a separate offer.",
+      "platforms": ["mac", "ios"]
+    }
+  ]
+}
