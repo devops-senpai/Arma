@@ -67,6 +67,7 @@ final class BrowserMacTerminal {
         case .site(let site): try await site.run(in: self)
         case .theme(let theme): try theme.run(in: self)
         case .crest(let crest): try crest.run(in: self)
+        case .passwords(let passwords): try await passwords.run(in: self)
         }
     }
 
@@ -246,20 +247,24 @@ final class BrowserMacTerminal {
     }
 
     /// Puts `tabs` of `space` in `placement`'s section, in folder `folderID`
-    /// there, where `anchor` says, as a drop in the sidebar would. Each tab
-    /// moves on its own: a drop files the sidebar's selection in one intent,
-    /// which the core takes only from the window that made the selection,
-    /// and the terminal's store is the app's own window's, which may show
-    /// another Space than the tab's. Only a place before a folder's row
-    /// needs that intent, which names the folder.
+    /// there, where `anchor` says, as a drop in the sidebar would. A place
+    /// before a folder's row needs the intent a drop files a selection with,
+    /// which names the folder; the core takes it only from a window showing
+    /// the Space, and the terminal's store is the app's own window's, so when
+    /// that window shows another Space each tab moves on its own instead.
     func file(
         _ tabs: [UUID], in space: SpaceModel, placement: TabPlacement, folderID: UUID?, anchor: RowAnchor
     ) -> Bool {
-        guard anchor.beforeFolderID == nil else {
-            return browser.fileTabs(
-                tabs, matching: BrowserSpaceRuntimeAssignment(spaceID: space.id, profileID: space.profileID),
-                into: folderID, location: placement == .saved ? .saved : .current, before: anchor.beforeTabID,
-                beforeFolderID: anchor.beforeFolderID)
+        if anchor.beforeFolderID != nil,
+            browser.family.send(
+                FileTabs(
+                    workspaceID: browser.family.workspaceID, windowID: browser.windowID, spaceID: space.id,
+                    selection: TabSelection(tabIDs: tabs, folderIDs: [], memberTabIDs: tabs), placement: placement,
+                    folderID: folderID, beforeTabID: anchor.beforeTabID, beforeFolderID: anchor.beforeFolderID,
+                    leavesSplits: false),
+                from: browser)
+        {
+            return true
         }
         return tabs.allSatisfy {
             browser.moveSessionTab(
