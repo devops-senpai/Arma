@@ -3,7 +3,7 @@ namespace CrestCore.Contracts;
 /// What the surface that shows a sidebar menu can do for its rows, which only
 /// the platform knows. A surface that says nothing picks items for the
 /// sidebar's selection where the platform's menus select.
-public sealed record SidebarMenuSurface(bool SelectsItems = true) {
+public sealed record SidebarMenuSurface(bool SelectsItems = true, bool OpensWindows = true, bool CarriesCards = true) {
     #region Static Variables
 
     /// A surface that does everything, as a row or a choice that names none.

@@ -8,12 +8,14 @@ extension PlatformAction {
         switch self {
         case .addFolderToSidebarSelection(let action): action.perform(on: turn)
         case .addTabToSidebarSelection(let action): action.perform(on: turn)
+        case .beginCardCarry(let action): action.perform(on: turn)
         case .beginFolderRename(let action): action.perform(on: turn)
         case .beginSplitGroupRename(let action): action.perform(on: turn)
         case .beginTabRename(let action): action.perform(on: turn)
         case .clearSidebarSelection(let action): action.perform(on: turn)
         case .confirmDeleteFolder(let action): action.perform(on: turn)
         case .copyLinkURLs(let action): action.perform(on: turn)
+        case .openTabInOwnWindow(let action): action.perform(on: turn)
         case .pickFolderColor(let action): action.perform(on: turn)
         case .pickFolderIcon(let action): action.perform(on: turn)
         case .pickSplitGroupColor(let action): action.perform(on: turn)
@@ -27,6 +29,7 @@ extension PlatformAction {
         case .showRejectionNotice(let action): action.perform(on: turn)
         case .stopHostTabSharing(let action): action.perform(on: turn)
         case .unloadHostTabs(let action): action.perform(on: turn)
+        case .useSpaceFolderColors(let action): action.perform(on: turn)
         default: assertionFailure("No sidebar menu performs \(self).")
         }
     }

@@ -36,9 +36,18 @@ struct BrowserSidebarMenuHost {
 
     // MARK: - Actions - Reading
 
-    /// What the core leaves out or dims because this surface can't do it.
+    /// What the core leaves out or dims because this surface can't do it: a
+    /// window that lets no tab go opens none of its own, and only the Mac's
+    /// content area carries a card.
     var surface: SidebarMenuSurface {
-        SidebarMenuSurface(selectsItems: allowsMultiSelection)
+        #if os(macOS)
+            let carriesCards = sidebarInteraction != nil
+        #else
+            let carriesCards = false
+        #endif
+        return SidebarMenuSurface(
+            selectsItems: allowsMultiSelection, opensWindows: context.openInNewWindow != nil, carriesCards: carriesCards
+        )
     }
 
     /// The menu of `subject`, or of the window's selection while it holds it.
