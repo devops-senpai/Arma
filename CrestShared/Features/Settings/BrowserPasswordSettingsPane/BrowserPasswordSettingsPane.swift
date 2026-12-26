@@ -751,7 +751,9 @@ struct BrowserPasswordSettingsPane<Header: View>: View {
         do {
             try await browser.passwords.saveCredential(
                 username: added.username, password: added.password, for: added.address, in: spaceID,
-                displayName: added.title)
+                displayName: added.title, includesSubdomains: added.includesSubdomains, notes: added.notes)
+        } catch let rejection as Rejection {
+            return rejection.message.map { String(localized: $0) } ?? String(localized: "Crest couldn’t save this.")
         } catch {
             return String(localized: "Crest couldn’t save this.")
         }
