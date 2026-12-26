@@ -22,12 +22,20 @@ extension BrowserCredentialSavePrompt {
         model.phase == .create || model.phase == .update
     }
 
+    /// Whether a save runs, when the prompt stays until it ends.
+    var isSaving: Bool {
+        if case .saving = model.phase { return true }
+        return false
+    }
+
     /// The ✕ at the card's corner, set as a notification's is. The touch band
     /// has its own close in its header.
     @ViewBuilder
     var closeButton: some View {
         if metrics.surfaceStyle == .panel {
-            Button(action: answerDismiss) {
+            // Closing holds the password for the address field's key, as Not
+            // Now does, and offers to pause the prompts where the shell can.
+            Button(action: port.close ?? answerDismiss) {
                 Image(systemName: "xmark")
                     .font(.system(size: BrowserCredentialPromptMetrics.closeGlyphSize, weight: .bold))
             }
@@ -41,7 +49,7 @@ extension BrowserCredentialSavePrompt {
             .offset(
                 x: -BrowserCredentialPromptMetrics.closeButtonInset, y: -BrowserCredentialPromptMetrics.closeButtonInset
             )
-            .disabled(model.isBusy)
+            .disabled(isSaving)
             .help(Text("Close"))
             .accessibilityLabel(Text("Close"))
             .accessibilityIdentifier("crest-password-save-close")
