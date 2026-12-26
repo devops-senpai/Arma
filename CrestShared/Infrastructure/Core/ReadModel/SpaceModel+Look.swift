@@ -4,8 +4,16 @@ import Foundation
 extension SpaceModel {
     // MARK: - Variables
 
-    /// The look as the person chose it.
-    var chosen: PaintedLook { PaintedLook(look: settings.look, paint: settings.paint) }
+    /// The look as the person chose it for the windows' appearance now: the
+    /// look they chose for dark windows while the windows are dark and the
+    /// Space keeps one, else its look. Editors and exports read `settings`
+    /// themselves; everything that draws reads this.
+    var chosen: PaintedLook {
+        guard BrowserDeviceAppearanceStore.shared.shownColorScheme == .dark, settings.darkBranding != nil else {
+            return PaintedLook(look: settings.look, paint: settings.paint)
+        }
+        return settings.darkLook.painted
+    }
 
     /// The look as the windows' appearance shows it now: as chosen in light,
     /// and in dark with its colors dimmed as far as the device asks.
