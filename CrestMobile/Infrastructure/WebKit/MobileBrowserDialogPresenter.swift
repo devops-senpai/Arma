@@ -50,6 +50,7 @@ struct MobileBrowserDialogPresenter {
     func presentAlert(
         message: String,
         request: URLRequest,
+        in window: UIWindow?,
         display: PromptDisplay? = nil,
         dismissal: BrowserPromptDismissal? = nil,
         completion: @escaping @MainActor @Sendable () -> Void
@@ -64,12 +65,13 @@ struct MobileBrowserDialogPresenter {
                 title: display?.actions.first(where: \.isDefault)?.title ?? String(localized: PromptLabel.okay.text),
                 style: .default
             ) { _ in completion() })
-        present(alert, dismissal: dismissal, fallback: completion)
+        present(alert, in: window, dismissal: dismissal, fallback: completion)
     }
 
     func presentConfirmation(
         message: String,
         request: URLRequest,
+        in window: UIWindow?,
         display: PromptDisplay? = nil,
         dismissal: BrowserPromptDismissal? = nil,
         completion: @escaping @MainActor @Sendable (Bool) -> Void
@@ -89,7 +91,7 @@ struct MobileBrowserDialogPresenter {
                 title: display?.actions.first(where: \.isDefault)?.title ?? String(localized: PromptLabel.okay.text),
                 style: .default
             ) { _ in completion(true) })
-        present(alert, dismissal: dismissal) { completion(false) }
+        present(alert, in: window, dismissal: dismissal) { completion(false) }
     }
 
     /// Asks whether to leave a page that may lose what was typed into it. Stay
@@ -123,6 +125,7 @@ struct MobileBrowserDialogPresenter {
         message: String,
         defaultText: String?,
         request: URLRequest,
+        in window: UIWindow?,
         display: PromptDisplay? = nil,
         dismissal: BrowserPromptDismissal? = nil,
         completion: @escaping @MainActor @Sendable (String?) -> Void
@@ -145,7 +148,7 @@ struct MobileBrowserDialogPresenter {
             ) { [weak alert] _ in
                 completion(alert?.textFields?.first?.text)
             })
-        present(alert, dismissal: dismissal) { completion(nil) }
+        present(alert, in: window, dismissal: dismissal) { completion(nil) }
     }
 
     /// Keeps the originating web request alive while the person repairs the
@@ -173,7 +176,7 @@ struct MobileBrowserDialogPresenter {
                 UIAlertAction(title: String(localized: "Open Settings"), style: .default) { _ in
                     continuation.resume(returning: true)
                 })
-            present(alert) {
+            present(alert, in: window) {
                 continuation.resume(returning: false)
             }
         }
@@ -199,7 +202,8 @@ struct MobileBrowserDialogPresenter {
     func presentExternalApplicationPermission(
         origin: SiteOrigin,
         destinationURL: URL,
-        spaceName: String
+        spaceName: String,
+        in window: UIWindow?
     ) async -> BrowserExternalSchemePromptResponse {
         let scheme = destinationURL.scheme?.lowercased() ?? "link"
         return await withCheckedContinuation { continuation in
@@ -223,7 +227,7 @@ struct MobileBrowserDialogPresenter {
                 UIAlertAction(title: String(localized: "Always Allow"), style: .default) { _ in
                     continuation.resume(returning: .openAndRemember)
                 })
-            present(alert) {
+            present(alert, in: window) {
                 continuation.resume(returning: .cancel)
             }
         }
@@ -244,6 +248,7 @@ struct MobileBrowserDialogPresenter {
     func presentHTTPAuthentication(
         prompt: BrowserHTTPAuthenticationPrompt,
         spaceName: String,
+        in window: UIWindow?,
         dismissal: BrowserPromptDismissal? = nil
     ) async -> BrowserHTTPAuthenticationPromptResponse? {
         let descriptor = prompt.descriptor
@@ -302,7 +307,7 @@ struct MobileBrowserDialogPresenter {
                     })
             }
             dismissal?.attach { answer.resume(nil) }
-            present(alert, dismissal: dismissal) { answer.resume(nil) }
+            present(alert, in: window, dismissal: dismissal) { answer.resume(nil) }
         }
     }
 
@@ -360,11 +365,12 @@ struct MobileBrowserDialogPresenter {
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
-        present(alert, fallback: {})
+        present(alert, in: window, fallback: {})
     }
 
     private func present(
         _ alert: UIAlertController,
+        in window: UIWindow?,
         dismissal: BrowserPromptDismissal? = nil,
         fallback: @escaping @MainActor @Sendable () -> Void
     ) {
@@ -382,9 +388,10 @@ struct MobileBrowserDialogPresenter {
     /// `fallback` when there is none to present it over.
     func present(
         _ viewController: UIViewController,
+        in window: UIWindow? = nil,
         fallback: @escaping @MainActor @Sendable () -> Void
     ) {
-        present(viewController, from: nil, fallback: fallback)
+        present(viewController, in: window, from: nil, fallback: fallback)
     }
 
     /// Presents `viewController` over the top view controller, or calls
@@ -393,6 +400,7 @@ struct MobileBrowserDialogPresenter {
     /// bottom of the window without one.
     func present(
         _ viewController: UIViewController,
+        in window: UIWindow?,
         from source: CGRect?,
         fallback: @escaping @MainActor @Sendable () -> Void
     ) {
