@@ -4,8 +4,9 @@ namespace CrestCore.Contracts;
 /// the platform knows. A surface that says nothing picks items for the
 /// sidebar's selection where the platform's menus select. One that
 /// `PicksByTapping` picks them in a mode of its own, which a menu's Select
-/// starts.
-public sealed record SidebarMenuSurface(bool SelectsItems = true, bool PicksByTapping = false) {
+/// starts. Arma's surfaces say whether they open windows and carry cards.
+public sealed record SidebarMenuSurface(
+    bool SelectsItems = true, bool OpensWindows = true, bool CarriesCards = true, bool PicksByTapping = false) {
     #region Static Variables
 
     /// A surface that does everything, as a row or a choice that names none.

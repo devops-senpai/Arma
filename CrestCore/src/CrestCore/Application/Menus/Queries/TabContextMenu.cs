@@ -53,9 +53,11 @@ public sealed record TabContextMenu(Guid WorkspaceId, Guid WindowId, Guid SpaceI
                     destinations.Separator().Add(run.Select(destination => TabToSpaceChoice.Row(subject, destination)));
             });
         return menu.Separator()
+            .Add(TabMenuAction.OpenInNewWindow.Row(subject))
             .Add(TabMenuAction.SplitWithCurrentTab.Row(subject))
             .Add(TabMenuAction.MoveLeft.Row(subject))
             .Add(TabMenuAction.MoveRight.Row(subject))
+            .Add(TabMenuAction.MoveCard.Row(subject))
             .Add(TabMenuAction.RemoveFromSplit.Row(subject))
             .Separator()
             .Add(TabMenuAction.KeepLoaded.Row(subject))

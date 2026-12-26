@@ -8,11 +8,13 @@ extension PlatformAction {
         switch self {
         case .addFolderToSidebarSelection(let action): action.perform(on: turn)
         case .addTabToSidebarSelection(let action): action.perform(on: turn)
+        case .beginCardCarry(let action): action.perform(on: turn)
         case .beginFolderRename(let action): action.perform(on: turn)
         case .beginSplitGroupRename(let action): action.perform(on: turn)
         case .beginTabRename(let action): action.perform(on: turn)
         case .confirmDeleteFolder(let action): action.perform(on: turn)
         case .copyLinkURLs(let action): action.perform(on: turn)
+        case .openTabInOwnWindow(let action): action.perform(on: turn)
         case .pickFolderColor(let action): action.perform(on: turn)
         case .pickFolderIcon(let action): action.perform(on: turn)
         case .pickSplitGroupColor(let action): action.perform(on: turn)
@@ -22,6 +24,7 @@ extension PlatformAction {
         case .returnHostTabToSavedAddress(let action): action.perform(on: turn)
         case .selectAllSidebarItems(let action): action.perform(on: turn)
         case .stopHostTabSharing(let action): action.perform(on: turn)
+        case .useSpaceFolderColors(let action): action.perform(on: turn)
         // The window, its store and its pages follow these, which a row whose
         // pages were asked first asks for later.
         case .clearSidebarSelection, .offerClearUndo, .reselectSidebarItems, .showRejectionNotice, .unloadHostTabs:

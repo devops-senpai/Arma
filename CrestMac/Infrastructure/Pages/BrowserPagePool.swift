@@ -95,6 +95,9 @@ final class BrowserPagePool:
     /// The window's presentation installs it. Without one, such a page has
     /// nowhere to show and goes.
     @ObservationIgnored var popupWindowPresenter: ((BrowserQuickWindowRequest) -> Void)?
+    /// Opens a link in a window of its own over a Space, where this pool's
+    /// window opens them. The window's presentation installs it.
+    @ObservationIgnored var linkWindowPresenter: ((URL, UUID) -> Bool)?
     /// The window's transient browsing, which its pages open Peeks through and
     /// which says what Peeks it shows. Nil where nothing shows a Peek.
     @ObservationIgnored private weak var transientBrowsing: BrowserTransientBrowsingCoordinator?
@@ -1049,7 +1052,11 @@ final class BrowserPagePool:
             spaceID: space.id,
             profileID: space.profileID,
             spaceName: space.settings.name,
-            allowsCredentialAccess: !workspaceKind.isPrivate,
+            // A private window suggests only what other Spaces chose to, and
+            // saves nothing.
+            allowsCredentialAccess: !workspaceKind.isPrivate
+                || !browser.passwords.privateWindowPasswordSources().isEmpty,
+            allowsCredentialSaving: !workspaceKind.isPrivate,
             isCredentialAccessEnabled:
                 space.settings.credentialPreferences.isEnabled,
             defaultPageZoom: pageZoomPreferences.defaultZoom,

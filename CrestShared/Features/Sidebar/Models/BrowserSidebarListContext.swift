@@ -32,6 +32,9 @@ struct BrowserSidebarListContext {
     /// How a saved or pinned tab gets back to the page it was saved from, where
     /// the host offers it.
     var restoreSavedLocation: ((UUID) -> Void)? = nil
+    /// Moves a tab into a window of its own, where the host's window lets
+    /// its tabs go.
+    var openInNewWindow: ((UUID) -> Void)? = nil
     /// Whether the rows stand for the Space as its sidebar would with the
     /// window showing it, while the window shows another: they act on it, and
     /// show the tab it would show. The Space manager draws every Space so.
