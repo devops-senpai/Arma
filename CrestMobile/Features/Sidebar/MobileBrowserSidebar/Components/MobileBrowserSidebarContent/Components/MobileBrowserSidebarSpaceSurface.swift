@@ -13,6 +13,11 @@ struct MobileBrowserSidebarSpaceSurface: View {
             configuration: configuration,
             space: space
         )
+        .modifier(
+            SpaceTextColor(
+                color: space.settings.shownLook.sidebarTextColor,
+                secondary: space.settings.shownLook.sidebarSecondaryTextColor)
+        )
         .environment(\.colorScheme, spaceColorScheme)
         .environment(\.spaceIconTakesTextColor, !space.settings.paint.iconShows(over: colorScheme))
         // Blur and redaction are drawing effects; rows still run their tasks.

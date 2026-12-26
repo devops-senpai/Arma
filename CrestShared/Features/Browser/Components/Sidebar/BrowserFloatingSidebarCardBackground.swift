@@ -12,7 +12,7 @@ struct BrowserFloatingSidebarCardBackground: View {
             platformBackground
 
             if let space {
-                BrowserSpaceBannerBackground(look: space.shown)
+                BrowserSpaceBackdropLayer(spaceID: space.id, look: space.shown)
                     .opacity(Self.spaceThemeOpacity)
             }
 

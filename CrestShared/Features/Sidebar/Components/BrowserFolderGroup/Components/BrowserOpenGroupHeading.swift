@@ -41,7 +41,8 @@ struct BrowserOpenGroupHeading: View {
                 || interaction.isConfirmingDeletion.wrappedValue
             {
                 BrowserDeferredFolderHeaderPresentations(
-                    folder: folder, space: configuration.context.space, interaction: interaction)
+                    folder: folder, space: configuration.context.space, interaction: interaction,
+                    configuration: configuration)
             }
         }
         .onAppear(perform: interaction.beginTitleEditingIfNeeded)

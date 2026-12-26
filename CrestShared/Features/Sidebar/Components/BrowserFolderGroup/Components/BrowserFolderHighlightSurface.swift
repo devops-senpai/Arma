@@ -11,6 +11,9 @@ struct BrowserFolderHighlightSurface: ViewModifier {
 
     let color: BrandColor
     let intensity: Double
+    /// A theme's fill color and opacity in place of `color` and `intensity`'s.
+    var highlightColor: BrandColor? = nil
+    var highlightOpacity: Double? = nil
     var textColorMode: SpaceTextColorMode = .automatic
     var showsFill = true
     var showsBorders = true
@@ -38,14 +41,22 @@ struct BrowserFolderHighlightSurface: ViewModifier {
 
     /// The surface as the core paints it. The tint lies over the material,
     /// which reads in its material color. It tracks whether the windows dim
-    /// Space colors, not how far.
+    /// Space colors, not how far. A theme's highlight color stands in for the
+    /// folder's where the Space wears one.
     private var paint: FolderSurfacePaint {
         Self.paints.answer(
             to: FolderSurface(
-                color: color, behind: parentBackgroundColor, intensity: intensity, textMode: textColorMode,
-                dimsSpaceColors: BrowserDeviceAppearanceStore.shared.dimsSpaceColors, content: colorScheme.textTone,
+                color: highlightColor ?? color, behind: parentBackgroundColor, intensity: intensity,
+                textMode: textColorMode, dimsSpaceColors: BrowserDeviceAppearanceStore.shared.dimsSpaceColors,
+                content: colorScheme.textTone,
                 material: SurfaceTone.shownScheme(over: colorScheme, window: deviceColorScheme).textTone,
                 reducesTransparency: reduceTransparency, showsFill: showsFill))
+    }
+
+    /// The fill's opacity: the theme's own where it names one, else the
+    /// core's for the intensity.
+    private func fillOpacity(_ paint: FolderSurfacePaint) -> Double {
+        dressedFillOpacity(reducingTransparency: reduceTransparency) ?? paint.fillOpacity
     }
 
     private var shape: RoundedRectangle {
@@ -58,7 +69,7 @@ struct BrowserFolderHighlightSurface: ViewModifier {
         content
             .background {
                 if showsFill {
-                    CrestSurfaceLayer(shape: shape, tint: color.color.opacity(paint.fillOpacity))
+                    CrestSurfaceLayer(shape: shape, tint: (highlightColor ?? color).color.opacity(fillOpacity(paint)))
                         .overlay {
                             if emphasisOpacity > 0 { shape.fill(.primary.opacity(emphasisOpacity)) }
                         }

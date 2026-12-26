@@ -32,11 +32,11 @@ public sealed partial class FolderMenuAction {
         symbol: "face.smiling", subject => new PickFolderIcon(subject.SpaceId, subject.Folder.Id),
         offers: subject => subject.Kind.ShowsArtwork);
 
-    public static readonly FolderMenuAction FolderColor = Requesting(name: "folderColor", MenuLabel.FolderColor,
+    public static readonly FolderMenuAction FolderColor = Requesting(name: "folderColor", MenuLabel.EditAppearance,
         symbol: "paintpalette", subject => new PickFolderColor(subject.SpaceId, subject.Folder.Id),
         Of(FolderKind.Folder));
 
-    public static readonly FolderMenuAction GroupColor = Requesting(name: "groupColor", MenuLabel.GroupColor,
+    public static readonly FolderMenuAction GroupColor = Requesting(name: "groupColor", MenuLabel.EditAppearance,
         symbol: "paintpalette", subject => new PickFolderColor(subject.SpaceId, subject.Folder.Id),
         Of(FolderKind.Group));
 

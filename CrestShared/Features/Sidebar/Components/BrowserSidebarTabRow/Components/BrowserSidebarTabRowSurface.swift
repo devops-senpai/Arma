@@ -247,7 +247,7 @@ private struct BrowserSidebarTabRowAppearance: ViewModifier {
     }
 
     private var accent: Color {
-        let own = configuration.spacePresentation?.accent ?? configuration.context.space.settings.paint.primary
+        let own = configuration.spacePresentation?.accent ?? configuration.context.space.chosen.paint.primary
         return (BrowserDeviceAppearanceStore.shared.tabs.color ?? own).color
     }
 }

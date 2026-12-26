@@ -145,8 +145,8 @@ struct BrowserLayoutStripEntry: View {
         .modifier(
             BrowserFolderHighlightSurface(
                 color: folder?.displayColor ?? .folderDefault,
-                intensity: space.settings.look.folderColorIntensity,
-                textColorMode: space.settings.look.textColorMode,
+                intensity: space.chosen.look.folderColorIntensity,
+                textColorMode: space.chosen.look.textColorMode,
                 showsFill: true,
                 showsBorders: BrowserDeviceAppearanceStore.shared[keyPath: kind.showsBorders],
                 insetsSurface: false, outset: holder?.reach(ofBand: itemID) ?? EdgeInsets(),

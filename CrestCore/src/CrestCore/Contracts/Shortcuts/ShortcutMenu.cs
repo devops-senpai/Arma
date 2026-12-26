@@ -42,7 +42,8 @@ public sealed class ShortcutMenu {
     public static readonly ShortcutMenu Spaces = new(name: "spaces", title: "Spaces", symbol: "rectangle.3.group", groups: [
         [BrowserCommand.ShowSpaces],
         [BrowserCommand.PreviousSpace, BrowserCommand.NextSpace],
-        Numbered(NumberedSelectionTarget.Space)
+        Numbered(NumberedSelectionTarget.Space),
+        [BrowserCommand.SaveSpaceTheme, BrowserCommand.ImportTheme, BrowserCommand.ExportTheme]
     ]);
     public static readonly ShortcutMenu Page = new(name: "page", title: "Page", symbol: "globe", groups: [
         [BrowserCommand.ToggleReaderMode, BrowserCommand.ToggleContentBlocking, BrowserCommand.BlockElement,
