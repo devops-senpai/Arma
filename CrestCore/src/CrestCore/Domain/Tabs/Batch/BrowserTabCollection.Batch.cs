@@ -158,8 +158,12 @@ public sealed partial class BrowserTabCollection {
             foreach (var part in parts.Where(part => part.Held.Roots.Count > 0))
                 shown = FileSelectedInto(destination, part.Held, part.Section, null, null, null, shown, fallback, ids, now);
         } else {
+            // No tab in a split moves, and each lands at the end of its section,
+            // so neither Space's split runs change until they are repaired once.
             foreach (var id in selection.MemberIds)
-                shown = TransferTo(destination, id, shown, fallback, null, null, null, afterSelection: false, destinationShown, now);
+                shown = Transfer(destination, id, shown, fallback, null, null, null, afterSelection: false, destinationShown, now);
+            RepairSplitMembership();
+            destination.RepairSplitMembership();
         }
         if (!follows || followed is not { } following) return (shown, destinationShown);
         destination.Tab(following).Activate(now);
@@ -201,7 +205,7 @@ public sealed partial class BrowserTabCollection {
             throw new Rejected(new CannotPinSplit(member.Id));
         RequireRoom(placement, tabs.Count(tab => tab.Placement == placement && !selection.Holds(tab.Id)) + selection.Members.Count);
         if (folder is not null || beforeFolder is not null
-            || before is { } named && !tabs.Any(tab => tab.Id == named && tab.Placement == placement))
+            || before is { } named && tabs.Find(named)?.Placement != placement)
             throw new Rejected(new InvalidFolderPlacement());
         foreach (var id in selection.MemberIds) MoveTab(id, placement, null, before, leavesSplits, now);
     }
