@@ -82,13 +82,19 @@ extension TerminalTabCommand {
             return try self.place(try terminal.tab(reference), .current, place, "Made an open tab of", in: terminal)
         case .duplicate(let reference):
             let found = try terminal.tab(reference)
-            guard let copy = browser.duplicateTab(found.tab.id, in: found.space.id) else {
+            guard
+                let copy = browser.duplicateTab(
+                    found.tab.id, matching: BrowserSpaceRuntimeAssignment(space: found.space))
+            else {
                 throw Refusal("Arma could not duplicate that tab.")
             }
             return TerminalOutput(text: "Duplicated as \(BrowserMacTerminal.short(copy)).", value: ["tab": copy])
         case .rename(let reference, let title):
             let found = try terminal.tab(reference)
-            guard browser.renameSessionTab(title, tabID: found.tab.id, in: found.space.id) else {
+            guard
+                browser.setTabCustomTitle(
+                    title, for: found.tab.id, matching: BrowserSpaceRuntimeAssignment(space: found.space))
+            else {
                 throw Refusal("Arma could not rename that tab.")
             }
             return TerminalOutput(text: title.map { "Renamed to \($0)." } ?? "Showing the page's own title.")
@@ -202,7 +208,9 @@ extension TerminalTabCommand {
         {
             notes.append("It stayed among the open tabs; Arma could not put it where you asked.")
         }
-        if let title, !browser.renameSessionTab(title, tabID: tabID, in: space.id) {
+        if let title,
+            !browser.setTabCustomTitle(title, for: tabID, matching: BrowserSpaceRuntimeAssignment(space: space))
+        {
             notes.append("It kept its page's title; Arma could not rename it.")
         }
         if let engine {
@@ -228,9 +236,9 @@ extension TerminalTabCommand {
     {
         let title = found.tab.displayTitle
         if found.tab.placement.isDurable {
-            let assignment = BrowserTabRuntimeAssignment(
-                tabID: found.tab.id, spaceID: found.space.id, profileID: found.space.profileID)
-            guard terminal.browser.closeDurableTab(assignment) else { throw Refusal("Arma could not close that tab.") }
+            let browser = terminal.frontWindow(over: found.space)?.browser ?? terminal.browser
+            let assignment = BrowserSpaceRuntimeAssignment(spaceID: found.space.id, profileID: found.space.profileID)
+            browser.putAwayTabs([found.tab.id], matching: assignment)
             return TerminalOutput(text: "Put away \(title)'s page; the tab stays \(found.tab.placement.name).")
         }
         let browser = terminal.frontWindow(over: found.space)?.browser ?? terminal.browser
