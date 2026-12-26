@@ -72,8 +72,10 @@ public sealed class AppearanceSwitch {
         isOn: appearance => appearance.Tabs.UsesWebsitePinColor,
         setting: (appearance, on) => appearance with { Tabs = appearance.Tabs with { UsesWebsitePinColor = on } });
 
-    /// Tabs whose pages are not loaded are dimmed.
-    public static readonly AppearanceSwitch DimsUnloadedTabs = new(name: "dimsUnloadedTabs", standard: true,
+    /// Tabs whose pages are not loaded are dimmed. Arma leaves them as they
+    /// are until a person asks: a Space's tabs read the same whether their
+    /// pages are loaded or not.
+    public static readonly AppearanceSwitch DimsUnloadedTabs = new(name: "dimsUnloadedTabs", standard: false,
         isOn: appearance => appearance.Tabs.DimsUnloadedTabs,
         setting: (appearance, on) => appearance with { Tabs = appearance.Tabs with { DimsUnloadedTabs = on } });
 
