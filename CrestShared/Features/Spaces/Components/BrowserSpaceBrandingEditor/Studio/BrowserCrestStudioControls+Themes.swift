@@ -89,3 +89,15 @@ struct BrowserCrestStudioSidebarTextColors: View {
             fallback: context.value.sidebarTextColor(over: colorScheme))
     }
 }
+
+extension Binding where Value == SpaceBranding {
+    // MARK: - Mutators
+
+    /// Changes the look by `mutation` and keeps it as the core settles it,
+    /// for the parts of Arma's look the core has no edit for.
+    func editorUpdate(_ mutation: (inout SpaceBranding) -> Void) {
+        var updated = wrappedValue
+        mutation(&updated)
+        wrappedValue = updated.normalized()
+    }
+}

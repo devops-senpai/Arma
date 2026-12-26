@@ -1,4 +1,4 @@
-import SwiftUI
+import Foundation
 
 extension SpaceBranding {
     // MARK: - Actions - Normalizing
@@ -10,17 +10,5 @@ extension SpaceBranding {
     /// the Space wears it. A core that cannot answer keeps the look as it is.
     func normalized() -> SpaceBranding {
         (try? CrestCore.answer(NormalizeBranding(branding: self)))?.branding ?? self
-    }
-}
-
-extension Binding where Value == SpaceBranding {
-    // MARK: - Mutators
-
-    /// Changes the look by `mutation` and keeps it as the core settles it,
-    /// for the parts of Arma's look the core has no edit for.
-    func editorUpdate(_ mutation: (inout SpaceBranding) -> Void) {
-        var updated = wrappedValue
-        mutation(&updated)
-        wrappedValue = updated.normalized()
     }
 }
