@@ -202,6 +202,7 @@ final class MobileBrowserPage: NSObject {
         mediaSessionStore: BrowserMediaSessionStore? = nil,
         contentRuleList: WKContentRuleList? = nil,
         allowsCredentialAccess: Bool = true,
+        allowsCredentialSaving: Bool = true,
         isCredentialAccessEnabled: Bool = true,
         defaultPageZoom: CGFloat = BrowserDefaultPageZoomStore.defaultLevel,
         loadHTTPAuthenticationCredential:
@@ -252,8 +253,7 @@ final class MobileBrowserPage: NSObject {
                 await dialogPresenter.presentExternalApplicationPermission(
                     origin: origin,
                     destinationURL: destinationURL,
-                    spaceName: requestedSpaceName,
-                    in: webKitPage.webView.window
+                    spaceName: requestedSpaceName
                 )
             },
             opensExternalURL: opensExternalURL
@@ -282,7 +282,9 @@ final class MobileBrowserPage: NSObject {
             core: downloadCenter.core,
             supportsAccess: allowsCredentialAccess,
             isEnabled: isCredentialAccessEnabled,
-            httpAuthentication: httpAuthenticationSession
+            httpAuthentication: httpAuthenticationSession,
+            allowsSaving: allowsCredentialSaving,
+            followsSpacePreference: allowsCredentialSaving
         )
 
         // A popup's configuration is the one WebKit derived from its opener's,
@@ -659,7 +661,7 @@ final class MobileBrowserPage: NSObject {
         guard canAddToHomeScreen else { return }
         dialogPresenter.present(
             MobileBrowserHomeScreenActivityController(webView: webView, title: live.title, favicon: faviconData),
-            in: webView.window, from: source, fallback: {})
+            from: source, fallback: {})
     }
 
     func pdfData() async throws -> Data {
@@ -677,14 +679,12 @@ final class MobileBrowserPage: NSObject {
                 try await dialogPresenter.exportDocument(
                     data,
                     filename: suggestedFilename,
-                    to: destination,
-                    in: webView.window
+                    to: destination
                 )
             } catch {
                 dialogPresenter.presentError(
                     title: "The page couldn’t be exported.",
-                    message: error.localizedDescription,
-                    in: webView.window
+                    message: error.localizedDescription
                 )
             }
         }
@@ -707,14 +707,12 @@ final class MobileBrowserPage: NSObject {
                 try await dialogPresenter.exportDocument(
                     data,
                     filename: suggestedFilename,
-                    to: destination,
-                    in: webView.window
+                    to: destination
                 )
             } catch {
                 dialogPresenter.presentError(
                     title: "The page couldn’t be saved as a web archive.",
-                    message: error.localizedDescription,
-                    in: webView.window
+                    message: error.localizedDescription
                 )
             }
         }
