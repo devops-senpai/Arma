@@ -52,7 +52,7 @@ import zipfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
 import content_filter  # noqa: E402
 
-REPOSITORY = "crest-browser/Crest"
+REPOSITORY = "devops-senpai/Arma"
 
 DOWNLOADS = "https://github.com/{repository}/releases/download/{tag}/{asset}"
 DOWNLOAD_ATTEMPTS = 5
@@ -166,13 +166,20 @@ def unpack(key: str, family: str, folder: Path, repository: str):
     digest = hashlib.sha256(data).hexdigest()
     if manifest != content_filter.checksum_text(digest, asset):
         raise SystemExit(f"{asset} does not match its published manifest")
+    pinned = content_filter.locked_archives().get(family)
+    if pinned:
+        # Arma's lock pins the archive's digest; the commit vouches for the bytes.
+        if pinned["archive"] != asset or pinned["sha256"] != digest:
+            raise SystemExit(f"{asset} (sha256 {digest}) is not the archive {content_filter.LOCK} pins")
+    else:
+        folder.mkdir(parents=True, exist_ok=True)
+        archive = folder / asset
+        archive.write_bytes(data)
+        try:
+            check_attestation(archive, repository)
+        finally:
+            archive.unlink()
     folder.mkdir(parents=True, exist_ok=True)
-    archive = folder / asset
-    archive.write_bytes(data)
-    try:
-        check_attestation(archive, repository)
-    finally:
-        archive.unlink()
     files = {}
     with zipfile.ZipFile(io.BytesIO(data)) as bundle:
         for name in bundle.namelist():
@@ -206,10 +213,16 @@ def source_library(runtime: str) -> Path:
     release = content_filter.compile_library(target)
     if runtime != "host":
         return release / content_filter.library_name(runtime)
-    # Rust names a Windows DLL without the lib prefix.
-    name = {"Darwin": "libcrest_content_filter.dylib", "Windows": "crest_content_filter.dll"}.get(
-        platform.system(), "libcrest_content_filter.so")
-    return release / name
+    # Rust names a Windows DLL without the lib prefix. The core's tests load the
+    # library by the identifier its DllImport names, crest_content_filter, so
+    # Arma's crate output takes that name beside itself; it never ships.
+    built = {"Darwin": "libarma_content_filter.dylib", "Windows": "arma_content_filter.dll"}.get(
+        platform.system(), "libarma_content_filter.so")
+    library = release / built.replace("arma_", "crest_")
+    if (release / built).is_file() and (not library.is_file() or
+                                        content_filter.sha256(release / built) != content_filter.sha256(library)):
+        shutil.copyfile(release / built, library)
+    return library
 
 
 def mac_test_library(static_library: Path, folder: Path) -> Path:

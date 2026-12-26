@@ -1,7 +1,7 @@
 <script lang="ts">
     import type { QuitConfirmation } from "./QuitConfirmation.svelte";
 
-    /** "Don’t ask again" under "Quit Crest?", as the Mac's alert shows its suppression button. */
+    /** "Don’t ask again" under "Quit Arma?", as the Mac's alert shows its suppression button. */
     let { confirmation }: { confirmation: QuitConfirmation } = $props();
 </script>
 

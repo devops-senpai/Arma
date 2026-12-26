@@ -32,7 +32,8 @@ extension TerminalCrestCommand {
             var look = space.settings.look
             if let style = changes.style { look.iconStyle = style == "icon" ? .simpleSymbol : .layeredCrest }
             if let shape = changes.shape {
-                look.crest.backplate = try Self.pick(shape, CrestBackplate.all, \.name, "--shape")
+                look.crest.backplate = try Self.pick(
+                    shape == "guidon" ? CrestBackplate.flag.name : shape, CrestBackplate.all, \.name, "--shape")
             }
             if let field = changes.field {
                 look.crest.fieldDivision = try Self.pick(field, CrestFieldDivision.all, \.name, "--field")
@@ -41,7 +42,7 @@ extension TerminalCrestCommand {
                 look.crest.ordinary = try Self.pick(band, CrestOrdinary.all, \.name, "--band")
             }
             if let emblem = changes.emblem {
-                look.crest.symbol = try Self.pick(emblem, CrestSymbol.selectable, \.name, "--emblem")
+                look.crest.symbol = try Self.pick(emblem, CrestSymbol.all, \.name, "--emblem")
                 look.crest.charge = nil
             }
             if let border = changes.border {
@@ -54,7 +55,7 @@ extension TerminalCrestCommand {
                 guard let index = Self.layerWords.firstIndex(of: word),
                     let color = try Self.color(text)
                 else { continue }
-                look.setForgeColor(color, of: BrowserCrestForgeLayer.all[index])
+                look.setLayerFill(ColorFill(colors: [color], kind: .linear, degrees: 0), of: CrestLayer.all[index])
             }
             if let text = changes.iconColor { look.symbolColor = try Self.color(text) }
             look.hasCustomAppearance = true
@@ -67,7 +68,7 @@ extension TerminalCrestCommand {
         case .shuffle(let name):
             let space = try terminal.unlocked(try terminal.space(name))
             let current = space.settings.look
-            var look = BrowserCrestForge.shuffled(current)
+            var look = current.shuffled()
             // The sidebar is the theme's: only the crest changes.
             look.themeMode = current.themeMode
             look.bannerPattern = current.bannerPattern
@@ -95,7 +96,7 @@ extension TerminalCrestCommand {
         }
     }
 
-    /// The layers a color option names, in `BrowserCrestForgeLayer.all`'s order.
+    /// The layers a color option names, in `CrestLayer.all`'s order.
     static let layerWords = CrestTheme.Crest.layerWords
 
     // MARK: - Actions - Showing
@@ -105,8 +106,8 @@ extension TerminalCrestCommand {
         let look = space.settings.look
         let crest = look.crest
         let colors = Dictionary(
-            uniqueKeysWithValues: zip(layerWords, BrowserCrestForgeLayer.all).map {
-                ($0, CrestTheme.text(look.forgeColor(of: $1)))
+            uniqueKeysWithValues: zip(layerWords, CrestLayer.all).map {
+                ($0, CrestTheme.text(look.layerFill(of: $1).picked.colors[0]))
             })
         let shown = Shown(
             space: space.settings.name, style: look.iconStyle == .simpleSymbol ? "icon" : "crest",
@@ -114,7 +115,8 @@ extension TerminalCrestCommand {
             emblem: crest.symbol.name, border: crest.trim.name, finish: crest.finish.name,
             symbol: BrowserIconSymbol.emoji(from: space.settings.symbol) ?? space.settings.symbol, colors: colors,
             iconColor: CrestTheme.text(look.symbolColor ?? look.primaryColor))
-        let lines = [
+        let colorLine = layerWords.map { "\($0) \(colors[$0] ?? "")" }.joined(separator: "  ")
+        let lines: [String] = [
             "Space    \(shown.space)",
             "Style    \(shown.style)",
             "Shape    \(shown.shape)",
@@ -124,12 +126,12 @@ extension TerminalCrestCommand {
             "Border   \(shown.border)",
             "Finish   \(shown.finish)",
             "Icon     \(shown.symbol)  \(shown.iconColor)",
-            "Colors   " + layerWords.map { "\($0) \(colors[$0] ?? "")" }.joined(separator: "  "),
+            "Colors   " + colorLine,
             "",
             "Shapes   " + CrestBackplate.all.map(\.name).joined(separator: ", "),
             "Fields   " + CrestFieldDivision.all.map(\.name).joined(separator: ", "),
             "Bands    " + CrestOrdinary.all.map(\.name).joined(separator: ", "),
-            "Emblems  " + CrestSymbol.selectable.map(\.name).joined(separator: ", "),
+            "Emblems  " + CrestSymbol.all.map(\.name).joined(separator: ", "),
             "Borders  " + CrestTrim.all.map(\.name).joined(separator: ", "),
             "Finishes " + CrestFinish.all.map(\.name).joined(separator: ", "),
         ]

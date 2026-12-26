@@ -157,10 +157,10 @@ export class DefaultBrowserCheck implements DefaultBrowserRequestVisitor<void> {
 
     /** The system asks the person itself, which the core never offers on Windows. */
     public direct(): void {
-        throw new Error("The core offered to make Crest the default directly, which Windows lets no app do.");
+        throw new Error("The core offered to make Arma the default directly, which Windows lets no app do.");
     }
 
-    /** Opens Windows' Default apps on Crest's page, where the person makes the choice. */
+    /** Opens Windows' Default apps on Arma's page, where the person makes the choice. */
     public systemSettings(): void {
         const system = this.system;
         if (!system) return;
