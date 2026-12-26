@@ -259,6 +259,30 @@ public sealed class MenuLabel {
     public static readonly MenuLabel Archive = new(name: "archive", text: "Archive");
     public static readonly MenuLabel More = new(name: "more", text: "More");
 
+    // Arma's rows: windows, cards and themes.
+    public static readonly MenuLabel OpenInNewWindow = new(name: "openInNewWindow", text: "Open in New Window");
+    public static readonly MenuLabel MoveCard = new(name: "moveCard", text: "Move Card");
+    public static readonly MenuLabel EditAppearance = new(name: "editAppearance", text: "Edit Appearance…");
+    public static readonly MenuLabel UseSpaceFolderColors = new(name: "useSpaceFolderColors", text: "Use Space Folder Colors");
+    public static readonly MenuLabel Arrange = new(name: "arrange", text: "Arrange");
+    public static readonly MenuLabel SideBySide = new(name: "sideBySide", text: "Side by Side");
+    public static readonly MenuLabel Stacked = new(name: "stacked", text: "Stacked");
+    public static readonly MenuLabel ThreeAcross = new(name: "threeAcross", text: "Three Across");
+    public static readonly MenuLabel ThreeStacked = new(name: "threeStacked", text: "Three Stacked");
+    public static readonly MenuLabel OneLeftTwoStackedRight = new(name: "oneLeftTwoStackedRight", text: "One Left, Two Stacked Right");
+    public static readonly MenuLabel TwoStackedLeftOneRight = new(name: "twoStackedLeftOneRight", text: "Two Stacked Left, One Right");
+    public static readonly MenuLabel OneAboveTwoBelow = new(name: "oneAboveTwoBelow", text: "One Above, Two Below");
+    public static readonly MenuLabel TwoAboveOneBelow = new(name: "twoAboveOneBelow", text: "Two Above, One Below");
+    public static readonly MenuLabel FourAcross = new(name: "fourAcross", text: "Four Across");
+    public static readonly MenuLabel FourStacked = new(name: "fourStacked", text: "Four Stacked");
+    public static readonly MenuLabel Grid = new(name: "grid", text: "Grid");
+    public static readonly MenuLabel OneLeftThreeStackedRight = new(name: "oneLeftThreeStackedRight", text: "One Left, Three Stacked Right");
+    public static readonly MenuLabel ThreeStackedLeftOneRight = new(name: "threeStackedLeftOneRight", text: "Three Stacked Left, One Right");
+    public static readonly MenuLabel OneAboveThreeBelow = new(name: "oneAboveThreeBelow", text: "One Above, Three Below");
+    public static readonly MenuLabel ThreeAboveOneBelow = new(name: "threeAboveOneBelow", text: "Three Above, One Below");
+    public static readonly MenuLabel TwoStackedLeftTwoAcrossRight = new(name: "twoStackedLeftTwoAcrossRight", text: "Two Stacked Left, Two Across Right");
+    public static readonly MenuLabel TwoAcrossLeftTwoStackedRight = new(name: "twoAcrossLeftTwoStackedRight", text: "Two Across Left, Two Stacked Right");
+
     public static IReadOnlyList<MenuLabel> All { get; } = [
         StopSharing, CopyLinkUrl, PinTab, PinTabs, TabsSelected, DeleteSpace,
         RenameTab, EditTab, ReplaceWithCurrentUrl, ReturnToSavedUrl, PullNewIcon, ClearIcon, ChangeIcon, UnpinTab, UnsaveTab,
@@ -288,7 +312,11 @@ public sealed class MenuLabel {
         ExitFullScreen, Window, Minimize, Maximize, Restore, BringAllToFront, QuitCrest, Spelling, CheckSpellingWhileTyping,
         OnlyWebsite, ExcludeWebsite, RemoveHistoryEntry, RemoveArchivedTab, PinnedTabsIsFull, ChangeOneNumber, RepeatWhileHeld,
         TabsCleared, TabArchived, TabsArchived, GroupArchived, FolderArchived,
-        Select, SelectTabs, Save, Group, Move, Archive, More
+        Select, SelectTabs, Save, Group, Move, Archive, More,
+        OpenInNewWindow, MoveCard, EditAppearance, UseSpaceFolderColors, Arrange, SideBySide, Stacked, ThreeAcross, ThreeStacked,
+        OneLeftTwoStackedRight, TwoStackedLeftOneRight, OneAboveTwoBelow, TwoAboveOneBelow, FourAcross, FourStacked, Grid,
+        OneLeftThreeStackedRight, ThreeStackedLeftOneRight, OneAboveThreeBelow, ThreeAboveOneBelow, TwoStackedLeftTwoAcrossRight,
+        TwoAcrossLeftTwoStackedRight
     ];
 
     #endregion

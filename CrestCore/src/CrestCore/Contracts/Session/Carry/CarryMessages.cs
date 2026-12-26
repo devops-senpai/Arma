@@ -42,8 +42,9 @@ public sealed record CarryColumn(Guid SpaceId, LayoutFrame Frame, Guid? Viewport
 /// A scroll region or sidebar viewport, which clips what it shows.
 public sealed record CarryClip(Guid Id, LayoutFrame Frame);
 
-/// A card the page shows a tab of a Space's split in.
-public sealed record CarryCard(Guid SpaceId, LayoutFrame Frame);
+/// A card the page shows a tab of a Space's split in, and that tab, which
+/// a card of the split lifted alone trades places with.
+public sealed record CarryCard(Guid SpaceId, LayoutFrame Frame, Guid? TabId = null);
 
 /// A component that draws rows for a carry, named as its rows name their
 /// holder, or null for the window's sidebar, and the edge of the window it

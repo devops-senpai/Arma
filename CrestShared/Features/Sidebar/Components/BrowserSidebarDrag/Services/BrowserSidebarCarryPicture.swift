@@ -89,6 +89,9 @@ final class BrowserSidebarCarryPicture {
         set { publish(newValue, into: \.splitInsertionTargetStorage, as: \.splitInsertionTarget) }
     }
     @ObservationIgnored private var splitInsertionTargetStorage: CarryTarget?
+    /// The cards a lift over the page aims at: as they stood when it reached
+    /// them, for as long as it stays over them.
+    @ObservationIgnored var splitAimCards: [CarryCard] = []
     /// Folder currently targeted for dropping inside, or nil when reordering
     /// between rows, so folder surfaces stay idle during row reordering.
     private var targetedFolderID: UUID? {

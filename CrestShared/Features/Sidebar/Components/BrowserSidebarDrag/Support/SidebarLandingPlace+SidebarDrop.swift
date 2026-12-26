@@ -29,6 +29,20 @@ extension SidebarSplitSlot {
     var followedSpaceID: UUID? { nil }
 }
 
+/// A card of the split traded with the lift: the lift stays in its Space,
+/// its list and its pins.
+extension SidebarSplitCard {
+    // MARK: - Variables
+
+    var receivingSpaceID: UUID? { nil }
+
+    var followedSpaceID: UUID? { nil }
+
+    // MARK: - Actions - Pinning
+
+    func pinnedSpaceID(liftedIn liftSpaceID: UUID) -> UUID? { nil }
+}
+
 extension SidebarTabCentre {
     // MARK: - Variables
 
@@ -55,6 +69,7 @@ extension SidebarLandingPlace {
         case .sidebarListGap(let place): place.receivingSpaceID
         case .sidebarSpaceTile(let place): place.receivingSpaceID
         case .sidebarSplitSlot(let place): place.receivingSpaceID
+        case .sidebarSplitCard(let place): place.receivingSpaceID
         case .sidebarTabCentre(let place): place.receivingSpaceID
         case .sidebarTabSide(let place): place.receivingSpaceID
         }
@@ -66,6 +81,7 @@ extension SidebarLandingPlace {
         case .sidebarListGap(let place): place.followedSpaceID
         case .sidebarSpaceTile(let place): place.followedSpaceID
         case .sidebarSplitSlot(let place): place.followedSpaceID
+        case .sidebarSplitCard(let place): place.followedSpaceID
         case .sidebarTabCentre(let place): place.followedSpaceID
         case .sidebarTabSide(let place): place.followedSpaceID
         }

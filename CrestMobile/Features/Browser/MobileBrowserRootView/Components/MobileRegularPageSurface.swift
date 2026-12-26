@@ -69,7 +69,7 @@ struct MobileRegularPageSurface: View {
     private func surface(
         _ presentation: BrowserPageSurfacePresentation
     ) -> some View {
-        if case .columns(let space, let members, let placeholderIndex) =
+        if case .columns(let space, let members, let placeholderIndex, let placeholderShape) =
             presentation
         {
             MobileSplitColumnsPageSurface(
@@ -78,7 +78,8 @@ struct MobileRegularPageSurface: View {
                 members: members,
                 adjoinsSidebar: adjoinsSidebar,
                 isCovered: isCovered,
-                placeholderIndex: placeholderIndex
+                placeholderIndex: placeholderIndex,
+                placeholderShape: placeholderShape
             )
         } else {
             BrowserRootDetailSurface(

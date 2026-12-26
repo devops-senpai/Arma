@@ -16,9 +16,14 @@ public sealed record ResizeSplitColumns(Guid WindowId, Guid GroupId, IReadOnlyLi
         var window = device.Opened(WindowId);
         var session = device.Workspace(window.WorkspaceId).Current;
         if (SplitColumnShares.Accepted(Shares) is null) throw new Rejected(new InvalidSplitColumnShares());
-        var live = Window.RenderedMembers(session, GroupId);
-        if (ExpectedMembers is { } expected && !live.SequenceEqual(expected)) throw new Rejected(new SelectionChanged());
-        if (Shares.Count != live.Count) throw new Rejected(new InvalidSplitColumnShares());
+        if (Window.TiledColumns(session, GroupId) is { } columns) {
+            // A tiled split's branch keeps shares for its children, not its tabs.
+            if (Shares.Count != columns) throw new Rejected(new InvalidSplitColumnShares());
+        } else {
+            var live = Window.RenderedMembers(session, GroupId);
+            if (ExpectedMembers is { } expected && !live.SequenceEqual(expected)) throw new Rejected(new SelectionChanged());
+            if (Shares.Count != live.Count) throw new Rejected(new InvalidSplitColumnShares());
+        }
         lock (device.Gate) Device.Publish(device.Changing([window], resized => {
             resized.Resize(GroupId, Shares);
             resized.Repair(session);

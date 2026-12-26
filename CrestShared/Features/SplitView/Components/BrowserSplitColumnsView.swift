@@ -95,8 +95,12 @@ struct BrowserSplitColumnsView<Member: Identifiable, Content: View, Panel: View>
     @Environment(\.browserSplitInterCardGap) private var interCardGap
     @Environment(\.browserSplitStacksCards) private var stacksCards
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.layoutDirection) private var layoutDirection
+    @Environment(\.browserSplitShaping) var shaping
     @State private var panelWidthTransaction = BrowserSplitPanelWidthTransaction()
     @State private var cardIdentities = BrowserSplitCardIdentities()
+    /// The shares of each branch of a shape, by branch; see `+Shape`.
+    @State var branchWidthTransactions: [UUID: BrowserSplitWidthTransaction] = [:]
     @State private var topSectionSlideOffset: CGFloat = 0
     /// What glides the page instead, where its host moves it outside SwiftUI.
     @Environment(\.browserPageTopGlide) private var topGlide
@@ -167,6 +171,9 @@ struct BrowserSplitColumnsView<Member: Identifiable, Content: View, Panel: View>
             if !isStacked {
                 dividers(cardWidths: widths, containerWidth: memberWidth)
             }
+            if resolvedPlaceholderIndex == nil, liftedTabID == nil, let shape = displayedShape(placeholderIndex: nil) {
+                shapeDividers(shape, memberWidth: memberWidth, gap: interCardGap, direction: layoutDirection)
+            }
             if panel != nil, resolvedPlaceholderIndex == nil, liftedTabID == nil,
                 let panelWidth = widths.last, panelWidth > 0
             {
@@ -182,17 +189,25 @@ struct BrowserSplitColumnsView<Member: Identifiable, Content: View, Panel: View>
         .onChange(of: isStacked) { widthTransaction.cancel() }
     }
 
-    /// The cards side by side, or one under another at `stackedHeight` each.
+    /// The cards side by side, one under another at `stackedHeight` each, or
+    /// tiled in the split's shape.
     private func cardRow(widths: [CGFloat], stackedHeight: CGFloat?, cards: [UUID: UUID]) -> some View {
+        // A split in a shape tiles the same slots with `BrowserSplitShapeLayout`.
+        // `AnyLayout` swaps the container under one `ForEach`, so every card
+        // keeps its identity, and its host its live web view, as the split
+        // changes between columns, a stack and a shape.
+        let shape = displayedShape(placeholderIndex: resolvedPlaceholderIndex)
         let arrangement =
-            stackedHeight == nil
-            ? AnyLayout(HStackLayout(spacing: interCardGap)) : AnyLayout(VStackLayout(spacing: interCardGap))
+            shape.map { AnyLayout(shapeLayout($0, gap: interCardGap, panelWidth: panel == nil ? nil : widths.last)) }
+            ?? (stackedHeight == nil
+                ? AnyLayout(HStackLayout(spacing: interCardGap)) : AnyLayout(VStackLayout(spacing: interCardGap)))
         return arrangement {
             ForEach(columns(cards: cards)) { column in
                 columnSlot(
                     column.slot,
-                    width: width(at: column.index, in: widths),
-                    height: stackedHeight
+                    // The shape's layout proposes each card its tile.
+                    width: shape == nil ? width(at: column.index, in: widths) : nil,
+                    height: shape == nil ? stackedHeight : nil
                 )
                 .zIndex(cardZIndex(for: column.slot))
             }
@@ -214,7 +229,7 @@ struct BrowserSplitColumnsView<Member: Identifiable, Content: View, Panel: View>
     @ViewBuilder
     private func columnSlot(
         _ slot: BrowserSplitColumnSlot<Member>,
-        width: CGFloat,
+        width: CGFloat?,
         height: CGFloat?
     ) -> some View {
         let surface = slotSurface(slot).frame(width: width, height: height)
@@ -377,7 +392,8 @@ struct BrowserSplitColumnsView<Member: Identifiable, Content: View, Panel: View>
     private var dividerIndices: [Int] {
         guard resolvedPlaceholderIndex == nil,
             liftedTabID == nil,
-            members.count > 1
+            members.count > 1,
+            displayedShape(placeholderIndex: nil) == nil
         else { return [] }
         return Array(0..<(members.count - 1))
     }
