@@ -33,7 +33,8 @@ struct BrowserOnboardingWindowPreview<Page: View>: View {
     var body: some View {
         let space = space
         ZStack {
-            BrowserSpaceBannerBackground(look: branding.painted)
+            BrowserSpaceBackdropLayer(
+                spaceID: backdrop?.ownerID, look: branding.painted, store: backdrop?.store ?? .shared)
             HStack(spacing: 0) {
                 sidebar(space)
                     .frame(width: BrowserChromeLayout.sidebarIdealWidth)
