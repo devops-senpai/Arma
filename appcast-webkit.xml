@@ -6,6 +6,47 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.13.147</title>
+            <pubDate>Sat, 26 Dec 2026 10:36:30 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1300147</sparkle:version>
+            <sparkle:shortVersionString>0.13.147</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.13 line, synced to Crest 0.13.65 development (a8eabe06e): a Chromium 159 engine, drag and drop on Chromium pages on macOS 27.3, and the command palette, Quick Window and Customize Layout fixes below, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward.
+
+### Improved
+- When Shuffle puts butter, antique gold or sky at the top of the custom app icon, the two colors below it are the ones a Space's gradient would run into.
+- In More Customization, the guidon of Arma's logo comes first among a crest's shapes, and Arma's sparrow and crane first among its emblems.
+
+### Fixed
+- Dragging items on Chromium pages, such as messages in Outlook and recipients in Gmail, works again on macOS 27.3 and later.
+- Arma no longer closes shortly after opening when your Mac is short of memory while Ad Blocking loads its rules. It tries the rules again later.
+- Built-in ad blocking no longer stops some embedded video players from loading in Chromium.
+- When a site asks for a client certificate in Chromium, the certificate picker always appears, in front of the Arma window that asked.
+- Command-P in a Chromium Space prints PDFs at their original size and shrinks only pages larger than the paper.
+- Websites that ask about protected video no longer jump to WebKit and lose your sign-in. The page stays in Chromium, and Arma offers to open it in WebKit.
+- Typing as the command palette opens goes to the palette, even when a page finishes loading behind it. Thanks to Marcel Ruhf (@marcelruhf).
+- Closing the command palette on a Start Page returns the keyboard to the Start Page's search field. Thanks to Marcel Ruhf (@marcelruhf).
+- A tab or Space change in one window no longer interrupts what you are typing in another. Thanks to Marcel Ruhf (@marcelruhf).
+- JIS Eisu and Kana keys switch input sources in the command palette and other Mac text fields without inserting stray characters. Thanks to Hyunwoo Han (@westegg7).
+- Keeping a Quick Window as a tab brings forward the window already showing the chosen Space, without switching Spaces in another window. Thanks to Peppe Bergqvist (@peppelorum).
+- Keeping a Quick Window's page now shows it even when the window it was opened from has closed, and Open in Private from a private Quick Window no longer opens an extra ordinary window.
+- With no window open, a link from another app that opens as a tab now shows its page, not the Start Page.
+- Picture in Picture video no longer drifts upward or clips when resizing the window, and returning to the tab of a floating video in a WebKit Space no longer quits Arma on older versions of macOS.
+- Carrying your open tabs to the other side in Customize Layout keeps both sides at their widths until you drop them, a wide sidebar's edge stays under the pointer as you drag it, and Undo while you're dragging puts the piece back where it was.
+- The remove badge stays on a piece's corner while you size it in Customize Layout, and the small pictures of the layout presets no longer have their marks cut off in a narrow window.
+- A click right after you drop an extension's tile or a Site Controls action in its new place now goes through, and in a right-to-left window the drag picks up the one under the pointer.
+- An open folder that Undo brings back after its tabs were archived shows all of its tabs again in the sidebar, instead of a cut-off list.
+- After a split comes apart or a folder leaves the sidebar, a Command-click on the row now in its place picks that row, instead of a tab that used to be there.
+- Crest Studio shows the Edge color only for a crest that has an edge, and More Customization names the arrangement of a crest whose emblem stands as Four or Ring, where the menu was blank.
+- The Chrome Web Store's install button now reads Add to Arma, and installs, in German and other languages, and installing an extension in one other Space says "1 additional Space".
+- Saved addresses list the city, region and postal code in the order their country writes them, such as Portland, OR 97201.
+- Searching Settings for "translate" now finds the translation settings.
+- Agents can read pages whose forms have a field named title, hidden or alt, such as Wikipedia articles, and an agent reading a page's network requests sees only standard headers, never a sign-in header.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.13.147/Arma-0.13.147.dmg" length="345770645" type="application/octet-stream" sparkle:edSignature="J3iZl9CG8p/MDICpSehoFNAjGisysnrgDSZgVcBbOGUdt0CBuMnvaxOWr7wzjoNZUSASMrgBgVfAPLBUAn9BAw=="/>
+        </item>
+        <item>
             <title>0.13.100</title>
             <pubDate>Sat, 26 Dec 2026 09:05:22 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1913,6 +1954,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: IuCEduACr1pbzJj8vHmc5+lJ/crgql1qE58YcXb4wbOw7UJJwKV8ypWatplfVIbUF0k2E9741sot1kXngSZhAQ==
-length: 153394
+edSignature: NW0/tzVZdEW3l2Qo3gGBHwthOgBE42DOqpWyP0BJcBGhqf6K4FFRQ6EO3RmPxBZXBJQrzJHSOX3TmaFXMtM5BA==
+length: 158487
 -->
