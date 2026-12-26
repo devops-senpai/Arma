@@ -6,6 +6,56 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.13.100</title>
+            <pubDate>Sat, 26 Dec 2026 09:05:05 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1300100</sparkle:version>
+            <sparkle:shortVersionString>0.13.100</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.13 line, synced to Crest 0.13.9 development (9187a2932): button groups, the rebuilt Shortcuts page and the shared core's menus, with Arma's themes, crests, split tiling, windows, passwords and terminal carried over onto them.
+
+### New
+- Put up to four buttons in one place in your layout: drop one button on another in Customize Layout, or add an empty Button Group and drag buttons into it. Choose how it stands: side by side, stacked, two by two or with one large button.
+- New and duplicated tabs can open right after the tab you're on: choose After current tab under Open new tabs at in Settings › Tabs. Links can open in a different place from new tabs with Open links at. Thanks to Peppe Bergqvist (@peppelorum).
+- Press and hold Back or Forward to see that tab's history, as a right-click shows it.
+
+### Improved
+- Shortcuts in Settings are easier to read and change: edit keys in their row, find an action by its name or by pressing its keys, show only what you changed or what has no keys, and set all nine tab or Space shortcuts at once. Choose for each shortcut whether holding its keys repeats the action.
+- Tooltips, the command palette, Site Controls and the menus show the shortcuts you set, each key in its own box, and say when Arma or your system keeps a key combination for itself.
+- Back, Forward and Reload stand together in one compact group in the default layout and the presets, and buttons in your layout can hide while they can't be used, stay lit while what they open is showing, and are easier to hit.
+- Customize Layout offers about 70 actions as buttons, grouped by section, with a search. Pinned Extensions take only the room their Space needs, any layout can hide the Space's title, and Icon Size draws Space icons smaller or larger.
+- With the address field in a bar along the top or bottom, the command palette opens right at the field again, and a layout can leave the address field out altogether.
+- Control-Tab now goes to the tabs you opened in the background, the latest first, then back to the page you opened them from. Thanks to Dmitriy Markovskiy (@Markovskiy).
+- Searching for an action finds it by what it does, such as "clean up" or "organize", ignores accents, and shows the group each action belongs to. Actions with nothing to do are dimmed.
+- The sidebar scrolls to the tab you switch to with a number shortcut, the recent tabs or the command palette. Thanks to Andrés Botero (@anbotero).
+- When Pinned Tabs is full, pinning from a menu, a shortcut, the command palette or a drag shakes the pinned tabs and says there is no room.
+- The menus of tabs, folders, Split Views and selections come from the shared core, with the same rows, order and wording everywhere. Arma's Open in New Window, Move Card, Use Space Folder Colors and the Arrange submenu for a split's tiling stand among them as before.
+- Save in Folder › New Folder on a tab in a Split View saves only that tab and leaves the other tabs in place.
+- The password list in Settings loads and updates faster, shows how many passwords match a search, stays where you scrolled, and lists sites and usernames with numbers in number order.
+- Searching Settings for words like theme, profile or icon also lists Spaces, and a search that finds nothing says so.
+
+### Fixed
+- Switching Spaces no longer freezes a window caught mid-slide between two Spaces, which used to lock the whole app until it crashed.
+- With a Peek open, Back, Forward and Reload in your layout act on the Peek, as their keyboard shortcuts do. In a private window, Close Tab, Back, Reload, Find and Zoom act on the open Peek too.
+- A shortcut you choose always runs its action, even when another action uses the same keys by default, and an action you give Command-H keeps it instead of hiding Arma.
+- Pages no longer slide up under their top edge, with clicks landing below what you see, after the sidebar or a bar opens and closes. Dragging a link or clicking in a page right after switching tabs or Spaces works the first time.
+- A Split View card can be picked up again after you move it, its page stays as it was, and it no longer turns gray as it lands.
+- Dropping a tab on another tab makes the folder where you dropped it, and an empty saved folder stays where it is when you put its first tab in it.
+- Command-clicking a tab selects only that tab, and Add to Selection adds the tab to the ones you already picked.
+- In right-to-left languages, drags land where you let go, arrow-key shortcuts go the way they point, and Back, Forward, the sidebar button and the Now Playing controls face the right way.
+- When one Space in a group is locked, every Space in the group shows as locked, and a locked Space's Now Playing card leaves the sidebar.
+- Signing in at a website's sign-in prompt with a saved password no longer marks it as recently changed, and a refused password that you then correct updates the login instead of saving a second copy.
+- Ads and trackers stay blocked while filter lists update, and Show Blocked Elements brings back what you hid as soon as the page is ready.
+- An extension's popup stays inside its window, and a permission question from a site in full screen stays up until you answer it.
+- Switching Spaces no longer flashes a widget placeholder or holds the old Space's tabs in place while its colors change.
+- The Space switcher's arrows point to the Spaces past each end again after you make a new Space, and the window buttons stay still when the sidebar shakes at its narrowest width.
+- Settings scrolls to the page you're on, scrolls sideways in a narrow window instead of being cut off, and shows the Chromium version from launch.
+- On macOS 27, every row in Arma's menus shows its icon, and segmented controls in Settings and the Studio use Arma's own blue.
+- A Space's look stays the same in dark windows: the sidebar's dimming and its text follow the Space's dark look, and themes draw their crest and icon colors as their own.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.13.100/Arma-0.13.100.dmg" length="344188377" type="application/octet-stream" sparkle:edSignature="DP5d1Yb+JLOa3yJqZAAcKMOXMGetU93bXLlu2M403Niq0wCuP9iecNOZir33ZG5rgKf4rzwwwseaZEUiiZYCAQ=="/>
+        </item>
+        <item>
             <title>0.13.88</title>
             <pubDate>Tue, 22 Dec 2026 15:41:08 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1863,6 +1913,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: hw0iHmNe41IB8VdRYN8HQ7DsNhc1XzGap4mpKDsvOihnjeejaC3qHeUCSWOpTrQRm9eVPNMwm4cWZdIPxwwIAg==
-length: 146663
+edSignature: nSgrIUcGCvkmYPjL3MyjSK3EvoiqeZW0yWapponWEahdRHePgyP4hsjzXxN61ZEAIOiB+Q3NJGazIikJN5qGCA==
+length: 153394
 -->
