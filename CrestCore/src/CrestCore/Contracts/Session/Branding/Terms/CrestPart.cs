@@ -28,7 +28,7 @@ public sealed class CrestPart {
 
     /// The heraldic figure the crest draws. A crest that draws a letter, an emoji or a glyph wears none of them.
     public static readonly CrestPart Emblem = new(name: "emblem", title: "Emblem",
-        crest => [.. CrestSymbol.All.Where(symbol => symbol.IsOffered).Select(symbol => new Choice(symbol.Name, new CrestEmblemText(symbol),
+        crest => [.. CrestSymbol.Offered.Select(symbol => new Choice(symbol.Name, new CrestEmblemText(symbol),
             new CrestChargeEdit(Charge: null, symbol), crest.ResolvedCharge == new CrestCharge(CrestChargeKind.Heraldic, symbol)))]);
 
     /// How many of its figure the crest draws, and how they stand.

@@ -93,6 +93,10 @@ public sealed class CrestSymbol {
         Crown, Horn, CrossedBanners, BrightStar, Moon, Chevrons, Lens, Spark, Sprout, Sparrow, Crane
     ];
 
+    /// The figures the gallery offers, Arma's own birds first: the bird of its logo, then the crane.
+    internal static IReadOnlyList<CrestSymbol> Offered { get; } =
+        [Sparrow, Crane, .. All.Where(symbol => symbol.IsOffered && symbol != Sparrow && symbol != Crane)];
+
     /// The figure a crest draws when it names none this build can read.
     public static CrestSymbol Fallback => Mountain;
 
@@ -117,6 +121,7 @@ public sealed class CrestSymbol {
 
     /// Whether the gallery offers the figure.
     internal bool IsOffered { get; }
+
 
     #endregion
 
