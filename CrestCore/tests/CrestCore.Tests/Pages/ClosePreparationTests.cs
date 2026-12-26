@@ -603,4 +603,22 @@ public sealed class ClosePreparationTests {
         app.Report(engine, new BeforeUnloadAnswered(privateQuick, Proceeds: false));
         Assert.Equal([new CloseReady(closingPrivate, Allowed: false)], app.Drain());
     }
+
+    [Fact]
+    public void APageItsEngineClosedWhileAskedNeverMovesFromThatAnswer() {
+        var (app, webKit, webKitBinding, page, _, _, _, _) = LivePage();
+        using var disposal = app;
+        var chromiumBinding = new RecordingEngine();
+        app.RegisterEngine(new EngineRegistration(EngineKind.Chromium, EngineCapability.Required, IsDefault: false), chromiumBinding.Run);
+        app.Send(new RehostPage(page, EngineKind.Chromium));
+        Assert.Equal(new CheckBeforeUnload(page), webKitBinding.Commands[^1]);
+
+        // An extension removed the page while its question was open: its tab
+        // closes, and the move it would have answered creates nothing.
+        app.Report(webKit, new PageClosed(page, RestoreState: null));
+        var changes = app.Drain();
+        Assert.Equal(PagePhase.Closed, Assert.Single(changes.OfType<PageChanged>()).Page.Phase);
+        Assert.DoesNotContain(changes, change => change is PageRehosted);
+        Assert.Empty(chromiumBinding.Commands);
+    }
 }
