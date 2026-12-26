@@ -104,8 +104,10 @@ public sealed class CrestBackplate {
         [None, Circle, Shield, FrenchShield, Diamond, Seal, Hexagon, Octagon, RoundedSquare, Oval, Banner, Badge, SoftShield, SoftHexagon,
             Ribbon, Flag];
 
-    /// The shapes More Customization offers, in the order its gallery shows them.
-    internal static IReadOnlyList<CrestBackplate> Offered { get; } = [Shield, FrenchShield, Circle, Seal, Hexagon, Octagon, Diamond, Banner];
+    /// The shapes More Customization offers, in the order its gallery shows them: the guidon of
+    /// Arma's logo, which a new Space's crest wears, first.
+    internal static IReadOnlyList<CrestBackplate> Offered { get; } =
+        [Flag, Shield, FrenchShield, Circle, Seal, Hexagon, Octagon, Diamond, Banner];
 
     #endregion
 
