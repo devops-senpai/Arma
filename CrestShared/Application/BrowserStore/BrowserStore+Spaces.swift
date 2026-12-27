@@ -10,11 +10,14 @@ extension BrowserStore {
         controller.attach(self)
     }
 
-    /// Adds a Space and shows it in this window, in a house's look, which the
-    /// core gives it. Throws the rule that refused it, such as the Space limit.
+    /// Adds a Space and shows it in this window, in the default theme's look,
+    /// or a house's, which the core gives it. Throws the rule that refused
+    /// it, such as the Space limit.
     func addSpace() throws(Rejection) {
+        let spaceID = UUID()
         try family.commit(
-            CreateSpace(workspaceID: family.workspaceID, windowID: windowID, spaceID: UUID()), from: self)
+            themedCreateSpace(workspaceID: family.workspaceID, windowID: windowID, spaceID: spaceID), from: self)
+        keepInDefaultTheme(spaceID)
     }
 
     /// Deletes a Space in two steps the core saves before each returns: the
@@ -224,10 +227,9 @@ extension BrowserStore {
     ) -> Bool {
         guard let space = spaceModel(matching: assignment), space.folders.contains(folderID)
         else { return false }
-        return family.send(
-            RenameFolder(
-                workspaceID: family.workspaceID, spaceID: assignment.spaceID, folderID: folderID, title: title),
-            from: self)
+        // A rename changes the path the Space's looks name the folder's
+        // colors by, so its overrides move with it.
+        return renameSessionFolderKeepingOverrides(folderID, in: assignment.spaceID, title: title)
     }
 
     @discardableResult

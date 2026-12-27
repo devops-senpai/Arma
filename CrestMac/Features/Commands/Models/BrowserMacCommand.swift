@@ -66,6 +66,9 @@ struct BrowserMacCommand {
     static let focusPreviousSplitCard = BrowserMacCommand(throughCore: .focusPreviousSplitCard)
     static let removeTabFromSplit = BrowserMacCommand(throughCore: .removeTabFromSplit)
     static let separateSplitTabs = BrowserMacCommand(throughCore: .separateSplitTabs)
+    static let saveSpaceTheme = BrowserMacCommand(.saveSpaceTheme) { $0.saveSpaceTheme() }
+    static let importTheme = BrowserMacCommand(.importTheme) { $0.importTheme() }
+    static let exportTheme = BrowserMacCommand(.exportTheme) { $0.exportTheme() }
     static let moveSplitCardLeft = BrowserMacCommand(
         throughCore: .moveSplitCardLeft, showsPage: false, isAvailable: { $0.canMoveFocusedSplitCard(.left) })
     static let moveSplitCardRight = BrowserMacCommand(
@@ -222,6 +225,7 @@ struct BrowserMacCommand {
         showWebInspector,
         toggleTranslationToolbar, toggleDeveloperToolbar, openNextExtension, listExtensions, selectNumbered,
         showSpaces, customizeLayout, openSettings,
+        saveSpaceTheme, importTheme, exportTheme,
     ]
 
     /// Each command by the kind it runs, which the menu bar looks up for every

@@ -39,8 +39,8 @@ struct BrowserSpaceIdentity: Equatable, Identifiable {
         name = space.settings.name
         symbol = space.settings.symbol
         accent = space.settings.accent
-        branding = space.settings.look
-        ownPaint = space.settings.paint
+        branding = space.chosen.look
+        ownPaint = space.chosen.paint
         requiresAuthentication = space.settings.requiresAuthentication
     }
 

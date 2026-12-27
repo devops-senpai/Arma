@@ -14,14 +14,19 @@ struct BrowserSpacePalettePicker: View {
 
     /// The look of the Space the picker colors.
     @Binding var branding: SpaceBranding
+    /// Whether the presets head themselves; a page that folds them under a
+    /// heading of its own shows the grid alone.
+    var showsHeading = true
 
     // MARK: - Actions - Drawing
 
     var body: some View {
         VStack(alignment: .leading, spacing: CrestSpacing.small) {
-            Text("Presets")
-                .crestCapsLabel()
-                .accessibilityAddTraits(.isHeader)
+            if showsHeading {
+                Text("Presets")
+                    .crestCapsLabel()
+                    .accessibilityAddTraits(.isHeader)
+            }
             grid
         }
         .padding(.vertical, CrestSpacing.extraExtraSmall)
