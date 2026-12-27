@@ -68,6 +68,10 @@ public sealed class PaletteRowKind {
         symbol: "paintpalette", action: "Apply Theme", label: "Theme", isPrimary: false, forgetsFromHistory: false,
         destination: (_, _) => null);
 
+    public static readonly PaletteRowKind Choice = new(name: "choice", PaletteActivation.RunsChoice,
+        symbol: "sparkles", action: "Open", label: "Choice", isPrimary: false, forgetsFromHistory: false,
+        destination: (_, _) => null);
+
     public static IReadOnlyList<PaletteRowKind> All { get; } =
         [OpenAddress, Search, SearchSuggestion, Tab, PinnedTab, SavedTab, Folder, Command, History, Space, ArchivedTab,
             SettingsPage, Calculation, PasteAndGo, Scope, OpenExternalApplication, Theme, Choice, ChoiceStep];
