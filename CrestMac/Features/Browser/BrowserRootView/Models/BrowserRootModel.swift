@@ -76,6 +76,9 @@ final class BrowserRootModel {
     /// Whether the floating sidebar came out because the pointer reached the
     /// window edge, rather than from a click, command or page request.
     private(set) var isFloatingSidebarRevealedByPointer = false
+    /// Watches for the click outside the sidebar that puts away a sidebar
+    /// the chrome holds out, while it holds one.
+    @ObservationIgnored var floatingSidebarHoldMonitor: Any?
     /// Puts away the sidebar a Space shortcut brought out, once it has shown
     /// long enough; nil when no shortcut is showing it.
     @ObservationIgnored private var spaceShortcutSidebarTask: Task<Void, Never>?
@@ -452,6 +455,7 @@ extension BrowserRootModel {
     func floatingSidebarPresentationChanged() {
         guard !isFloatingSidebarPresented else { return }
         isFloatingSidebarRevealedByPointer = false
+        chrome.holdsFloatingSidebar = false
         endSpaceShortcutSidebarHold()
     }
 
@@ -471,6 +475,7 @@ extension BrowserRootModel {
         // sidebar out as it would once it does.
         guard spaceShortcutSidebarTask == nil,
             !isSidebarSurfaceHovered,
+            !chrome.holdsFloatingSidebar,
             !chrome.utilityPresentation.isSidebarInteractionActive,
             !sidebarInteraction.tabPreview.isPointerOnShownCard
         else { return }
