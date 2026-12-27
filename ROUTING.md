@@ -20,14 +20,14 @@ column.
 | Task | Go to | Load | Skip |
 | --- | --- | --- | --- |
 | Shared tab, Space, window or history behavior | `CrestCore/CONTEXT.md` | `Documentation/Architecture/CoreArchitecture.md`, `CrestCore/README.md` | Swift views until the core intent exists |
-| A new or changed core contract (intent, change, query, event) | `CrestCore/src/CrestCore/Contracts/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md`, then run `Scripts/control-plane/generate-contracts.sh` | hand edits to any `Generated` file |
+| A new or changed core contract (intent, change, query, event) | `CrestCore/src/CrestCore/Contracts/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md`, then run `mise run generate` | hand edits to any `Generated` file |
 | An engine command or event contract | `CrestCore/src/CrestCore/Contracts/CONTEXT.md` | the Chromium inputs row below: it regenerates `CrestContracts/include/crest_engine_contract.h`, an engine input | |
 | A session intent (tabs, folders, splits, Spaces, history, imports) | `CrestCore/src/CrestCore/Application/Session/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("Sessions and commands"), the `Intents/` subfolder for the change | `CrestCore/src/CrestCore/Application/Sync/`, Swift views |
 | What a window shows, per-site engines, shortcuts, link routes, setup | `CrestCore/src/CrestCore/Application/Device/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("Windows belong to the device"), `Documentation/LinkOpeningPolicy.md` | `CrestCore/src/CrestCore/Application/Session/Intents/` |
 | Page lifecycle, navigation recording, offered popups, rehosting | `CrestCore/src/CrestCore/Application/Pages/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("Page lifecycle") | the engine bindings until the core rule exists |
 | Importing from another browser, or an export format | `CrestCore/src/CrestCore/Application/Portability/CONTEXT.md` | `Documentation/ARCHITECTURE.md` ("Data and synchronization"), `CrestCore/tests/CrestCore.Tests/Portability/` | `CrestCore/src/CrestCore/Application/Sync/` |
 | Downloads (policy, progress, destinations) | `CrestCore/src/CrestCore/Application/Downloads/CONTEXT.md` | `CrestShared/Infrastructure/Downloads/`, `CrestShared/Features/Utilities/CONTEXT.md` | other features |
-| A generator emitter or the wire codec | `CrestCore/tools/CrestCore.Generator/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("The typed contract"), `Scripts/control-plane/generate-contracts.sh` | hand edits to any generated output |
+| A generator emitter or the wire codec | `CrestCore/tools/CrestCore.Generator/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("The typed contract"), `mise run generate` | hand edits to any generated output |
 | A native entry point (`crest_app_*`, `crest_engine_*`) | `CrestCore/src/CrestCore.Native/CONTEXT.md` | `CrestContracts/README.md`, `Documentation/Architecture/ControlPlane.md` ("The C ABI") | `Generated/` |
 | Content blocking | `Documentation/Architecture/ContentBlocking.md` | `CrestCore/src/CrestCore/Application/ContentBlocking/`, the page adapter | other features |
 | Credentials and passkeys | `CrestCore/src/CrestCore/Application/Credentials/CONTEXT.md` | `Documentation/ARCHITECTURE.md` ("Credentials and privacy"), `CrestShared/Features/Credentials/CONTEXT.md`, `CrestShared/Infrastructure/Credentials/` | |
@@ -51,9 +51,9 @@ column.
 | A window action or a new `BrowserStore` intent call | `CrestShared/Application/BrowserStore/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("The read model") | feature presentation |
 | Applying a new core change to the Swift read model | `CrestShared/Infrastructure/Core/CONTEXT.md` | `CrestShared/Infrastructure/Core/Changes/`, `Documentation/Architecture/ControlPlane.md` ("The typed contract", "The read model") | hand edits to `CrestShared/Infrastructure/Core/Generated/` |
 | A WebKit engine command or page request | `CrestShared/Infrastructure/WebKit/CONTEXT.md` | `CrestShared/Infrastructure/WebKit/Commands/`, `CrestShared/Infrastructure/WebKit/Requests/`, `Documentation/Architecture/ControlPlane.md` ("WebKit's binding") | `CrestEngines/Chromium/` |
-| The Servo engine, its commands or Servo extensions | `CrestMac/Infrastructure/Servo/CONTEXT.md` | `CrestEngines/Servo/ArmaServo.h`, `Scripts/build-servo-engine.sh` | `CrestEngines/Chromium/` |
+| The Servo engine, its commands or Servo extensions | `CrestMac/Infrastructure/Servo/CONTEXT.md` | `CrestEngines/Servo/ArmaServo.h`, `.config/mise/tasks/fork/build-servo-engine.sh` | `CrestEngines/Chromium/` |
 | A new engine capability or registration | `CrestShared/Infrastructure/Engines/CONTEXT.md` | `Documentation/Architecture/EngineAbstractionCompletion.md` ("Ownership decision guide") | `CrestEngines/Chromium/Overlay/`, `CrestEngines/Chromium/Patches/` |
-| Strings, app icon variants, emoji or SF Symbol catalogs | `CrestShared/Resources/CONTEXT.md` | `Scripts/generate-emoji-catalog.py`, `Scripts/update-sf-symbol-catalog.py`, `Scripts/fork/generate-arma-icons.py` (Arma's icons), `Scripts/fork/brand-strings.py` (Arma in the built strings) | app source |
+| Strings, app icon variants, emoji or SF Symbol catalogs | `CrestShared/Resources/CONTEXT.md` | `mise run catalog:emoji`, `mise run catalog:sf-symbols`, `.config/mise/tasks/fork/generate-arma-icons.py` (Arma's icons), `.config/mise/tasks/fork/brand-strings.py` (Arma in the built strings) | app source |
 
 ## Mac
 
@@ -89,14 +89,14 @@ column.
 | Task | Go to | Load | Skip |
 | --- | --- | --- | --- |
 | A new or changed permanent test | `CrestTests/CONTEXT.md` (`CrestMobileTests/CONTEXT.md` for mobile-only adapters) | the skill ("Tests"), `AGENTS.md` ("Test retention and cleanup") | appearance, layout and copy |
-| A repository check, validation or release script | `Scripts/CONTEXT.md` | `Documentation/RepositoryGuardrails.md`, `Scripts/Tests/CONTEXT.md` | app source |
-| Core build, contract generation, or Chromium build and publish tooling | `Scripts/control-plane/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("Build workflow"), `CrestEngines/Chromium/README.md` ("Releasing") | Swift features |
+| A repository check, validation or release task | `.config/mise/CONTEXT.md` | `Documentation/RepositoryGuardrails.md`, `.config/mise/tests/CONTEXT.md` | app source |
+| Core build, contract generation, or Chromium build and publish tooling | `.config/mise/CONTEXT.md` | `Documentation/Architecture/ControlPlane.md` ("Build workflow"), `CrestEngines/Chromium/README.md` ("Releasing") | Swift features |
 | A Help Center guide | `HelpCenter/CONTEXT.md` | the guide under `HelpCenter/docs/`, `HelpCenter/static/img/guides/README.md` | `HelpCenter/build/` (build output; crest-browser/crestbrowser.com publishes it) |
 | An agent skill for using Arma | `.agents/skills/README.md` | the skill's folder, the Help Center guide for the same feature, and `arma <section> help` for commands (`.agents/skills/arma-cli/reference.md` is that help, copied); a new skill also gets links in `.claude/skills/` and `.kiro/skills/` | `.agents/skills/crest-contribution/` (the contribution skill) |
-| A third-party dependency or notice | `ThirdParty/CONTEXT.md` | `Config/ThirdPartyDependencies.json`, `Scripts/audit-licenses.py` | app source |
+| A third-party dependency or notice | `ThirdParty/CONTEXT.md` | `Config/ThirdPartyDependencies.json`, `mise run audit:licenses` | app source |
 | Build settings or targets | `project.yml` | `CONTRIBUTING.md` ("Local setup"), `Config/CONTEXT.md` | `Crest.xcodeproj` (generated by XcodeGen) |
-| A version bump or release note | `AGENTS.md` ("Versioning completed work", "Explicit release notes") | `Documentation/ReleaseNotes/` (one `<id>.json` per change), `Scripts/check-version.sh` | edits to the frozen `Documentation/ReleaseNotes.json` or `Config/Version.xcconfig`; everything else |
-| Merging upstream Crest into this fork | `AGENTS.md` ("Keeping up with upstream") | `Scripts/sync-upstream.sh`, `Scripts/merge-release-notes.py` | hand merges of `Config/Version.xcconfig`, `Documentation/ReleaseNotes.json` or any generated file |
+| A version bump or release note | `AGENTS.md` ("Versioning completed work", "Explicit release notes") | `Documentation/ReleaseNotes/` (one `<id>.json` per change), `mise run version check` | edits to upstream's version files under `Documentation/ReleaseNotes/<major>.<minor>/` or to `Config/Version.xcconfig`; everything else |
+| Merging upstream Crest into this fork | `AGENTS.md` ("Keeping up with upstream") | `.config/mise/tasks/fork/sync.sh` | hand merges of `Config/Version.xcconfig`, upstream's release-note version files or any generated file |
 | Renaming the product, its bundle identifier, icon or helper | `Documentation/Renaming.md` | the section for what changes, then its files | identifiers, module names and the heraldic Crest phrases it lists |
 
 ## Always
