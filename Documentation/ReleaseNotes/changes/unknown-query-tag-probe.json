@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "unknown-query-tag-probe",
+      "category": "internal",
+      "message": "The contract test's unknown-query probe uses a tag no query can reach, so adding queries to the contract no longer makes it pass a real query."
+    }
+  ]
+}
