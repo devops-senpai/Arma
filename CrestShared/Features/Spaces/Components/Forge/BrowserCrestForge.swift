@@ -1,13 +1,67 @@
 import SwiftUI
 
-/// A Space's appearance, in the order a person shapes it: its crest or icon
-/// on the Space's own sidebar field, then the templates, each a full set of
-/// icon and colors, then the colors that refine it, presets or any color by
-/// hex code, then the icon on its own, a crest in the Space's colors or a
-/// plain symbol or emoji, which never changes the colors. More Customization
-/// is a page of its own that holds the rest, under the stage again with a
-/// color for each part of the crest: the sidebar's pattern and finish, and
-/// the parts of the crest.
+// MARK: - Types
+
+/// The looks a Space's Crest Studio can put back. The Forge keeps one, and
+/// shares it with the step pages it opens on a phone, so a drag on any page is
+/// one change to undo and Undo on any page steps back through the same past.
+struct BrowserCrestForgeHistory {
+    // MARK: - Static Variables
+
+    static let limit = 40
+
+    // MARK: - Variables
+
+    private var looks: [SpaceBranding] = []
+    /// The look a drag started from; the drag ends as one change from it.
+    private(set) var editingStart: SpaceBranding?
+    /// The look Undo put back, which is not itself a change to remember.
+    private var restoredLook: SpaceBranding?
+
+    var canUndo: Bool { !looks.isEmpty }
+
+    // MARK: - Mutators
+
+    /// Remembers the look a change replaced, unless a drag is still running
+    /// or the change is Undo putting a look back.
+    mutating func noteChange(from previous: SpaceBranding, to current: SpaceBranding) {
+        if let restored = restoredLook {
+            restoredLook = nil
+            if current == restored { return }
+        }
+        guard editingStart == nil else { return }
+        remember(previous)
+    }
+
+    /// Marks a drag's start or end over `current`: one change to undo,
+    /// however many samples the drag sent.
+    mutating func setEditing(_ editing: Bool, over current: SpaceBranding) {
+        if editing {
+            if editingStart == nil { editingStart = current }
+        } else if let start = editingStart {
+            editingStart = nil
+            if start != current { remember(start) }
+        }
+    }
+
+    /// Takes the look to put back, if there is one.
+    mutating func undo() -> SpaceBranding? {
+        guard let previous = looks.popLast() else { return nil }
+        restoredLook = previous
+        return previous
+    }
+
+    private mutating func remember(_ previous: SpaceBranding) {
+        looks.append(previous)
+        if looks.count > Self.limit { looks.removeFirst() }
+    }
+}
+
+/// A Space's appearance: its crest or icon on the Space's own sidebar field,
+/// beside the Space's Background and Accent, then palettes to take in one
+/// tap, then its icon, a crest started from a house or a plain symbol or
+/// emoji. More Customization holds the
+/// rest: the sidebar's pattern and finish, and the parts of the crest.
 struct BrowserCrestForge: View {
     @Binding var branding: SpaceBranding
     @Binding var symbol: String
@@ -21,16 +75,22 @@ struct BrowserCrestForge: View {
     var listsSteps = false
     /// Whether this is the whole page rather than one part's own page.
     var showsStepBar = true
+    /// The Forge's history, on one of the step pages it opens; the Forge
+    /// itself keeps its own.
+    var sharedHistory: Binding<BrowserCrestForgeHistory>? = nil
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var initialAppearance: SpaceBranding?
-    @State private var history: [SpaceBranding] = []
-    @State private var editingStart: SpaceBranding?
-    /// The look Undo put back, which is not itself a change to remember.
-    @State private var restoredBranding: SpaceBranding?
-    /// Whether the page shows More Customization in place of the Appearance
-    /// page, as a page a person goes into and back out of.
+    @State private var ownHistory = BrowserCrestForgeHistory()
     @State private var showsMore = false
+    @Environment(\.browserSpaceThemeFiles) var themeFiles
+    /// The theme the Forge edits in place of a Space, when it edits one.
+    @Environment(\.browserThemeForgeSubject) var themeSubject
+    /// Why the last theme file could not be written or read, until the next try.
+    @State var themeFileProblem: String?
+
+    private var history: Binding<BrowserCrestForgeHistory> { sharedHistory ?? $ownHistory }
+
+    private var editingStart: SpaceBranding? { history.wrappedValue.editingStart }
 
     private var context: BrowserCrestStudioContext {
         BrowserCrestStudioContext(
@@ -43,22 +103,21 @@ struct BrowserCrestForge: View {
 
     var body: some View {
         BrowserSettingsPane(.spaces) {
-            if !showsStepBar {
-                stepSections
-            } else if showsMore {
-                morePage
-            } else {
+            if showsStepBar {
                 page
+            } else {
+                stepSections
             }
         }
-        // Going into More Customization or back out starts at its top.
-        .id(showsMore)
         #if os(iOS)
             .modifier(
                 BrowserCrestForgeStepPages(isEnabled: listsSteps) { step in
-                    BrowserCrestForge(branding: $branding, symbol: $symbol, step: .constant(step), showsStepBar: false)
-                        .navigationTitle(Text(step.title))
-                        .navigationBarTitleDisplayMode(.inline)
+                    BrowserCrestForge(
+                        branding: $branding, symbol: $symbol, step: .constant(step), showsStepBar: false,
+                        sharedHistory: history
+                    )
+                    .navigationTitle(Text(step.title))
+                    .navigationBarTitleDisplayMode(.inline)
                 })
         #endif
         #if os(macOS)
@@ -69,86 +128,44 @@ struct BrowserCrestForge: View {
             BrowserCrestStudioEditingAction { editing in
                 // A drag is one change to undo, and the galleries keep their
                 // compositions while it runs.
-                if editing {
-                    if editingStart == nil { editingStart = branding }
-                } else if let start = editingStart {
-                    editingStart = nil
-                    if start != branding { remember(start) }
-                }
+                history.wrappedValue.setEditing(editing, over: branding)
             }
         )
         .onAppear { if initialAppearance == nil { initialAppearance = branding } }
         .onChange(of: branding) { previous, current in
-            if let restored = restoredBranding {
-                restoredBranding = nil
-                if current == restored { return }
-            }
-            guard editingStart == nil else { return }
-            remember(previous)
+            // The Forge sees its step pages' changes through the shared
+            // binding, so it alone remembers them.
+            guard sharedHistory == nil else { return }
+            history.wrappedValue.noteChange(from: previous, to: current)
         }
         .accessibilityIdentifier("space-customization-controls")
     }
 
     // MARK: - Page
 
+    /// The page: a Space's palettes under its stage, its icon, and More
+    /// Customization; a theme, which has no icon, shows what it carries at
+    /// once.
     @ViewBuilder private var page: some View {
         Section {
-            BrowserSpaceTemplatePicker(branding: $branding, offersUndo: true)
-        } header: {
-            VStack(alignment: .leading, spacing: BrowserCrestForgeMetrics.stageHeadingSpacing) {
-                stageHeader
-                CrestSettingsSectionHeading(title: "Templates")
-            }
-            .textCase(nil)
-        } footer: {
-            Text("A template sets the icon and colors together.")
-        }
-        Section {
-            BrowserSpaceColorWells(branding: $branding)
             BrowserSpacePalettePicker(branding: $branding)
         } header: {
-            CrestSettingsSectionHeading(title: "Colors")
+            stageHeader
         }
-        Section {
-            BrowserSpaceIconPicker(branding: $branding, symbol: $symbol)
-        } header: {
-            CrestSettingsSectionHeading(title: "Icon")
-        }
-        Section {
-            Button {
-                withAnimation(CrestMotion.surface.unlessReducingMotion(reduceMotion)) { showsMore = true }
-            } label: {
-                HStack(spacing: CrestSpacing.small) {
-                    Text("More Customization")
-                    Spacer(minLength: CrestSpacing.small)
-                    Image(systemName: "chevron.forward")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(.secondary)
-                }
-                .contentShape(.rect)
+        if offersIcon {
+            Section {
+                BrowserSpaceIconPicker(branding: $branding, symbol: $symbol)
+            } header: {
+                CrestSettingsSectionHeading(title: "Icon")
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("more-customization")
+            BrowserMoreCustomizationHeader(isExpanded: $showsMore)
         }
-    }
-
-    /// More Customization: the way back to the Appearance page, the stage
-    /// again with a color for each part of the crest, then the sidebar and
-    /// the crest's parts.
-    @ViewBuilder private var morePage: some View {
-        Section {
-            sidebarPatterns
-        } header: {
-            VStack(alignment: .leading, spacing: BrowserCrestForgeMetrics.stageHeadingSpacing) {
-                moreHeading
-                stageHeader
-                CrestSettingsSectionHeading(title: "Sidebar")
+        if showsMore || !offersIcon {
+            sidebarSections
+            if isCrest && offersIcon {
+                crestSections
             }
-            .textCase(nil)
-        }
-        sidebarSettings
-        if isCrest {
-            crestSections
+            otherSections
         }
     }
 
@@ -175,10 +192,10 @@ struct BrowserCrestForge: View {
 
     /// The stage heads the page's first section, outside the grouped boxes,
     /// so the crest sits on the Space's field alone.
-    private var stageHeader: some View {
+    var stageHeader: some View {
         BrowserCrestForgeStage(
-            branding: $branding, symbol: symbol, showsCrestColors: showsMore || !showsStepBar, name: name,
-            canUndo: !history.isEmpty, shuffle: shuffle, undo: undo,
+            branding: $branding, symbol: symbol, showsCrestColors: offersIcon && (showsMore || !showsStepBar),
+            name: name, canUndo: history.wrappedValue.canUndo, shuffle: shuffle, undo: undo,
             openStep: { opened in
                 step = opened
                 showsMore = true
@@ -190,26 +207,29 @@ struct BrowserCrestForge: View {
 
     // MARK: - Sidebar
 
-    private var sidebarPatterns: some View {
-        LazyVGrid(
-            columns: [GridItem(.adaptive(minimum: 80), spacing: CrestSpacing.small)], spacing: CrestSpacing.small
-        ) {
-            ForEach(SpaceBannerPattern.all, id: \.self) { pattern in
-                patternChoice(pattern)
+    @ViewBuilder private var sidebarSections: some View {
+        Section {
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 80), spacing: CrestSpacing.small)], spacing: CrestSpacing.small
+            ) {
+                ForEach(SpaceBannerPattern.all, id: \.self) { pattern in
+                    patternChoice(pattern)
+                }
             }
+            .padding(.vertical, CrestSpacing.extraSmall)
+            .accessibilityIdentifier("space-sidebar-patterns")
+        } header: {
+            CrestSettingsSectionHeading(title: "Sidebar")
         }
-        .padding(.vertical, CrestSpacing.extraSmall)
-        .accessibilityIdentifier("space-sidebar-patterns")
-    }
-
-    private var sidebarSettings: some View {
         Section {
             ForEach(BrowserCrestStudioLookSlider.all, id: \.number) { slider in
                 BrowserCrestStudioSlider(
                     title: slider.title, value: context.number(slider), readout: slider.readout)
             }
             textColor
+            BrowserCrestStudioSidebarTextColors(context: context)
         }
+        BrowserCrestForgeThemeSidebarSections(context: context)
     }
 
     private func patternChoice(_ pattern: SpaceBannerPattern) -> some View {
@@ -332,25 +352,55 @@ struct BrowserCrestForge: View {
 
     // MARK: - History
 
-    private func remember(_ previous: SpaceBranding) {
-        history.append(previous)
-        if history.count > BrowserCrestForgeHistory.limit { history.removeFirst() }
-    }
-
     private func undo() {
-        guard let previous = history.popLast() else { return }
-        restoredBranding = previous
+        guard let previous = history.wrappedValue.undo() else { return }
         branding = previous
     }
 
     /// A new crest and colors from the parts More Customization offers.
     private func shuffle() {
-        branding = branding.edited(by: .shuffleEdit(ShuffleEdit(seed: Int(Int32.random(in: 0...Int32.max)))))
+        branding = Self.shuffled(branding)
     }
-}
 
-private enum BrowserCrestForgeHistory {
-    static let limit = 40
+    // MARK: - Looks
+
+    /// A new crest and colors, every part chosen afresh from the ones More
+    /// Customization offers: a dark tincture for the Background, a light one
+    /// for the Accent, sometimes running on into the colors the harmony adds,
+    /// and the crest in the Space's colors.
+    static func shuffled(_ branding: SpaceBranding) -> SpaceBranding {
+        let tinctures = Tincture.all.map(\.color)
+        guard let dark = tinctures.filter({ $0.luminance < 0.3 }).randomElement(),
+            let light = tinctures.filter({ $0.luminance > 0.42 }).randomElement()
+        else { return branding }
+        let chance = { (odds: Double) in Double.random(in: 0..<1) < odds }
+        let run = { (color: BrandColor) in
+            chance(0.5)
+                ? ColorFill(
+                    colors: [color, CrestColorHarmony.run(beside: color)[0]], kind: .linear,
+                    degrees: Double(Int.random(in: 0..<8) * 45))
+                : ColorFill(colors: [color], kind: .linear, degrees: 0)
+        }
+
+        var look = branding
+        look.iconStyle = .layeredCrest
+        var crest = look.crest
+        crest.backplate = CrestBackplate.offered.randomElement() ?? .shield
+        crest.fieldDivision = chance(0.5) ? .plain : CrestFieldDivision.offered.filter { $0 != .plain }.randomElement()!
+        crest.ordinary = chance(0.5) ? .none : CrestOrdinary.offered.filter { $0 != .none }.randomElement()!
+        crest.symbol = CrestSymbol.selectable.randomElement() ?? .dragon
+        crest.charge = nil
+        crest.chargeLayout = chance(0.75) ? .single : [.paired, .trio].randomElement()!
+        crest.trim = CrestTrim.offered.randomElement() ?? .none
+        crest = (BrowserCrestFinishChoice.all.randomElement() ?? .shadow).applying(to: crest)
+        look.crest = crest
+        look = look.edited(by: .followSpaceColorsEdit(FollowSpaceColorsEdit()))
+            .edited(by: .bannerPatternEdit(BannerPatternEdit(pattern: .solid)))
+            .edited(by: .wellFillEdit(WellFillEdit(well: .background, fill: run(dark))))
+            .edited(by: .wellFillEdit(WellFillEdit(well: .accent, fill: run(light))))
+        look.hasCustomAppearance = true
+        return look.normalized()
+    }
 }
 
 #if os(iOS)
