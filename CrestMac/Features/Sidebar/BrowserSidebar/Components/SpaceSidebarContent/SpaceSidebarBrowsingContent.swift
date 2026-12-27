@@ -8,6 +8,7 @@ import SwiftUI
 /// closures that need the windowed card pool.
 struct SpaceSidebarBrowsingContent: View {
     @Environment(BrowserSidebarInteractionState.self) private var sidebarInteraction
+    @Environment(\.browserMacWindows) private var windows
     @Environment(\.sidebarSpaceActsAsShown) private var actsAsShown
     /// The Space's own pieces a customized layout shows here; nil shows all.
     @Environment(\.browserLayoutSpaceParts) private var layoutParts
@@ -215,6 +216,14 @@ struct SpaceSidebarBrowsingContent: View {
 
     @ViewBuilder
     private func list(_ listContext: BrowserSidebarListContext) -> some View {
+        // A window on its own shows only its own tabs; this is the way back
+        // to the window that shows the rest.
+        if browser.isTemporaryWorkspace, let windows {
+            BrowserReturnToMainWindowRow(capabilities: capabilities) { [windowID = browser.windowID] in
+                windows.returnTabsToMainWindow(from: windowID)
+            }
+        }
+
         SidebarListPane(
             context: listContext, tabListHover: tabListHover, openNewTab: openNewTab, selectionStage: selectionStage
         ) {
@@ -278,8 +287,17 @@ struct SpaceSidebarBrowsingContent: View {
             space: space, window: window, favicons: browser.core.state.favicons, browser: browser,
             spaceAccess: spaceAccess, pageAccess: pageAccess, tabActions: tabActions, capabilities: capabilities,
             promotionNamespaces: [.current: tabPromotionNamespace], select: activate,
-            restoreSavedLocation: restoreSavedLocation, actsAsShown: actsAsShown, alwaysShowsSavedTabs: !showsTitle,
+            restoreSavedLocation: restoreSavedLocation, openInNewWindow: openInNewWindow,
+            actsAsShown: actsAsShown, alwaysShowsSavedTabs: !showsTitle,
             titleActions: showsTitle ? nil : titleActions)
+    }
+
+    /// Moving a tab into a window of its own, where this window lets tabs go.
+    private var openInNewWindow: ((UUID) -> Void)? {
+        let windowID = browser.windowID
+        let spaceID = space.id
+        guard let windows, windows.opensWindows(from: windowID) else { return nil }
+        return { tabID in windows.openWindow(showing: tabID, in: spaceID, from: windowID) }
     }
 
     private var pageAccess: BrowserSidebarPageAccess {

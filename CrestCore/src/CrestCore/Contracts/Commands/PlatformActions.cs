@@ -20,6 +20,10 @@ public sealed record OpenBlankWindow(Guid? SpaceId) : PlatformAction;
 /// `InitialUrl`.
 public sealed record OpenQuickWindow(Guid? SpaceId, string? InitialUrl) : PlatformAction;
 
+/// Moves `TabId` of `SpaceId` into a browser window of its own, as Arma's
+/// tab menu offers where the window lets tabs go.
+public sealed record OpenTabInOwnWindow(Guid SpaceId, Guid TabId) : PlatformAction;
+
 /// Opens a private browsing window, optionally loading `InitialUrl`.
 public sealed record OpenPrivateWindow(string? InitialUrl) : PlatformAction;
 
@@ -356,6 +360,16 @@ public sealed record RevealSidebarTab(Guid SpaceId, Guid TabId) : PlatformAction
 /// Shows a hidden sidebar for a moment after a Space shortcut moved the window
 /// to `SpaceId`, where the person's appearance settings ask for it.
 public sealed record ShowSpaceForShortcut(Guid SpaceId) : PlatformAction;
+
+/// Picks up the card of `TabId` in `SpaceId`, which the window shows in a
+/// split, and carries it with the pointer until a click puts it down, as a
+/// Shift-Command drag does.
+public sealed record BeginCardCarry(Guid SpaceId, Guid TabId) : PlatformAction;
+
+/// Takes the colors of its own off the folder `FolderId` of `SpaceId`, and
+/// the ones the Space's shown look keeps for its path, so it wears the
+/// Space's folder colors again.
+public sealed record UseSpaceFolderColors(Guid SpaceId, Guid FolderId) : PlatformAction;
 
 /// Adds `TabId` to the sidebar selection in `SpaceId`.
 public sealed record AddTabToSidebarSelection(Guid SpaceId, Guid TabId) : PlatformAction;
