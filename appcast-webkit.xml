@@ -6,6 +6,23 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.13.157</title>
+            <pubDate>Sun, 27 Dec 2026 10:42:27 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1300157</sparkle:version>
+            <sparkle:shortVersionString>0.13.157</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.13 line, synced to Crest 0.13.79 development (7bd0da339): a Chromium 159.0.8154.113 engine and the Mac fixes below, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward.
+
+### Fixed
+- Chromium is updated to 159.0.8154.113, with the security fixes Google has released since 159.0.8154.59.
+- Questions about opening a link in another app now stay with the page that asked, close with it, and close when the page moves to a different site.
+- With the sidebar on the right, the Library button is back at the window's edge and Show Spaces beside the page.
+- Choosing Stay on Page after a reload no longer leaves the address bar loading.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.13.157/Arma-0.13.157.dmg" length="345959965" type="application/octet-stream" sparkle:edSignature="Kvrbu4lXmOFXPyANSKVvu/7afhSibzYri3ew+6r7c6zkOQQkIJRn+f2+neoQqN4PrfQeOxnIicJAOxaJZs7lCw=="/>
+        </item>
+        <item>
             <title>0.13.147</title>
             <pubDate>Sat, 26 Dec 2026 10:36:30 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1954,6 +1971,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: NW0/tzVZdEW3l2Qo3gGBHwthOgBE42DOqpWyP0BJcBGhqf6K4FFRQ6EO3RmPxBZXBJQrzJHSOX3TmaFXMtM5BA==
-length: 158487
+edSignature: flxf5FAZFwWLR9rP6hqQiohCVqbEgVXWB/dg+h16V9+pWD79MfiQoqox/NwTuiFLRdcx1P2zhm27X5bN6HmhDA==
+length: 159934
 -->
