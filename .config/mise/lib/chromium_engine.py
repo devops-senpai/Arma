@@ -63,7 +63,7 @@ def release_tag(key: str, host: str = MAC) -> str:
 
 
 def asset_name(key: str, host: str = MAC) -> str:
-    return f"Crest-Chromium-Engine-{key[:16]}-universal.zip" if host == MAC else f"Crest-Chromium-Engine-{key[:16]}-{host}.zip"
+    return f"Arma-Chromium-Engine-{key[:16]}-universal.zip" if host == MAC else f"Arma-Chromium-Engine-{key[:16]}-{host}.zip"
 
 
 def release_ready(release, key, host=MAC):

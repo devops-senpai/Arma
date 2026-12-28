@@ -33,7 +33,7 @@ export class SetupLookEditor extends LookEditor {
     private readonly painted: CoreAnswer<LookPaint>;
     private readonly edits: PacedSend<SpaceLookEdit>;
 
-    /** The draft's look, or Crest's own while the page has no draft to show, when it draws nothing of it. */
+    /** The draft's look, or Arma's own while the page has no draft to show, when it draws nothing of it. */
     public get look(): SpaceBranding {
         return this.setup.current.customization?.branding ?? SpaceHouse.crest.look;
     }

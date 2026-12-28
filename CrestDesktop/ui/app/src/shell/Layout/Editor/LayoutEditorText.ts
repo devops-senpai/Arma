@@ -24,7 +24,7 @@ export class LayoutEditorText {
     public static readonly noActions = "No Actions Found";
     public static readonly inLayout = "In the layout";
     public static readonly hint = "Drag onto an edge, or back here to remove";
-    public static readonly outdated = "A newer version of Crest arranged this layout, so it can’t be changed here.";
+    public static readonly outdated = "A newer version of Arma arranged this layout, so it can’t be changed here.";
     public static readonly exhausted = "This layout can’t be changed any more.";
     public static readonly aim = "Drop it on an edge, or between pieces";
     public static readonly dropHere = "Drop it here to remove it";

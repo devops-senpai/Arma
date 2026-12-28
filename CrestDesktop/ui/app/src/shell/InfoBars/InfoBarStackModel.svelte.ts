@@ -19,7 +19,7 @@ export interface InfoBarStackSource {
 // #endregion
 
 /**
- * The engine's bars over one page, stacked at its top edge on Crest's flyout
+ * The engine's bars over one page, stacked at its top edge on Arma's flyout
  * surface, as the Mac's `BrowserEngineInfoBarStack`. The bars the person hid
  * show again once the page leaves the card, as the Mac's do once it leaves
  * the screen.
