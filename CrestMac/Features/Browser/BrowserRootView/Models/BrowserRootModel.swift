@@ -158,7 +158,6 @@ final class BrowserRootModel {
         _ = isWindowFocusedBinding
         registerForNotices()
         browser.followClears(owner: self) { [weak self] offer in self?.offerUndo(offer) }
-        layoutSwipe.connect(chrome.spacePagerPresentation) { [weak browser] in browser?.shownSpace?.id }
     }
 
     private func registerForNotices() {
@@ -172,6 +171,14 @@ final class BrowserRootModel {
 
 extension BrowserRootModel {
     func prepareBrowser() async {
+        // The swipe connects here, once the window shows the view, and not in
+        // `init`: `BrowserRootView` builds this model as its state's initial
+        // value on every evaluation of the window scene's body, and connecting
+        // replays the pager's snapshot into the new swipe at once. Under the
+        // body's observation that reads and then changes the swipe's sample,
+        // so a body evaluated while the pager slides between Spaces
+        // invalidates itself and runs again without end.
+        layoutSwipe.connect(chrome.spacePagerPresentation) { [weak browser] in browser?.shownSpace?.id }
         windowState?.captureSidebar(
             width: Double(sidebarWidth),
             isPresented: chrome.columnVisibility != .detailOnly
