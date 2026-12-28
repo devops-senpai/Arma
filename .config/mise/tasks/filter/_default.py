@@ -17,7 +17,7 @@ import affected_prebuilts  # noqa: E402
 import content_filter  # noqa: E402
 from content_filter import (  # noqa: E402
     CRATE, FAMILY_HOSTS, LOCK, REPOSITORY, artifact_key, asset_name, cargo, cargo_environment, checksum_name,
-    checksum_text, host_family, package, read_lock, release_tag)
+    checksum_text, host_family, locked_archives, package, read_lock, release_tag, write_lock)
 
 
 def build(repo: Path, output: Path, family: str) -> dict:
@@ -25,11 +25,12 @@ def build(repo: Path, output: Path, family: str) -> dict:
     entry = package(repo, output / asset_name(key, family), family)
     (output / checksum_name(key, family)).write_text(
         checksum_text(entry["sha256"], entry["archive"]), encoding="utf-8", newline="\n")
+    # Arma's lock pins the archive it publishes; the fetch trusts a download by it.
+    if read_lock(repo) == key:
+        archives = locked_archives(repo)
+        archives[family] = {"archive": entry["archive"], "sha256": entry["sha256"]}
+        write_lock(key, archives, repo)
     return entry
-
-
-def write_lock(key: str, repo: Path = REPOSITORY):
-    (repo / LOCK).write_text(json.dumps({"key": key}, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 NOTICES = "ThirdParty/ContentFilter-LICENSES.txt"
@@ -39,7 +40,7 @@ LICENSE_FILES = ("LICENSE", "LICENCE", "COPYING", "UNLICENSE")
 def crates(repo: Path = REPOSITORY) -> list:
     text = (repo / CRATE / "Cargo.lock").read_text()
     found = re.findall(r'^\[\[package\]\]\nname = "([^"]+)"\nversion = "([^"]+)"', text, re.MULTILINE)
-    return sorted((name, version) for name, version in found if name != "crest-content-filter")
+    return sorted((name, version) for name, version in found if name != "arma-content-filter")
 
 
 def notices(repo: Path = REPOSITORY) -> str:
@@ -73,7 +74,7 @@ def notices(repo: Path = REPOSITORY) -> str:
                             f"{authors}, publish it under {license_name}:\n\n{body}")
         else:
             sections.append("Applies to " + ", ".join(covered) + ":\n\n" + text)
-    heading = ("Crest's content filter (CrestCore/native/ContentFilter) is built from Brave's adblock engine and "
+    heading = ("Arma's content filter (CrestCore/native/ContentFilter) is built from Brave's adblock engine and "
                "the Rust crates below, each under the license that follows its name.")
     return heading + "\n\n" + ("\n\n" + "=" * 78 + "\n\n").join(sections) + "\n"
 
@@ -101,7 +102,8 @@ def published(repository: str, key: str) -> bool:
         raise SystemExit(f"Cannot inspect the content filter release: {result.stderr.strip()}")
     release = json.loads(result.stdout)
     names = {item["name"] for item in release.get("assets", []) if item.get("state") == "uploaded"}
-    expected = {name for family in FAMILY_HOSTS for name in (asset_name(key, family), checksum_name(key, family))}
+    families = locked_archives() or FAMILY_HOSTS
+    expected = {name for family in families for name in (asset_name(key, family), checksum_name(key, family))}
     return not release.get("draft") and key in (release.get("body") or "") and expected <= names
 
 
@@ -122,7 +124,7 @@ def main():
     affected_command.add_argument("--base", default="origin/main",
                                   help="The branch the change merges into (default: origin/main)")
     published_command = commands.add_parser("published", help="Say whether the locked key is released")
-    published_command.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "crest-browser/Crest"))
+    published_command.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY", "devops-senpai/Arma"))
     published_command.add_argument("--require", action="store_true", help="Fail when it is not")
     published_command.add_argument("--state", action="store_true",
                                    help="Print only `published` or `missing`, for a workflow to read")
@@ -149,7 +151,7 @@ def main():
     if args.command == "lock":
         key, locked = artifact_key(), read_lock()
         if not args.check:
-            write_lock(key)
+            write_lock(key, locked_archives() if locked == key else None)
             print(f"{LOCK} names {key[:16]}.")
         elif locked != key:
             raise SystemExit(f"{LOCK} names key {locked[:16]}, but the sources hash to {key[:16]}: run "

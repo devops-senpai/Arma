@@ -1,3 +1,9 @@
 {
-  "key": "98d4c4fbc958e3cfc735ac78ce81fbe95090861a94684444dd7e74a671f91e45"
+  "key": "22fce20e351534e292ac2c2b56b8438a7f2dc8de28f54f2f8529a2dc813c202d",
+  "archives": {
+    "apple": {
+      "archive": "Arma-Content-Filter-22fce20e351534e2-apple.zip",
+      "sha256": "8b8ba9e6ca61bd9c08f7ab87998df4e132c1d14ece65c607428938b7f9b46952"
+    }
+  }
 }
