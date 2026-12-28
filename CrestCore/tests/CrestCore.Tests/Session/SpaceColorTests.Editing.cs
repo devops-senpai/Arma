@@ -150,7 +150,7 @@ public sealed partial class SpaceColorTests {
     /// followed by a part the crest wears that is none of them, and a sidebar drawn as one gradient wears Solid.
     [Fact]
     public void LookChoicesOfferTheMacsPartsInItsOrder() {
-        Assert.Equal(["shield", "frenchShield", "circle", "seal", "hexagon", "octagon", "diamond", "banner"],
+        Assert.Equal(["flag", "shield", "frenchShield", "circle", "seal", "hexagon", "octagon", "diamond", "banner"],
             CrestBackplate.Offered.Select(part => part.Name));
         Assert.Equal(["plain", "perPale", "perFess", "perBend", "perChevron", "quarterly", "barry"],
             CrestFieldDivision.Offered.Select(part => part.Name));

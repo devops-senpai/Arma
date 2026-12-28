@@ -27,6 +27,7 @@ struct SpaceColorScheme: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .modifier(SpaceDressAppearance(branding: space?.chosen.look))
             .environment(\.colorScheme, space?.shown.paint.colorScheme(over: colorScheme) ?? .dark)
             .environment(\.deviceColorScheme, deviceColorScheme ?? colorScheme)
             .environment(\.spaceIconTakesTextColor, space?.shown.paint.iconShows(over: colorScheme) == false)
@@ -43,6 +44,7 @@ struct SurfaceToneAppearance: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .modifier(SpaceControlsAppearance())
             // The label color itself, not the Space ink a hierarchical style
             // would take its levels from.
             .foregroundStyle(Color.primary)
