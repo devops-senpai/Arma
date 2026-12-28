@@ -1,3 +1,5 @@
+import Foundation
+
 enum BrowserCredentialChromePresentation: Equatable {
     case none
     case save(BrowserCredentialSaveCandidate)
