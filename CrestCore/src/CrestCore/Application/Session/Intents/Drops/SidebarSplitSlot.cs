@@ -2,10 +2,11 @@ using CrestCore.Application;
 
 namespace CrestCore.Contracts;
 
-/// A measured slot `Index` among the cards the window shows for `TargetTabId`.
+/// A measured slot `Index` among the cards the window shows for `TargetTabId`,
+/// laid out as `Shape` when Arma's tiling gives the split one.
 /// Refused with `SelectionChanged` when the window no longer shows `TargetTabId`
 /// in the lift's Space.
-public sealed record SidebarSplitSlot(Guid TargetTabId, int Index) : SidebarLandingPlace {
+public sealed record SidebarSplitSlot(Guid TargetTabId, int Index, SplitShape? Shape = null) : SidebarLandingPlace {
     #region Actions - Dropping
 
     internal override SidebarDrop Drop(PlaceSidebarLift placement, NativeSessionAuthority workspace, SessionTurn turn) {
@@ -14,7 +15,7 @@ public sealed record SidebarSplitSlot(Guid TargetTabId, int Index) : SidebarLand
             || window.Tab(placement.SpaceId) != TargetTabId)
             throw new Rejected(new SelectionChanged());
         return new DropIntoSplit(placement.WorkspaceId, placement.WindowId, placement.SpaceId,
-            placement.Selection, TargetTabId, Index);
+            placement.Selection, TargetTabId, Index, Shape);
     }
 
     #endregion

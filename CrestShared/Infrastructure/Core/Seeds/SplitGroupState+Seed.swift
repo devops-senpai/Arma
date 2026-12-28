@@ -13,6 +13,6 @@ extension SplitGroupState.Seed {
             id: id, customTitle: customTitle, titleModifiedAt: titleModifiedAt, customIconSymbol: customIconSymbol,
             iconModifiedAt: iconModifiedAt, tint: tint, tintModifiedAt: nil, isCollapsed: false,
             collapseModifiedAt: nil, isCompact: nil, compactModifiedAt: nil, isCollapsedToIcons: false,
-            iconCollapseModifiedAt: nil)
+            iconCollapseModifiedAt: nil, shape: nil, shapeModifiedAt: nil)
     }
 }
