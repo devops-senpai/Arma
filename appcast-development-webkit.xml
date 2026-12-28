@@ -6,6 +6,37 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.14.103</title>
+            <pubDate>Mon, 28 Dec 2026 18:34:58 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1400103</sparkle:version>
+            <sparkle:shortVersionString>0.14.103</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.14 line, synced to Crest 0.14 development (be440e463): the tabs you had loaded come back after a restart, the core built with .NET 11, and the fixes below, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward.
+
+### New
+
+- When Arma opens again, the tabs you had loaded load again and you return to the one you were on. To start fresh instead, turn off Reopen tabs from last time in Settings, General. This replaces Arma's own last-active-tab default, so Startup in Settings now reads as Crest's does.
+- A tab with an open Peek shows the icon of the site you're peeking at, which pops up in front of the tab's own icon and moves with the Peek. Click it to go back to the Peek. Thanks to HC (@hcbille).
+
+### Fixed
+
+- Reloading a page keeps you signed in when a redirect opened it in a different engine from the one chosen for its site.
+- Turning off Hide When Unavailable brings a button back to its group right away.
+- Typing fast on a hardware keyboard while a site search or filter opens in the command palette on iPhone and iPad now keeps the letters and the cursor in order.
+- In the command palette on iPhone and iPad, Delete in an empty site search or filter now leaves it, and the iPad screen keyboard's Tab key now completes an address or enters a search instead of typing a tab.
+- On iPhone in landscape, open tabs no longer cover the saved tabs in the panel beside the page.
+- On iPhone and iPad, a locked Space now gives assistive apps only its name and the Unlock button.
+
+### Under the hood
+
+- The shared core builds with .NET 11.
+- Every command says whether an agent may run it; tab, split, folder, Space, Back and Forward commands on iPhone and iPad run through the core.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.14.103/Arma-0.14.103.dmg" length="346501820" type="application/octet-stream" sparkle:edSignature="N+sEiIhYW19StnH+7gdYeJylreT6H9mfi4FgQ4AekWJ5IsWr12sXY1XhdOxe4xP3bF0PpYR0Vx5ZqoM6wtEaAg=="/>
+        </item>
+        <item>
             <title>0.14.84</title>
             <pubDate>Sun, 27 Dec 2026 23:37:42 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -2091,6 +2122,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: YKRTIYevN2c3rpdQa41IJMkHzemeSG+M3C8LWx875ryMB77+DYHg7AOZHP29jJmHf87BDya8+yR+ST7saR/+DA==
-length: 167858
+edSignature: qoSZ7zxrugqeUhi5m0q3DUHrt3TxJ9dx2eEOjOYhv0SjWv+z6WoGyqkYqByKSgNfsu8+QTsQE3ttMTNuMpu+Bg==
+length: 170420
 -->
