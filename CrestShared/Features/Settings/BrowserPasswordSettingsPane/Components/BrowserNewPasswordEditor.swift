@@ -9,11 +9,15 @@ struct BrowserNewPassword: Sendable {
     let username: String
     let password: String
     let title: String?
+    /// Whether it fills the hosts under its site too.
+    let includesSubdomains: Bool
+    let notes: String
 }
 
-/// A password added by hand: the site it signs in to, the account and the
-/// password, and a title if the person wants one. `save` answers what went
-/// wrong, or nil once the password is saved.
+/// A password added by hand: the site it signs in to, and whether its
+/// subdomains count, the account and the password, and a title and notes if
+/// the person wants them. `save` answers what went wrong, or nil once the
+/// password is saved.
 struct BrowserNewPasswordEditor: View {
     /// A strong password, made to the person's length and characters when
     /// they chose them in Options.
@@ -25,6 +29,8 @@ struct BrowserNewPasswordEditor: View {
     @State private var title = ""
     @State private var username = ""
     @State private var password = ""
+    @State private var includesSubdomains = false
+    @State private var notes = ""
     @State private var errorMessage: String?
     @State private var isSaving = false
     @State private var showsGenerationOptions = false
@@ -40,6 +46,8 @@ struct BrowserNewPasswordEditor: View {
                     TextField("Website", text: $website, prompt: Text(verbatim: "example.com"))
                         .accessibilityIdentifier("new-password-website")
                     TextField("Title", text: $title)
+                    Toggle("Include Subdomains", isOn: $includesSubdomains)
+                        .accessibilityIdentifier("new-password-include-subdomains")
                 }
                 Section("Account") {
                     TextField("Username", text: $username)
@@ -79,6 +87,11 @@ struct BrowserNewPasswordEditor: View {
                         }
                     }
                 }
+                Section("Notes") {
+                    TextEditor(text: $notes)
+                        .frame(minHeight: 72)
+                        .accessibilityIdentifier("new-password-notes")
+                }
                 if let errorMessage {
                     BrowserCredentialErrorSection(message: errorMessage)
                 }
@@ -98,7 +111,7 @@ struct BrowserNewPasswordEditor: View {
                 }
             }
         }
-        .crestSheetSize(minWidth: 420, idealWidth: 480, minHeight: 320, idealHeight: 380)
+        .crestSheetSize(minWidth: 420, idealWidth: 480, minHeight: 400, idealHeight: 520)
     }
 
     // MARK: - Actions
@@ -121,7 +134,9 @@ struct BrowserNewPasswordEditor: View {
         errorMessage = await save(
             BrowserNewPassword(
                 site: site, address: address, username: username.trimmingCharacters(in: .whitespacesAndNewlines),
-                password: password, title: title.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty))
+                password: password, title: title.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty,
+                includesSubdomains: includesSubdomains,
+                notes: String(notes.prefix(BrowserCredentialExtras.maximumNotesLength))))
     }
 }
 
