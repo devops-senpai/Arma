@@ -6,6 +6,33 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.14.84</title>
+            <pubDate>Sun, 27 Dec 2026 23:37:19 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1400084</sparkle:version>
+            <sparkle:shortVersionString>0.14.84</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.14 line, synced to Crest 0.14.7 development (966ecd842): the library kept in separate files with recovery when one is damaged, Picture in Picture controls on Mac, and the fixes below, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward. The Crest 0.14 features (Customize Layout, tab cards, tabs that open beside the current one) already arrived in earlier Arma releases.
+
+### New
+
+- Picture in Picture on Mac has a minimize button that hides the floating player while the video keeps playing in its tab, a mute button that follows the tab's audio, and a General setting for whether closing Picture in Picture pauses the video. Thanks to HC (@hcbille).
+- Pressing Right Arrow on a selected history or tab result in the command palette fills its full address into the field so you can edit it before opening. Thanks to HC (@hcbille).
+
+### Improved
+
+- Arma keeps your Spaces, history and closed tabs in separate files and saves only what changed, so browsing with a large history writes far less to your disk. The first launch moves your library, which can take a few seconds, and Arma says so while it works.
+- The first iCloud sync of a large library finishes much sooner and keeps Arma responsive.
+- In an iPad window with the sidebar hidden, the page's own color runs up behind the window buttons.
+
+### Fixed
+
+- A damaged history or closed tabs file no longer keeps Arma from opening. Arma puts its last good copy back and keeps your Spaces and tabs as they are.
+- If you go back to an earlier version of Arma, it opens a copy of your library from the last day, and what you change there comes back when you update again.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.14.84/Arma-0.14.84.dmg" length="346155136" type="application/octet-stream" sparkle:edSignature="e3SfvydNX9dvpRtQqhSjAuFncQRjocYhyiyS9tHfm0HS89gahnTWu0Lf7KS/IzEyZ6St4Rkwrl8ax/sGkwznCg=="/>
+        </item>
+        <item>
             <title>0.13.157</title>
             <pubDate>Sun, 27 Dec 2026 10:42:11 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -1971,6 +1998,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: HagjI3xJNa8Jra5TaktUwcTVAvhg9CDDLxARX1mTUPkA8qMGDIx9O3w8tVXm2XkM9YrnDe/wDT9HNaCAnIYFAg==
-length: 159934
+edSignature: ylCr5mj87OJqLqfbSJzhQtVw7r80lSGxXnHQOsPS4tp7cS3kSAVah3OeXGterPBAO7X8uJ+bM/8rCQSU9/51DQ==
+length: 162371
 -->
