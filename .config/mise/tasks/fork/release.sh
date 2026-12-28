@@ -34,7 +34,6 @@ servo="${ARMA_SERVO_DYLIB:-$root/CrestEngines/Servo/target/release/libarma_servo
 [[ -f "$servo" || -n "${ARMA_SERVO_DYLIB:-}" ]] || servo="$HOME/Dev/ArmaServo/spike/target/release/libarma_servo.dylib"
 secrets="${ARMA_SECRETS:-$HOME/.config/arma/signing.sops.yaml}"
 export SOPS_AGE_KEY_FILE="${SOPS_AGE_KEY_FILE:-$HOME/.ssh/key.txt}"
-export PATH="$HOME/.dotnet:$PATH" DOTNET_ROOT="$HOME/.dotnet"
 
 fail() { print -u2 "release: $1"; exit 1; }
 step() { print "== $1"; }
