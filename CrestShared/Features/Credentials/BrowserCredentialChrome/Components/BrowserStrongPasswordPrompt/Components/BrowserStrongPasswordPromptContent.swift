@@ -57,6 +57,14 @@ struct BrowserStrongPasswordPromptContent: View {
                 }
             }
             .padding(.horizontal, -metrics.suggestionRowHighlightBleed)
+            if let generation {
+                DisclosureGroup("Options", isExpanded: $showsOptions) {
+                    BrowserPasswordGenerationControls(generation: generation)
+                        .padding(.top, CrestSpacing.extraSmall)
+                }
+                .font(.caption)
+                .accessibilityIdentifier("crest-strong-password-options")
+            }
             if offers.isEmpty {
                 BrowserCredentialPromptError(
                     "This site’s rules leave no password Crest can make."
