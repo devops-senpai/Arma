@@ -23,6 +23,11 @@
       "path": "CrestMobile/Features/Commands/Models/MobileBrowserCommand.swift",
       "commands": "newWindow newTab newPrivateWindow openLocation",
       "reason": "The hardware keyboard's menu runs these itself until iPhone and iPad adopt PerformCommand."
+    },
+    {
+      "path": "CrestMac/Features/Commands/Models/BrowserMacCommand.swift",
+      "commands": "saveSpaceTheme importTheme exportTheme",
+      "reason": "Arma's theme commands open the Mac's save and open panels and write theme files, which only the Mac shell does; the core has nothing to perform for them."
     }
   ]
 }
