@@ -61,7 +61,8 @@ public sealed class PaletteSource {
 
     /// The kinds, sections first in their default order.
     public static IReadOnlyList<PaletteSource> All { get; } =
-        [RecentTabs, OpenTabs, Saved, History, Actions, Spaces, ArchivedTabs, Suggestions, SettingsPages, Scopes, Calculator, PasteAndGo, Themes];
+        [RecentTabs, OpenTabs, Saved, History, Actions, Spaces, ArchivedTabs, Suggestions, SettingsPages, Scopes, Calculator, PasteAndGo, Themes,
+            Extensions, Engine, Developer, CommandLine, Update];
 
     #endregion
 
