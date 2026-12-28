@@ -11,7 +11,7 @@ public sealed record SettingsCatalog : Query<SettingsCatalogAnswer> {
     internal override SettingsCatalogAnswer Answer(CrestApp app) {
         var platform = app.Device.Platform;
         var capabilities = app.RegisteredEngines().Offered;
-        var offered = SettingsDestination.All
+        var offered = SettingsDestination.SidebarOrder
             .Where(destination => destination.IsOffered(platform, capabilities.Contains, app.HasNativeLoginTestSession))
             .ToArray();
         return new(

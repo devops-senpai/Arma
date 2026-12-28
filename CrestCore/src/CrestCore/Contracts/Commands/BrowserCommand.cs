@@ -110,7 +110,10 @@ public sealed partial class BrowserCommand {
         ShowSiteControls,
         ToggleLibrary,
         ListExtensions,
-        OpenSettings
+        OpenSettings,
+        SaveSpaceTheme,
+        ImportTheme,
+        ExportTheme
     }
 
     #endregion

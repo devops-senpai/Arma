@@ -84,5 +84,6 @@ struct BrowserFolderHeader: View {
             BrowserSidebarDensity.current.rowSeparation(
                 hasBorders: BrowserDeviceAppearanceStore.shared.tabs.borders.bordersEveryTab) / 2
         )
+        .modifier(BrowserFolderHeaderPlate(configuration: configuration, interaction: interaction))
     }
 }
