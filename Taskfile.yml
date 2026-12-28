@@ -1,0 +1,155 @@
+# Arma's everyday commands. Run `task --list` to see them; the order of work
+# is in Documentation/ForkRunbook.md. Upstream's own tasks are mise tasks
+# (`mise tasks`); these wrap the ones a release needs and add the fork's.
+version: "3"
+
+vars:
+  # The repository's pinned tools (Python, .NET, Node, XcodeGen) come from
+  # mise; the commands put them on the PATH themselves.
+  MISE: eval "$(/opt/homebrew/bin/mise env -s bash)";
+  FORK: .config/mise/tasks/fork
+  DD: "{{.HOME}}/code/ArmaBrowser-dd"
+  IOS_DD: "{{.HOME}}/code/ArmaBrowser-ios-dd"
+  CHROMIUM: "{{.HOME}}/Dev/CrestChromium"
+  LSREGISTER: /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+  # The engine configures against the macOS SDK its source lock names, which an
+  # older Command Line Tools install keeps after Xcode moves on.
+  ENGINE_SDK:
+    sh: v=$(python3 -c "import json;print(json.load(open('CrestEngines/Chromium/source.lock.json'))['performanceInputs']['macSDKVersion'])"); for d in /Library/Developer/CommandLineTools/SDKs /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs; do [ -d "$d/MacOSX$v.sdk" ] && { echo "$d/MacOSX$v.sdk"; exit 0; }; done; echo "no-macOS-$v-SDK"
+  REPO:
+    sh: git remote get-url origin | sed -E 's#.*[:/]([^/]+/[^/]+)$#\1#; s#\.git$##'
+
+tasks:
+  sync:
+    desc: Bring in upstream Crest's new commits, one commit per fork change, nothing pushed
+    cmds: ['{{.FORK}}/sync.sh']
+
+  sync:replay:
+    desc: Finish a sync after resolving its merge by hand
+    cmds: ['{{.FORK}}/sync.sh --replay']
+
+  fixup:
+    desc: "Commit staged changes into an existing fork commit: task fixup -- '<its subject>'"
+    cmds: ['git commit -m "fixup! {{index .CLI_ARGS_LIST 0}}"']
+
+  fold:
+    desc: Fold fixup commits into the commits they name
+    cmds: ['GIT_SEQUENCE_EDITOR=true git rebase -q -i --autosquash "$(git merge-base HEAD upstream/main)"']
+
+  bootstrap:
+    desc: Install the pinned tools, then generate the contract sources and the Xcode project (after a clone or a sync)
+    cmds:
+      - /opt/homebrew/bin/mise install
+      - '{{.MISE}} mise run bootstrap'
+
+  generate:
+    desc: Regenerate the contract sources and the Xcode project
+    cmds:
+      - '{{.MISE}} mise run generate'
+      - '{{.MISE}} xcodegen generate --quiet'
+
+  check:
+    desc: Formatter, lint, core tests, script tests, the version and notes checks, and the brand check
+    cmds:
+      - '{{.MISE}} mise run check'
+      - '{{.MISE}} mise run test:core 2>&1 | grep -E "Passed!|Failed!|error"'
+      - '{{.MISE}} mise run test:scripts 2>&1 | tail -3'
+      - '{{.MISE}} python3 {{.FORK}}/rebrand.py --check'
+
+  build:
+    desc: Debug build of the Mac app, unregistered so it never answers links
+    cmds:
+      - '{{.MISE}} xcodebuild build -scheme Crest -configuration Debug CODE_SIGNING_ALLOWED=NO -derivedDataPath {{.DD}} 2>&1 | grep -E "error:|\*\* BUILD"'
+      - '{{.LSREGISTER}} -u {{.DD}}/Build/Products/Debug/Arma.app 2>/dev/null || true'
+
+  build:ios:
+    desc: Debug build of the iOS app for the simulator
+    cmds:
+      - '{{.MISE}} xcodebuild build -scheme CrestMobile -destination ''generic/platform=iOS Simulator'' -derivedDataPath {{.IOS_DD}} 2>&1 | grep -E "error:|\*\* BUILD"'
+
+  engine:key:
+    desc: The Chromium engine key this checkout needs, and whether it is published
+    cmds:
+      - '{{.MISE}} key=$(mise run -q engine:key tag); gh release view "$key" -R {{.REPO}} >/dev/null 2>&1 && echo "$key published" || echo "$key NOT published"'
+
+  engine:build:
+    desc: Build the Chromium engine for this checkout (hours)
+    cmds:
+      # Chromium's own tools (ninja) go first on the PATH; mise's Go breaks Dawn's generator, so GOROOT and GOBIN are unset.
+      - '{{.MISE}} export PATH="{{.CHROMIUM}}/tools/bin:$PATH"; unset GOROOT GOBIN; mise run engine:fork --workspace {{.CHROMIUM}} build --sdk {{.ENGINE_SDK}} --ninja {{.CHROMIUM}}/tools/bin/ninja --jobs 10 --min-free-gib 40'
+
+  engine:publish:
+    desc: Publish the locally built engine under this checkout's key
+    cmds:
+      - '{{.MISE}} mise run publish:engine --source "$(ls -td {{.CHROMIUM}}/sources/*/src | head -1)" --ninja {{.CHROMIUM}}/tools/bin/ninja --repository {{.REPO}}'
+
+  filter:key:
+    desc: The content filter key this checkout needs, and whether it is published
+    cmds:
+      - '{{.MISE}} mise run filter published --repository {{.REPO}} --state'
+
+  filter:build:
+    desc: Build Arma's content filter for Apple from source (the pinned Rust)
+    cmds:
+      - '{{.MISE}} mise run filter build --family apple'
+
+  filter:publish:
+    desc: Publish the locally built content filter under this checkout's key
+    cmds:
+      - '{{.MISE}} mise run publish:content-filter --repository {{.REPO}}'
+
+  engines:check:
+    desc: Whether newer Chromium, WebKit and Servo releases are out
+    cmds:
+      - task: chromium:check
+      - task: webkit:check
+      - task: servo:check
+
+  chromium:check:
+    desc: The newest Chrome release on the fork's channel, against the one the engine is built from
+    cmds:
+      - '{{.MISE}} mise run engine:fork --workspace {{.CHROMIUM}} check-upstream'
+
+  chromium:update:
+    desc: "Move the Chromium engine to a Chrome release and rebuild it (hours): task chromium:update -- <version>"
+    requires:
+      vars: [CLI_ARGS]
+    cmds:
+      - '{{.MISE}} export PATH="{{.CHROMIUM}}/tools/bin:$PATH"; unset GOROOT GOBIN; mise run engine:fork --workspace {{.CHROMIUM}} update --version {{.CLI_ARGS}} --sdk {{.ENGINE_SDK}} --ninja {{.CHROMIUM}}/tools/bin/ninja --jobs 10 --min-free-gib 40'
+      - task: engine:key
+
+  webkit:check:
+    desc: WebKit ships with macOS; show this Mac's version and any waiting macOS or Xcode update
+    cmds:
+      - 'echo "macOS $(sw_vers -productVersion), WebKit $(defaults read /System/Library/Frameworks/WebKit.framework/Resources/Info CFBundleVersion), SDK $(xcrun --sdk macosx --show-sdk-version)"'
+      - softwareupdate --list 2>&1 | grep -E "Label:|No new software" || true
+
+  servo:check:
+    desc: The newest servo release on crates.io, against the pinned one
+    cmds: ['{{.FORK}}/update-servo.sh --check']
+
+  servo:update:
+    desc: "Move Servo to the newest release (or task servo:update -- <version>) and rebuild it"
+    cmds: ['{{.FORK}}/update-servo.sh {{.CLI_ARGS}}']
+
+  release:
+    desc: Build a Developer ID signed Arma.app from this commit
+    cmds: ['{{.FORK}}/release.sh']
+
+  notarize:
+    desc: "Notarize the release and make its installer: task notarize [-- <version>]"
+    cmds: ['{{.FORK}}/notarize.sh {{.CLI_ARGS}}']
+
+  publish:
+    desc: "Release the notarized build on GitHub and in the update feeds: task publish -- <notes.md> [version]"
+    requires:
+      vars: [CLI_ARGS]
+    cmds: ['{{.FORK}}/publish.sh {{.CLI_ARGS}}']
+
+  rebrand:
+    desc: Name Arma wherever .config/mise/tasks/fork/rebrand.json says upstream wrote Crest (task sync runs it)
+    cmds: ['{{.MISE}} python3 {{.FORK}}/rebrand.py']
+
+  version:
+    desc: The version this commit builds as
+    cmds: ['{{.MISE}} mise run -q version']
