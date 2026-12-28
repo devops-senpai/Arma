@@ -430,9 +430,12 @@ final class BrowserSidebarReorderState {
     /// sidebar measured, and shows its answer. A lift with no plan aims
     /// nowhere.
     private func aim(contentMoved: Bool = false) {
+        // Cards stepping aside for the placeholder would aim the lift at a
+        // different tile every frame, so it keeps the cards it reached.
+        if picture.splitInsertionTarget == nil { picture.splitAimCards = geometry.carryCards }
         guard let lift, let plan = lift.plan, let carried = lift.carried,
             let next = plan.aim(
-                carried, over: geometry.scene(), at: pointer, contentMoved: contentMoved,
+                carried, over: geometry.scene(cards: picture.splitAimCards), at: pointer, contentMoved: contentMoved,
                 rests: rests, from: picture.carry)
         else { return }
         picture.show(next)

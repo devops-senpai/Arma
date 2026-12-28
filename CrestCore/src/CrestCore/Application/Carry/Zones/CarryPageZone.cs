@@ -14,7 +14,9 @@ public sealed record CarryPageZone(Guid SpaceId) : CarryZoneTarget {
 
     #region Actions - Aiming
 
-    internal override bool IsOffered(DropTargetList targets, Guid spaceId) => targets.Split is { Refusal: null };
+    /// A join the session refuses still aims at the page, where a card of
+    /// the split trades places with another and the refusal shows elsewhere.
+    internal override bool IsOffered(DropTargetList targets, Guid spaceId) => targets.Split is not null;
 
     internal override bool Accepts(CarryLift lift) => lift.JoinsCards(SpaceId);
 

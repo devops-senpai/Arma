@@ -45,7 +45,14 @@ internal sealed class SplitChoice {
         syncedAt: group => group.IconCollapseModifiedAt,
         copy: (group, from) => group with { IsCollapsedToIcons = from.IsCollapsedToIcons, IconCollapseModifiedAt = from.IconCollapseModifiedAt });
 
-    public static IReadOnlyList<SplitChoice> All { get; } = [Title, Icon, Tint, Collapsed, Compact, CollapsedToIcons];
+    /// How the split's cards tile, as Arma lets a person arrange them.
+    public static readonly SplitChoice Shape = new(StoredSessionCodec.Key.SplitShape, StoredSessionCodec.Key.SplitShapeModifiedAt,
+        chosenAt: group => group.ShapeModifiedAt,
+        choose: (group, from, at) => group with { Shape = from.Shape, ShapeModifiedAt = at },
+        syncedAt: group => group.ShapeModifiedAt,
+        copy: (group, from) => group with { Shape = from.Shape, ShapeModifiedAt = from.ShapeModifiedAt });
+
+    public static IReadOnlyList<SplitChoice> All { get; } = [Title, Icon, Tint, Collapsed, Compact, CollapsedToIcons, Shape];
 
     #endregion
 
