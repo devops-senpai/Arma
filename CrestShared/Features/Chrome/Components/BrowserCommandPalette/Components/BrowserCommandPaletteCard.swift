@@ -66,9 +66,11 @@ struct BrowserCommandPaletteCard: View {
             } else {
                 -12
             }
-        let rows = contents.frame(maxWidth: restingWidth ?? BrowserCommandPaletteMetrics.maximumCardWidth)
+        let rows = contents.modifier(BrowserCommandPaletteSpaceText(space: model.space))
+            .frame(maxWidth: restingWidth ?? BrowserCommandPaletteMetrics.maximumCardWidth)
         if showsField {
             rows
+                .background { BrowserCommandPaletteSpaceTint(shape: restingShape, space: model.space) }
                 .modifier(BrowserCommandPaletteShellMaterial(shape: restingShape))
                 .clipShape(restingShape)
                 .modifier(BrowserCommandPaletteCardEdge(cornerRadius: presentation.cornerRadius))
@@ -95,8 +97,8 @@ struct BrowserCommandPaletteCard: View {
                 chips
                 field
             } else {
-                if showsField { field }
-                chips
+                if showsField { field.zIndex(1) }
+                chips.zIndex(1)
                 if showsResults {
                     if showsField || !model.providerChips.isEmpty { Divider() }
                     results
