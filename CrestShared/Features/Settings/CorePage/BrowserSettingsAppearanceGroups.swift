@@ -4,6 +4,8 @@ import SwiftUI
 struct BrowserSettingsAppearanceGroups: View {
     // MARK: - Variables
 
+    // Arma: kept for the default theme group it leads with.
+    let browser: BrowserStore
     private let core: CrestCore
     let space: BrowserSpaceAppearance?
     let showsInlinePreviews: Bool
@@ -17,6 +19,7 @@ struct BrowserSettingsAppearanceGroups: View {
     // MARK: - Initializers
 
     init(browser: BrowserStore, space: BrowserSpaceAppearance?, showsInlinePreviews: Bool, showsMore: Binding<Bool>) {
+        self.browser = browser
         core = browser.core
         self.space = space
         self.showsInlinePreviews = showsInlinePreviews
@@ -42,6 +45,8 @@ struct BrowserSettingsAppearanceGroups: View {
     // MARK: - Actions - Drawing
 
     var body: some View {
+        // Arma: the theme new Spaces wear leads Appearance.
+        BrowserPlatformDefaultThemeSettingsGroup(browser: browser)
         BrowserPlatformLayoutSettingsSection(core: core)
         ForEach(primarySections, id: \.section) { section in
             primaryGroup(section)
