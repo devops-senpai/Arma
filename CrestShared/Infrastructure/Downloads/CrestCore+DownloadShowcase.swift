@@ -20,7 +20,7 @@ extension CrestCore {
     /// and notes among them, and an active one, for a showcase session.
     func addShowcaseDownloads(profileID: UUID) {
         let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("Crest Showcase Downloads", isDirectory: true)
+            .appendingPathComponent("Arma Showcase Downloads", isDirectory: true)
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
 
         var intents: [any Intent] = []
@@ -40,7 +40,7 @@ extension CrestCore {
         }
 
         let activeID = UUID()
-        let activeURL = directory.appendingPathComponent("Crest Design Review.pdf")
+        let activeURL = directory.appendingPathComponent("Arma Design Review.pdf")
         intents += [
             BeginDownload(
                 downloadID: activeID, profileID: profileID, filename: activeURL.lastPathComponent, createdAt: .now,
@@ -62,8 +62,8 @@ extension CrestCore {
     // MARK: - Actions - Showcase Files
 
     private static let showcaseFiles = [
-        ShowcaseFile(filename: "Crest Verification Notes.txt", secondsAgo: 90) { url in
-            try? Data("Crest download verification fixture\n".utf8).write(to: url, options: .atomic)
+        ShowcaseFile(filename: "Arma Verification Notes.txt", secondsAgo: 90) { url in
+            try? Data("Arma download verification fixture\n".utf8).write(to: url, options: .atomic)
         },
         ShowcaseFile(filename: "Atlas moodboard.png", secondsAgo: 3_600 * 3) { url in
             writeShowcaseImage(

@@ -22,7 +22,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
 import content_filter  # noqa: E402
 
-REPOSITORY = "crest-browser/Crest"
+REPOSITORY = "devops-senpai/Arma"
 
 
 def run(*command, **kwargs):
@@ -30,15 +30,21 @@ def run(*command, **kwargs):
 
 
 def verified_archives(folder: Path, key: str) -> list:
+    # Arma publishes the families its lock pins, each built on its own host.
+    pinned = content_filter.locked_archives()
+    if not pinned:
+        raise SystemExit(f"{content_filter.LOCK} pins no archive; run `mise run filter build` first")
     paths = []
-    for family in sorted(content_filter.FAMILY_HOSTS):
+    for family in sorted(pinned):
         archive = folder / content_filter.asset_name(key, family)
         checksum = folder / content_filter.checksum_name(key, family)
         if not archive.is_file() or not checksum.is_file():
-            raise SystemExit(f"No {archive.name} with its manifest in {folder}; build every family first")
-        expected = content_filter.checksum_text(content_filter.sha256(archive), archive.name)
-        if checksum.read_text(encoding="utf-8") != expected:
+            raise SystemExit(f"No {archive.name} with its manifest in {folder}; build the {family} family first")
+        digest = content_filter.sha256(archive)
+        if checksum.read_text(encoding="utf-8") != content_filter.checksum_text(digest, archive.name):
             raise SystemExit(f"{archive.name} does not match {checksum.name}")
+        if pinned[family] != {"archive": archive.name, "sha256": digest}:
+            raise SystemExit(f"{archive.name} is not the archive {content_filter.LOCK} pins")
         paths += [archive, checksum]
     return paths
 
@@ -76,14 +82,14 @@ def main():
         return
 
     commit = run("git", "-C", repo, "rev-parse", "HEAD", capture_output=True).stdout.strip()
-    notes = ("Crest's content filter, Brave's adblock engine behind Crest's C interface, compiled for each platform "
-             "family's runtimes for the native core to link; each family is one archive with its `.sha256` manifest "
-             "and a build-provenance attestation from the Content filter workflow.\n\n"
+    notes = ("Arma's content filter, Brave's adblock engine behind Arma's C interface, compiled for each platform "
+             "family's runtimes for the native core to link; each family is one archive with its `.sha256` manifest, "
+             "and the lock in the repository pins its digest.\n\n"
              f"Content filter key `{key}`, computed by `.config/mise/lib/content_filter.py` over the crate and "
              f"its recipe at commit `{commit}`.")
     if release is None:
         run("gh", "release", "create", tag, "--repo", args.repository, "--target", commit, "--draft", "--prerelease",
-            "--latest=false", "--title", f"Crest content filter {key[:16]}", "--notes", notes)
+            "--latest=false", "--title", f"Arma content filter {key[:16]}", "--notes", notes)
     run("gh", "release", "upload", tag, *missing, "--repo", args.repository, "--clobber")
     if release is None or release["isDraft"]:
         run("gh", "release", "edit", tag, "--repo", args.repository, "--draft=false", "--latest=false")

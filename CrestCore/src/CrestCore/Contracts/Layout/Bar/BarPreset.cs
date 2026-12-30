@@ -7,7 +7,7 @@ public sealed class BarPreset {
     #region Static Variables
 
     /// Crest's own, which a device starts with.
-    public static readonly BarPreset Crest = new(name: "crest", title: "Crest",
+    public static readonly BarPreset Crest = new(name: "crest", title: "Arma",
         row: [BarPiece.Back, BarPiece.Forward, BarPiece.Address, BarPiece.Tabs], lead: BarPiece.Site, trail: BarPiece.Reload,
         column: [BarPiece.NewTab, BarPiece.Share, BarPiece.Find, BarPiece.Reader]);
 

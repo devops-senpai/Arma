@@ -68,7 +68,7 @@ class EngineHostTests(unittest.TestCase):
         # finds its engine under a key no other machine computes.
         self.write(f"{chromium_engine.LAYERS}/Desktop/Overlay/chrome/app/theme/crest/BRANDING", "COMPANY=Crest\n")
         self.assertEqual(chromium_engine.engine_key(self.repo, WINDOWS),
-                         "35853ed00ddcd6dd14d253485a628261bfad23698beb6ff84be53c61332cd0ca")
+                         "a4a317d372940d1220e5084901b4ad635461cb53e462fe946b435ba2ced65ad4")
 
     def test_a_shared_change_rekeys_every_host(self):
         mac, windows = self.keys()
