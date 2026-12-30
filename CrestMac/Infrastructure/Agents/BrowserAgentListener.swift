@@ -53,6 +53,7 @@ final class BrowserAgentListener: @unchecked Sendable {
 
     let path: String
     private let helper: BrowserAgentHelperRequirement
+    private let maximumLineLength: Int
     private let queue = DispatchQueue(label: "com.pauldavis.crest.agents.listener")
     private let connected: @Sendable (BrowserAgentConnection) -> Void
     /// What watches the listening socket while the listener runs, and what
@@ -69,12 +70,16 @@ final class BrowserAgentListener: @unchecked Sendable {
 
     // MARK: - Initializers
 
+    /// A listener at `path` whose connections end at a line longer than
+    /// `maximumLineLength`.
     init(
         path: String, helper: BrowserAgentHelperRequirement,
+        maximumLineLength: Int = BrowserAgentConnection.maximumLineLength,
         connected: @escaping @Sendable (BrowserAgentConnection) -> Void
     ) {
         self.path = path
         self.helper = helper
+        self.maximumLineLength = maximumLineLength
         self.connected = connected
     }
 
@@ -138,7 +143,7 @@ final class BrowserAgentListener: @unchecked Sendable {
                 Darwin.close(client)
                 continue
             }
-            connected(BrowserAgentConnection(descriptor: client, peer: peer))
+            connected(BrowserAgentConnection(descriptor: client, peer: peer, maximumLineLength: maximumLineLength))
         }
     }
 
