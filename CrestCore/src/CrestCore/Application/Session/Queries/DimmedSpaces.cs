@@ -17,7 +17,8 @@ public sealed record DimmedSpaces(Guid WorkspaceId) : Query<DimmedSpacesAnswer> 
     internal override DimmedSpacesAnswer Answer(CrestApp app) {
         double dimming = app.Device.Appearance.DarkSpaceDimming;
         return new([.. app.Device.Workspace(WorkspaceId).Current.Spaces
-            .Select(space => (space.Id, space.Settings.Look))
+            // A dark window wears the Space's dark look, so that is what it dims.
+            .Select(space => (space.Id, Look: space.Settings.DarkLook))
             .Select(space => new DimmedSpace(space.Id, space.Look.Appearing(dimming).Painted(icon: space.Look.AccentFill)))]);
     }
 
