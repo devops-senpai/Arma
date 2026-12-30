@@ -21,16 +21,17 @@ extension BrowserPagePool {
 
     /// Opens the documents Crest shows among `urls` as tabs in the Space
     /// `assignment` names, and shows the last; false when none opened.
+    /// Selection starts a new page's first navigation (`loadInitialURL`), so
+    /// nothing loads the address again after it.
     @discardableResult
     func openLocalDocuments(_ urls: [URL], in assignment: BrowserSpaceRuntimeAssignment) -> Bool {
-        var selected: URL?
+        var opened = false
         for url in urls where ExternalLocalDocument.accepts(url) {
             guard browser.openNewTab(url: url, matching: assignment) != nil else { continue }
-            selected = url
+            opened = true
         }
-        guard let selected else { return false }
+        guard opened else { return false }
         select()
-        load(selected)
         return true
     }
 }
