@@ -14,6 +14,7 @@ namespace CrestCore.Contracts;
 /// `ExternalApplicationName`: The display name of the registered application
 /// that handles `Text` as an external URL scheme, when the host verified one.
 /// `Themes`: Arma's saved themes, which the palette offers to put on the Space, or null for none.
+/// `Choices`: What the platform can do from Arma's tool scopes, offered only inside them, or null for none.
 [RefreshedBy(typeof(WindowChanged), typeof(WindowClosed), typeof(WorkspaceChanged), typeof(WorkspaceClosed),
     typeof(SpacesChanged), typeof(TabsChanged), typeof(FoldersChanged), typeof(HistoryChanged), typeof(ArchiveChanged),
     typeof(SpaceLockChanged), typeof(SpaceSettingsChanged), typeof(AppPreferencesChanged),
