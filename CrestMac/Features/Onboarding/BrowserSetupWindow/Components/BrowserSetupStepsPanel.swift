@@ -136,6 +136,7 @@ struct BrowserSetupStepsPanel: View {
     }
 
     private func openSpace(_ spaceID: UUID) {
+        flow.dressAddedSpace(spaceID)
         flow.show(.setupSpacePlace(SetupSpacePlace(spaceID: spaceID)))
         showEditedSpace()
     }

@@ -31,16 +31,37 @@ public sealed class PaletteSource {
         section: PaletteSection.SearchSuggestions, isSection: true, isArranged: false, isEnabledByDefault: true, restingSection: null, finders: []);
     public static readonly PaletteSource SettingsPages = new(name: "settingsPages", title: "Settings Pages", detail: "Finds Settings pages by name.",
         section: PaletteSection.Actions, isSection: false, isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new SettingsPageFinder()]);
-    public static readonly PaletteSource Scopes = new(name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions or @spaces, then a space or Tab, to show only that kind.", section: PaletteSection.Intent,
+    public static readonly PaletteSource Scopes = new(name: "scopes", title: "@ Filters", detail: "Type @tabs, @saved, @history, @actions, @spaces, @themes, @extensions, @engine, @developer, @cli, @update or @passwords, then a space or Tab, to show only that kind.", section: PaletteSection.Intent,
         isSection: false, isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new ScopeFinder()]);
     public static readonly PaletteSource Calculator = new(name: "calculator", title: "Calculator", detail: "Answers arithmetic such as 24 * 7. Return copies the answer.", section: PaletteSection.TopHit,
         isSection: false, isArranged: false, isEnabledByDefault: true, restingSection: null, finders: []);
     public static readonly PaletteSource PasteAndGo = new(name: "pasteAndGo", title: "Paste and Go", detail: "Offers the address you copied when the palette opens.", section: PaletteSection.Intent,
         isSection: false, isArranged: false, isEnabledByDefault: false, restingSection: null, finders: [new PasteFinder()]);
+    public static readonly PaletteSource Themes = new(name: "themes", title: "Themes", detail: null, section: PaletteSection.Themes,
+        isSection: true, isArranged: true, isEnabledByDefault: true, restingSection: null, finders: [new ThemeFinder()]);
+
+    public static readonly PaletteSource Extensions = new(name: "extensions", title: "Extensions",
+        detail: "Type @extensions to open an engine's extensions.", section: PaletteSection.Extensions, isSection: false,
+        isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new ChoiceFinder()]);
+    public static readonly PaletteSource Engine = new(name: "engine", title: "Engine",
+        detail: "Type @engine to move the page, or its site, to another engine.", section: PaletteSection.Engine, isSection: false,
+        isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new ChoiceFinder()]);
+    public static readonly PaletteSource Developer = new(name: "developer", title: "Developer Tools",
+        detail: "Type @developer to open the page's developer tools.", section: PaletteSection.Developer, isSection: false,
+        isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new ChoiceFinder()]);
+    public static readonly PaletteSource CommandLine = new(name: "commandLine", title: "Command Line",
+        detail: "Type @cli to set up the arma command for your terminal.", section: PaletteSection.CommandLine, isSection: false,
+        isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new ChoiceFinder()]);
+    public static readonly PaletteSource Update = new(name: "update", title: "Software Update",
+        detail: "Type @update to check for a new version.", section: PaletteSection.Update, isSection: false,
+        isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new ChoiceFinder()]);
+    public static readonly PaletteSource Passwords = new(name: "passwords", title: "Passwords",
+        detail: "Type @passwords to find a saved login and copy or fill it.", section: PaletteSection.Passwords, isSection: false,
+        isArranged: false, isEnabledByDefault: true, restingSection: null, finders: [new ChoiceFinder()]);
 
     /// The kinds, sections first in their default order.
     public static IReadOnlyList<PaletteSource> All { get; } =
-        [RecentTabs, OpenTabs, Saved, History, Actions, Spaces, ArchivedTabs, Suggestions, SettingsPages, Scopes, Calculator, PasteAndGo];
+        [RecentTabs, OpenTabs, Saved, History, Actions, Spaces, ArchivedTabs, Suggestions, SettingsPages, Scopes, Calculator, PasteAndGo, Themes];
 
     #endregion
 
