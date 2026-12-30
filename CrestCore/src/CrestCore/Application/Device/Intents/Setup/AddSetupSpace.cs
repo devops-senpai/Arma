@@ -15,8 +15,8 @@ public sealed record AddSetupSpace(Guid SpaceId, Guid? FromSpaceId = null) : Set
 
     internal override void Apply(Device device, CoreTurn turn) =>
         device.ReviseSetup(turn.Changes, draft => FromSpaceId is { } from
-            ? draft.AddingSubSpace(SpaceId, turn.Ids.Next(), from)
-            : draft.Adding(SpaceId, turn.Ids.Next(), device.SetupLook));
+            ? draft.AddingSubSpace(SpaceId, turn.Ids.Next(), turn.Ids.Next(), from)
+            : draft.Adding(SpaceId, turn.Ids.Next(), turn.Ids.Next(), device.SetupLook));
 
     #endregion
 }
