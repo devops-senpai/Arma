@@ -2909,6 +2909,9 @@
     "Buttons go in a bar or in a button row." : {
 
     },
+    "Built on ungoogled-chromium, with Google integrations removed. Smooth browsing and extensions." : {
+
+    },
     "Cache" : {
 
     },
@@ -13458,6 +13461,12 @@
         }
       }
     },
+    "Shift (⇧)" : {
+
+    },
+    "Shift-click" : {
+
+    },
     "shift" : {
       "localizations" : {
         "ar" : {
@@ -17248,6 +17257,9 @@
       }
     },
     "WebKit Chromium experimental preview testable developer stable runtime flags features" : {
+
+    },
+    "WebKit fallback for protected video" : {
 
     },
     "Webpages" : {
