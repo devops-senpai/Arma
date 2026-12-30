@@ -23,7 +23,8 @@ struct BrowserSplitWidthTransaction: Equatable {
 
     // MARK: - Variables
 
-    private var fractions: [Double]
+    /// The shares drawn now: the drag in flight, else the settled ones.
+    private(set) var fractions: [Double]
     private var settled: [Double]
     private var groupID: UUID?
     private var members: [UUID] = []
@@ -79,8 +80,11 @@ struct BrowserSplitWidthTransaction: Equatable {
 
     // MARK: - Actions - Resizing
 
+    /// `minimum` is the least a card becomes along the drag: a row of Arma's
+    /// tiled split passes the card's least height.
     mutating func resize(
-        dividerIndex: Int, delta: CGFloat, containerWidth: CGFloat, gap: CGFloat
+        dividerIndex: Int, delta: CGFloat, containerWidth: CGFloat, gap: CGFloat,
+        minimum: CGFloat = BrowserSplitLayoutMetrics.minimumCardWidth
     ) {
         guard !isInvalidated else { return }
         let active: Drag
@@ -94,14 +98,14 @@ struct BrowserSplitWidthTransaction: Equatable {
         } else {
             guard
                 let baseline = BrowserSplitColumnLayout.renderedFractions(
-                    containerWidth: containerWidth, fractions: settled, gap: gap)
+                    containerWidth: containerWidth, fractions: settled, gap: gap, minimum: minimum)
             else { return }
             active = Drag(baseline: baseline, width: containerWidth, gap: gap)
             drag = active
         }
         let next = BrowserSplitColumnLayout.fractionsAfterResize(
             fractions: active.baseline, dividerIndex: dividerIndex, delta: delta,
-            containerWidth: containerWidth, gap: gap)
+            containerWidth: containerWidth, gap: gap, minimum: minimum)
         fractions = Self.differs(next, active.baseline) ? next : settled
     }
 
