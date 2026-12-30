@@ -6,6 +6,51 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.14.172</title>
+            <pubDate>Tue, 29 Dec 2026 20:44:51 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1400172</sparkle:version>
+            <sparkle:shortVersionString>0.14.172</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.14 line, synced to Crest 0.14 development (71abbe4fb): every Mac command now runs through the shared core, the sidebar's menus and cards are drawn from it, the hiding top bar and Peek got their polish, ad blocking takes far less memory, and the fixes below, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward.
+
+## New
+
+- Choose whether an update opens What's New, with Open What's New after an update in Settings, About. It is on until you turn it off.
+- Agents you allow can run Arma's own commands on a tab they use, such as pinning or duplicating it, and Arma asks you each time before one that clears or closes anything.
+- The menu of a download in the Library also opens or shares the finished file, and cancels one that is still running.
+- The Space switcher uses its whole width, so more Spaces fit; when some still don't, its ends fade where you can scroll to more, and a mouse wheel scrolls through it.
+- Choose whether editing the address in a bar opens the command palette at the field or in the middle of the window, with Address Palette in the address bar's settings.
+- On a Mac that was never asked whether Arma may show notifications, an extension's first notification now has macOS ask you, instead of every one being dropped. Thanks to Tanner Wuster (@tannerwuster).
+
+## Fixed
+
+- Menus, keyboard shortcuts, buttons and the command palette always agree on whether a command can run and what it does.
+- New Quick Window works even when no Arma window is open.
+- Reload works again on a page that says a site can't be reached, and the reload arrow spins once for quick reloads and turns into Stop for longer ones. Thanks to Alex Bondarevskyi (@Alex-Bond).
+- Tabs that reopen when Arma starts no longer count as new visits in History.
+- A dark page in Peek no longer shows a pale line around its rounded corners, the shade behind Peek follows them, and promoting a Peek into a full tab no longer flashes the previous tab underneath. Thanks to Juhan Jin (@BigBrotherJu).
+- Hiding the floating sidebar slides its shadow completely off the page, and quick Control-Tab switches are less likely to flash the recent tabs panel. Thanks to Juhan Jin (@BigBrotherJu).
+- A top bar that hides comes down with the window's border as it grows over the page, reaches below the title bar in full screen, and no longer covers a Peek's buttons.
+- The page keeps its rounded corners and border while you swipe between Spaces.
+- A narrow sidebar keeps its width after a relaunch, Customize Layout takes it as narrow as your buttons allow and scrolls smoothly, and dragging from Back, Forward or another sidebar button no longer moves the window.
+- Switching to a Space that shows its Start Page puts the keyboard in the search field every time.
+- Opening a link from another app in a Quick Window keeps your windows in order and no longer brings a window on another display in front of your other apps. Thanks to Vincent Dugard (@VincentDugard).
+- Buttons that open an empty window first, as some downloads do, now work in a Quick Window or a Peek on WebKit pages. Thanks to Jordan Arnold (@Jordanarnold).
+- Pinned tabs shared across Sub-Spaces appear active only in the Space where they are selected. Thanks to Clayton Coleman (@claycoleman).
+- Ad Blocking takes far less memory while it updates its lists, and Arma no longer closes a few seconds after it opens when a large library leaves the Mac short of memory.
+- Pages opened from an extension's menu follow where Settings puts tabs opened from links.
+
+## Under the hood
+
+- Arma's theme commands (Save Look as Theme, Import Theme, Export Theme) run through the core and ask the Mac for their panels, the way Crest's own commands now do.
+- The terminal's command titles, site permission resets and `tab reopen` follow the core's new readings and intents.
+- Arma's content filter was rebuilt and published for the new ad-block engine.
+- The Now Playing card is drawn from the core now, so Arma's earlier artwork-caching change was retired.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.14.172/Arma-0.14.172.dmg" length="346287489" type="application/octet-stream" sparkle:edSignature="7tHOn2x6yeJb9mH3IVxzu2c3yGctF399GogrFPB6dmFf+HPBeKV1hZBagrEPM4ARwXo4tNEKSHU0cYlOnR0BDg=="/>
+        </item>
+        <item>
             <title>0.14.103</title>
             <pubDate>Mon, 28 Dec 2026 18:34:54 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -2028,6 +2073,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Asi6Cjs4IXqdGdZXZRA/Hc1hvkpC2TahNnDwVqCFfcJBIMNqQVnTYIzR0XLViG5jd50s3kZaa0lxGlU17FqEDQ==
-length: 164874
+edSignature: WLWFQ0VGCu7FiXf4gMFK7TXtGtzJXm3QEHSXLSrhVkBkWR5/l7FKq3iEXkg9HNg8CL5jn5cpxZIHgoZbj3+kDQ==
+length: 169679
 -->
