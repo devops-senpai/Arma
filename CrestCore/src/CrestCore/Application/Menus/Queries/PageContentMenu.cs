@@ -21,6 +21,7 @@ public sealed record PageContentMenu(Guid? WindowId, Guid PageId, string? LinkUr
     internal override PageContentMenuAnswer Answer(CrestApp app) {
         if (PageContentMenuSubject.Of(app, WindowId, PageId, LinkUrl, SelectionText) is not { } subject) return new([], [], false);
         var leading = new MenuBuilder()
+            .Add(PageContentMenuAction.NewWindow.Row(subject))
             .Add(PageContentMenuAction.Peek.Row(subject))
             .Add(PageContentMenuAction.SplitView.Row(subject))
             .Add(PageContentMenuAction.CurrentSpace.Row(subject))

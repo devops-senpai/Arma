@@ -9,7 +9,7 @@ namespace CrestCore.Contracts;
 /// engine; and, after the engine's rows, blocking the element. Each is offered
 /// only while it can run, never dimmed. `All` is append-only, since a row
 /// travels as its index.
-public sealed class PageContentMenuAction {
+public sealed partial class PageContentMenuAction {
     #region Static Variables
 
     public static readonly PageContentMenuAction Peek = new(name: "peek", symbol: "rectangle.on.rectangle", isTrailing: false,
@@ -64,7 +64,7 @@ public sealed class PageContentMenuAction {
         icon: subject => subject.Space!.Space.MenuIcon);
 
     public static IReadOnlyList<PageContentMenuAction> All { get; } = [
-        Peek, SplitView, QuickWindow, SearchSelection, BlockElement, CheckSpelling, CurrentSpace
+        Peek, SplitView, QuickWindow, SearchSelection, BlockElement, CheckSpelling, CurrentSpace, NewWindow
     ];
 
     #endregion

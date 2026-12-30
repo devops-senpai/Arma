@@ -1215,7 +1215,7 @@ public sealed class MenuTests {
     }
 
     /// A page's context menu holds Crest's rows as the Mac places them around
-    /// its engine's: for a web link, Peek, Split View and the other Spaces
+    /// its engine's: for a web link, Arma's New Window, Peek, Split View and the other Spaces
     /// under Open Link in, then the selection's search, led by the engine's
     /// new-tab row; each row does what it says in the window that chose it,
     /// and none is offered for an address Crest doesn't open from a page.
@@ -1231,17 +1231,20 @@ public sealed class MenuTests {
             var answer = mac.Device.Query(new PageContentMenu(mac.Window, mac.Page, link, "crest", IsMainFrame: true));
             Assert.True(answer.LeadsWithNewTab);
             Assert.Equal([
+                new PageContentMenuChoice(mac.Page, link, "crest", PageContentMenuAction.NewWindow),
                 new PageContentMenuChoice(mac.Page, link, "crest", PageContentMenuAction.Peek),
                 new PageContentMenuChoice(mac.Page, link, "crest", PageContentMenuAction.SplitView),
                 new PageLinkToSpaceChoice(mac.Page, link, mac.OtherSpace),
                 new PageContentMenuChoice(mac.Page, link, "crest", PageContentMenuAction.SearchSelection)
             ], Leading(answer));
-            Assert.Equal(MenuLabel.OpenLinkIn.Plain(), Assert.IsType<MenuSubmenuRow>(answer.Leading[2]).Title);
+            Assert.Equal(MenuLabel.OpenLinkIn.Plain(), Assert.IsType<MenuSubmenuRow>(answer.Leading[3]).Title);
 
-            var peek = Assert.IsType<PlatformActionRequested>(Assert.Single(mac.Choose(Leading(answer)[0])));
+            var window = Assert.IsType<PlatformActionRequested>(Assert.Single(mac.Choose(Leading(answer)[0])));
+            Assert.Equal(new OpenLinkInOwnWindow(mac.Space, link), window.Action);
+            var peek = Assert.IsType<PlatformActionRequested>(Assert.Single(mac.Choose(Leading(answer)[1])));
             Assert.Equal(mac.Window, peek.WindowId);
             Assert.Equal(new OpenLinkInPeek(mac.Page, link), peek.Action);
-            var quick = Assert.IsType<PlatformActionRequested>(Assert.Single(mac.Choose(Leading(answer)[2])));
+            var quick = Assert.IsType<PlatformActionRequested>(Assert.Single(mac.Choose(Leading(answer)[3])));
             Assert.Equal(new OpenQuickWindow(mac.OtherSpace, link), quick.Action);
 
             var other = mac.Device.Query(new PageContentMenu(mac.Window, mac.Page, "javascript:alert(1)", SelectionText: " ",

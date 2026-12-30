@@ -34,6 +34,10 @@ internal sealed class PageContentMenuSubject {
 
     internal DevicePlatform Platform => App.Device.Platform;
 
+    /// Whether the page browses privately, in a window that keeps what it
+    /// opens to itself.
+    internal bool IsPrivate => App.Device.Attached(Page.WorkspaceId)?.Kind.IsPrivate == true;
+
     /// Whether the page shows in a tab, rather than in a Quick Window or Peek.
     internal bool HasTab => Page.TabId is not null;
 
