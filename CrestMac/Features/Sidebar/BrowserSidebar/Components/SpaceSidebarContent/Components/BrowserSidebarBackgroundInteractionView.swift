@@ -16,7 +16,7 @@ struct BrowserSidebarBackgroundInteractionView: View {
     private var surface: SidebarMenuSurface {
         SidebarMenuSurface(
             selectsItems: true, picksByTapping: capabilities.picksByTapping, opensTabs: capabilities.opensNewTabs,
-            customizesLayout: layoutParts != nil)
+            customizesLayout: layoutParts != nil, opensWindows: false, carriesCards: false)
     }
 
     // MARK: - Actions - Presentation
