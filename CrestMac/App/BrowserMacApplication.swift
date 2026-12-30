@@ -154,7 +154,7 @@ final class BrowserMacApplication {
         BrowserLegacyNowPlayingChoice.move(for: launchEnvironment, into: browser)
         BrowserAppPreferenceStore.shared.reconcileWebKitSpellChecking()
         TabTidying.shared.follow(BrowserAppPreferenceStore.shared)
-        let privateBrowser = BrowserStore.privateBrowsing(core: core)
+        let privateBrowser = BrowserStore.privateBrowsing(core: core, passwordsFrom: browser)
         let passkeyAccess = BrowserPasskeyAccessController(core: core)
         let cloudSync =
             usesIsolatedLaunch
