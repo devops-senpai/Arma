@@ -6,6 +6,45 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.14.215</title>
+            <pubDate>Wed, 30 Dec 2026 17:56:42 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1400215</sparkle:version>
+            <sparkle:shortVersionString>0.14.215</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.14 line, synced to Crest 0.14 development (a29c0f09f): tabs stay unloaded after a restart so Arma uses far less memory, the address is edited in place in the top bar, questions from tabs take turns, typing and shortcuts stop lagging with extensions, and the fixes below, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward.
+
+## New
+
+- Edit addresses directly in the top bar, with suggestions below. Choose Centered or Left in the Layout Builder. Thanks to Alex Bondarevskyi (@Alex-Bond).
+- Arma no longer loads all your tabs again when it opens, so it uses much less memory after a restart. Your tabs stay where they are and load when you select them. To load them all again, turn on Reopen tabs from last time in Settings, General.
+- While an extension's side panel is open, the extension's menu offers Close Side Panel.
+- Pressing the keys for Open Location while the address is open keeps it open and selects all of it, so what you type next lands there. Escape still closes it.
+
+## Fixed
+
+- Typing on a page no longer lags when you use several extensions or have hundreds of saved tabs, and shortcuts such as Command-T no longer lag either.
+- When several tabs ask you something at once, their questions show one after the other. A later one no longer covers the one you are answering.
+- Reloading a page that came from a form, such as an order or a message, asks before it sends the form again. Leaving a page with unsaved text asks first when you go to another site, too.
+- Escape closes a page's message, stays on the page when Arma asks whether to leave it, and keeps Arma open when it asks whether to quit with downloads in progress.
+- While you edit the address in a bar at the top or bottom, or in a Quick Window, the first click on the page reaches it, on macOS 15 too. A middle click there works as well.
+- Open Location opens at the address in the bar right after you change the layout, not in the middle of the window.
+- A saved or pinned tab you drag out into its own window goes back to its folder and place when you close that window or drag the tab back. With iCloud sync on, a dragged-out tab no longer appears in the sidebar a second time.
+- A notification from an extension shows the extension's name instead of its ID.
+- Opening a link in a split from a page's menu says why when it can't.
+- The address and the tab name the page you see when you stay on it instead of going to another one.
+- On iPad, a bar a page keeps at its top no longer scrolls out of sight after you resize the window, and the wide layout stays as you come back to Arma. On iPhone and iPad, a tab's question no longer disappears unanswered when another tab's question closes first, and Reload and Stop leave a form or leave-page question open.
+- Arma tidies its library files sooner after you remove something.
+
+## Under the hood
+
+- Crest's rows in a page's right-click menu come from the shared core now, and Arma's Open Link in New Window row moved there with them: the core offers it on a Mac window that isn't private and asks the window to open the link in a window of its own.
+- The command palette's Space colors, emoji Space icons, password choices and arrow keys follow Crest's new in-place address editing.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.14.215/Arma-0.14.215.dmg" length="346663952" type="application/octet-stream" sparkle:edSignature="DYyHBuN64jGJ5QPAF4gjlSih0UXghIrO3JMCKNk3KmpQKJwdIf7Wf8HFTHhwWWz2i7s3k59bc+yZIYQDdzOdDg=="/>
+        </item>
+        <item>
             <title>0.14.183</title>
             <pubDate>Wed, 30 Dec 2026 01:06:27 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -2216,6 +2255,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: YB467is7r6TDsadmIPEjB0D8ZWKYx98mVeDKJZGoDzWzmhSr6lmCnHVFjFkUkYi+e+4N84xYDGvzWRcjvi0dAA==
-length: 179913
+edSignature: qgsZIWYwa8Q2rkizCGC4JbNRGKBmN4cqtNwbRwNwZm4N3tUEddBh+VdGBlDWX+lvjlpahI+3TVCSQJjDm+VuDA==
+length: 184002
 -->
