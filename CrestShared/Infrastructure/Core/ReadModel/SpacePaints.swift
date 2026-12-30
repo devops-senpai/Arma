@@ -70,7 +70,7 @@ final class SpacePaints {
         let spaces = workspace.spaces.models
         let basis = Basis(
             dimming: core.state.deviceAppearance.darkSpaceDimming,
-            looks: Dictionary(spaces.map { ($0.id, $0.settings.look) }, uniquingKeysWith: { first, _ in first }))
+            looks: Dictionary(spaces.map { ($0.id, $0.settings.darkLook) }, uniquingKeysWith: { first, _ in first }))
         guard basis != self.basis, let answer = ask(core) else { return }
         self.basis = basis
         let old = looks
