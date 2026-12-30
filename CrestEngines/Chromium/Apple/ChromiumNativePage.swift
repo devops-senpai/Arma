@@ -199,6 +199,7 @@
             surface.lay(view, over: surface.bounds)
             view.autoresizingMask = [.width, .height]
             surface.addSubview(view)
+            surface.layoutEngineView()
         }
 
         /// What takes focus back from a page the engine focused: a text
