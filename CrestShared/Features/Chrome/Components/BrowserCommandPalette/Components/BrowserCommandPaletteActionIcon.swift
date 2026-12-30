@@ -31,6 +31,9 @@ struct BrowserCommandPaletteActionIcon: View {
                     profileID: model.space?.profileID,
                     size: size
                 )
+            } else if let emoji = BrowserIconSymbol.emoji(from: row.symbol) {
+                // A Space or folder that wears an emoji.
+                Text(emoji).font(.system(size: BrowserCommandPaletteMetrics.rowSymbolPointSize))
             } else if !isProminent, let icon = model.siteIcon(for: row) {
                 BrowserCommandPaletteSiteIcon(icon: icon, badge: row.symbol, size: size) { symbol }
             } else {
