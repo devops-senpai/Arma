@@ -100,7 +100,7 @@ export class EngineMenuRowShape {
         return this.make(row, menu);
     }
 
-    /** The line between two groups of a page's menu, Crest's and its engine's. */
+    /** The line between two groups of a page's menu, Arma's and its engine's. */
     public static divider(): MenuLine {
         return new InertLine(MenuView.row(MenuSeparatorRowView, { row: MenuSeparatorRow() }), "");
     }

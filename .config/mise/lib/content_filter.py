@@ -26,11 +26,25 @@ def release_tag(key: str) -> str:
 
 
 def asset_name(key: str, family: str) -> str:
-    return f"Crest-Content-Filter-{key[:16]}-{family}.zip"
+    return f"Arma-Content-Filter-{key[:16]}-{family}.zip"
 
 
 def read_lock(repo: Path = REPOSITORY) -> str:
     return json.loads((repo / LOCK).read_text())["key"]
+
+
+# Arma publishes its archives from the build Mac, so no workflow attests them.
+# The lock pins each published archive's digest instead: the commit that names
+# the key names the bytes, and a download is trusted only when it matches.
+def locked_archives(repo: Path = REPOSITORY) -> dict:
+    return json.loads((repo / LOCK).read_text()).get("archives", {})
+
+
+def write_lock(key: str, archives: dict = None, repo: Path = REPOSITORY):
+    lock = {"key": key}
+    if archives:
+        lock["archives"] = {family: archives[family] for family in sorted(archives)}
+    (repo / LOCK).write_text(json.dumps(lock, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def checksum_name(key: str, family: str) -> str:
