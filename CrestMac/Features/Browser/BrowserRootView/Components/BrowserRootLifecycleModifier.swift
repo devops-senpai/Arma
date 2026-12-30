@@ -112,6 +112,9 @@ private struct BrowserRootSessionFollower: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            // Reconciling pages on every revision already gives each resident
+            // page its tab's context and its Space's password preference, so
+            // only content blocking follows the projection.
             .onChange(of: model.browser.sessionRevision, initial: true) {
                 model.browser.followSession()
                 contentBlockingState = currentContentBlockingState
