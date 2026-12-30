@@ -6,6 +6,22 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.14.175</title>
+            <pubDate>Tue, 29 Dec 2026 22:47:47 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:version>1400175</sparkle:version>
+            <sparkle:shortVersionString>0.14.175</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.14 line, synced to Crest 0.14 development (50275b9fd). This release keeps pace with Crest: its four newest changes reach Crest's desktop shell on Windows and Linux, so the Mac app behaves as 0.14.172 did, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward.
+
+## Under the hood
+
+- Synced with Crest through its 0.14.75 release notes. Crest's changes since 0.14.172 fit the sidebar widgets into narrow sides and bars, show Find in Page over a full-screen video, and bring a question in front of the open address field, all on Windows and Linux.
+- Arma's rebranding of Crest's newest strings is folded into its identity change, so the fork sits on Crest's main with one commit per change again.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.14.175/Arma-0.14.175.dmg" length="346287662" type="application/octet-stream" sparkle:edSignature="20p92zw0WwoCLgQLAINQbO4MEk/sey22VQzXun8sNCPNf+qe8Et8Hhjfi5OrXlnipSsZxHNUMNqPOGr1ZHcvAA=="/>
+        </item>
+        <item>
             <title>0.14.172</title>
             <pubDate>Tue, 29 Dec 2026 20:44:51 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -2073,6 +2089,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: WLWFQ0VGCu7FiXf4gMFK7TXtGtzJXm3QEHSXLSrhVkBkWR5/l7FKq3iEXkg9HNg8CL5jn5cpxZIHgoZbj3+kDQ==
-length: 169679
+edSignature: +X89MWWPX8nIIRuxk5IovRRZXqUah5kgszVxUy61/B4kBTV87pirEWAH8qauEkJPhHp9MgMRtv576C3XaME2DA==
+length: 171188
 -->
