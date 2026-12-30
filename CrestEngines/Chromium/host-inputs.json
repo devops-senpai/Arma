@@ -17,7 +17,7 @@
   },
   "chrome/browser/BUILD.gn": {
     "before": "ef7cfc050ff9b9a2a1e2442d52fac067f5f5e724e8410dd5c82970cd4f510c94",
-    "after": "368034c318290dbe0ed7e989947b8a4f934902920affe8b954ae4bf3708dce37"
+    "after": "53a90bd2442f4e25fe58cc71db00a59b8ef38d8f914957b855788936c8951c52"
   },
   "chrome/browser/ui/tabs/tab_features.cc": {
     "before": "aebe55fee50fe794c7494cbcfb110b92d163d3ad66cadf472e538ec488e9f3f1",
@@ -205,7 +205,7 @@
   },
   "chrome/app/chrome_main_delegate.cc": {
     "before": "4945db3fa7510bd60f8f1239735fb793a3f07735114600ef0993ae4092595047",
-    "after": "dd4656b830543156fef25a2670da8ea69e8857d0ef242a767ca870f5d9dc110f"
+    "after": "18d2728c37e622cf1a6ed88b8768b6c4d852ebe1fcd852557b9f9ab3d98744ac"
   },
   "chrome/browser/webauthn/chrome_authenticator_request_delegate.cc": {
     "before": "cbc9dffd10c4e3077a477ad2786cff2f97ae2b3246f8728a3e7e8b215ffa5c42",
@@ -662,5 +662,37 @@
   "components/web_modal/modal_dialog_host.h": {
     "before": "e7b474ebd8e660ba129502c45a403c5c4ed6cba7d645fa348f5632a88b77fbd2",
     "after": "941fbff2752a165047e9b4a955195443b160b81cb40e1bd7c710d041d97a43db"
+  },
+  "chrome/browser/devtools/chrome_devtools_manager_delegate.cc": {
+    "before": "23dfdb489196ff09f47deaa9d28833fc8e799f50dc6bb7615379b4bfe1a42cd3",
+    "after": "3eb797c7532eb375b50dc19576d42bfb4bc61da99c6553c209848714421f6e66"
+  },
+  "chrome/browser/devtools/chrome_devtools_manager_delegate.h": {
+    "before": "72f8d6e42a055c1fbe1f6d3e3e6154fb812846114ee71d8a2fb3667a43cb6c85",
+    "after": "065f79e284ed84ca3aa0f535d33593b663ed567c57b8a7f4c3b78582a3469d4f"
+  },
+  "chrome/browser/devtools/devtools_browser_context_manager.cc": {
+    "before": "27bfcfcb35063b03bb0e45f18784d942615e8ceadffc01a6acdcf5252286be10",
+    "after": "dd943e26400c5639d95a9aeed29ec63f0cbac51cfcebf2392f3e0020e20cded5"
+  },
+  "chrome/browser/devtools/protocol/target_handler.cc": {
+    "before": "2f6036edac2b316bdb5f8781a0aca6770e78aa02e913b66d835f1387e73ec535",
+    "after": "a9b167c0e2339f724e3d2c0b0479de7921ca7283e1a7211784663ea61e6afdb6"
+  },
+  "content/browser/devtools/devtools_http_handler.cc": {
+    "before": "e5dd27c2b8f94a9f79d8a83472174a05a233bbc72836a3f9953d44aec214636e",
+    "after": "7b86b6812b8b4ed9495cc4acbd7836f692987d7b3f0f6683dd54914b404063aa"
+  },
+  "content/browser/devtools/protocol/target_handler.cc": {
+    "before": "9d1d2896a073f7227a7e04abe5147824ec349f0a77bc333b594179c74ca2c9f0",
+    "after": "55a12ee25a6f7f45b717195c49cec51c1438731909c0cc023b9418ba39926189"
+  },
+  "content/public/browser/devtools_manager_delegate.cc": {
+    "before": "054de2d8548ad97b32ddcd92b0c7e58bbd5abb3e3453d6816f87f94e1050f48f",
+    "after": "56e92ebe67566d35b02df9d8d03b7e0881d951b1c9d3af9f64c31dec3f0ae7ea"
+  },
+  "content/public/browser/devtools_manager_delegate.h": {
+    "before": "d70f885dfe6eccd0209fbdbd9971a67068ba8565d5c8c6deb72ee6d51e5a9ed6",
+    "after": "4c1182e3d652104ac33a1b3bba8ac788479891ad144a0aaa4aa5303cf0dd34b5"
   }
 }
