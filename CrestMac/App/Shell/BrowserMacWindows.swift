@@ -172,9 +172,13 @@ final class BrowserMacWindows {
 
     // MARK: - Actions - Updates
 
-    /// Checks for updates, as the application's menu asks.
+    /// Checks for an update the person asked for. Its answer, whether an
+    /// update, none or an error, shows in the sidebar's update card, so a
+    /// hidden sidebar rolls out over the page in the window they use until
+    /// they click elsewhere.
     func checkForUpdates() {
         application.softwareUpdates.checkForUpdates()
+        contextBringingBrowserWindowForward()?.chrome.floatSidebarUntilClickElsewhere()
     }
 
     // MARK: - Actions - Lookup
