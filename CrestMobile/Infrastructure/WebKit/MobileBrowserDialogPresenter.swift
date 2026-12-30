@@ -74,7 +74,7 @@ struct MobileBrowserDialogPresenter {
                 UIAlertAction(title: String(localized: "Open Settings"), style: .default) { _ in
                     continuation.resume(returning: true)
                 })
-            present(alert) {
+            present(alert, in: window) {
                 continuation.resume(returning: false)
             }
         }
@@ -136,7 +136,7 @@ struct MobileBrowserDialogPresenter {
             preferredStyle: .alert
         )
         alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
-        present(alert, fallback: {})
+        present(alert, in: window, fallback: {})
     }
 
     private func present(
@@ -154,9 +154,10 @@ struct MobileBrowserDialogPresenter {
     /// `fallback` when there is none to present it over.
     func present(
         _ viewController: UIViewController,
+        in window: UIWindow? = nil,
         fallback: @escaping @MainActor @Sendable () -> Void
     ) {
-        present(viewController, from: nil, fallback: fallback)
+        present(viewController, in: window, from: nil, fallback: fallback)
     }
 
     /// Presents `viewController` over the top view controller, or calls
@@ -165,6 +166,7 @@ struct MobileBrowserDialogPresenter {
     /// bottom of the window without one.
     func present(
         _ viewController: UIViewController,
+        in window: UIWindow?,
         from source: CGRect?,
         fallback: @escaping @MainActor @Sendable () -> Void
     ) {
