@@ -155,16 +155,25 @@ internal sealed class CarryAim {
         return new CarryOnTab(card.Key, parts, onCard.Nearest(at), Floating: null, onCard);
     }
 
-    /// The slot among the cards the page shows for `spaceId` the pointer has
-    /// passed, in the order the page reads them. A carry over the first half of
-    /// a card lands before it and one over the second half after it: half across
-    /// where the cards stand side by side, and half down where they stand one
-    /// under another.
+    /// The slot among the cards the page shows for `spaceId` the pointer aims
+    /// at, and how the cards tile once it lands there; or, for a card of the
+    /// split lifted alone and held over the middle of another, the two
+    /// trading places.
     internal CarryTarget? SplitInsertTarget(Guid spaceId) {
-        LayoutFrame[] cards = [.. scene.Cards.Where(card => card.SpaceId == spaceId && !card.Frame.IsEmpty).Select(card => card.Frame)];
-        if (cards.Length == 0) return null;
-        var axis = Stacks(cards) ? CarryAxis.Down : CarryAxis.Across;
-        return new CarryIntoSplit(spaceId, cards.OrderBy(axis.Start).TakeWhile(frame => axis.Along(pointer) > axis.Middle(frame)).Count());
+        List<CarryCard> cards = [.. scene.Cards.Where(card => card.SpaceId == spaceId && !card.Frame.IsEmpty)];
+        if (cards.Count == 0) return null;
+        if (Lift.Picks is null && Lift.Item is CarriedTab tab && CarrySplitLanding.Swapping(tab.TabId, pointer, cards) is { } other)
+            return new CarryIntoSplit(spaceId, 0, Swap: new CarryCardSwap(tab.TabId, other));
+        LayoutFrame[] frames = [.. cards.Select(card => card.Frame)];
+        // Cards one under another stand so for want of room, as a page too
+        // narrow for them side by side stands them, so a carry lands between
+        // them by how far down it is, wherever it is across, and never beside
+        // the stack, which the page could not show.
+        if (Stacks(frames))
+            return new CarryIntoSplit(spaceId, frames.OrderBy(CarryAxis.Down.Start)
+                .TakeWhile(frame => CarryAxis.Down.Along(pointer) > CarryAxis.Down.Middle(frame)).Count());
+        if (CarrySplitLanding.Joining(pointer, frames) is not { } landed) return null;
+        return new CarryIntoSplit(spaceId, landed.MemberIndex, landed.Shape.IsColumns ? null : landed.Shape);
     }
 
     /// Whether `cards` stand one under another, as a page too narrow for them
