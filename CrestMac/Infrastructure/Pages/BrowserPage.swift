@@ -393,6 +393,7 @@ final class BrowserPage: NSObject {
         profileID: UUID,
         spaceName: String,
         allowsCredentialAccess: Bool = true,
+        allowsCredentialSaving: Bool = true,
         isCredentialAccessEnabled: Bool = true,
         defaultPageZoom: CGFloat = BrowserDefaultPageZoomStore.defaultLevel,
         loadHTTPAuthenticationCredential:
@@ -440,7 +441,7 @@ final class BrowserPage: NSObject {
         self.splitLinkHost = splitLinkHost
         self.linkDestinationHost = linkDestinationHost
         let httpAuthenticationSession = BrowserHTTPAuthenticationSession(
-            allowsCredentialSaving: allowsCredentialAccess
+            allowsCredentialSaving: allowsCredentialAccess && allowsCredentialSaving
                 && isCredentialAccessEnabled,
             loadCredential: loadHTTPAuthenticationCredential,
             saveCredential: saveHTTPAuthenticationCredential
@@ -451,7 +452,9 @@ final class BrowserPage: NSObject {
             core: downloadCenter.core,
             supportsAccess: allowsCredentialAccess,
             isEnabled: isCredentialAccessEnabled,
-            httpAuthentication: httpAuthenticationSession
+            httpAuthentication: httpAuthenticationSession,
+            allowsSaving: allowsCredentialSaving,
+            followsSpacePreference: allowsCredentialSaving
         )
         navigationDecider = BrowserNavigationDecider()
         self.opensExternalURL = opensExternalURL
