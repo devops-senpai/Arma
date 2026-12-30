@@ -380,7 +380,7 @@ struct BrowserPlatformCommandPaletteField: NSViewRepresentable {
             case #selector(NSResponder.moveDown(_:)), #selector(NSResponder.moveUp(_:)):
                 return navigateResults {
                     let down = selector == #selector(NSResponder.moveDown(_:))
-                    if down == presentation.listsUpward { model.moveSelection(by: -1) } else { model.pressDown() }
+                    if down == presentation.listsUpward { model.pressUp() } else { model.pressDown() }
                 }
             case #selector(NSResponder.moveToEndOfParagraph(_:)), #selector(NSResponder.moveToBeginningOfParagraph(_:)):
                 let forward = selector == #selector(NSResponder.moveToEndOfParagraph(_:))
