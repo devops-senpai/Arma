@@ -128,6 +128,8 @@ extension BrowserPasswords {
         for url: URL,
         in spaceID: UUID,
         displayName: String? = nil,
+        includesSubdomains: Bool = false,
+        notes: String = "",
         replacing existing: CredentialDescriptor? = nil,
         isSynchronizable: Bool? = nil,
         now: Date = Date()
@@ -146,9 +148,10 @@ extension BrowserPasswords {
 
         // A group keeps new passwords in its primary, and each one where it is.
         let vaultID = try credentialVaultID(of: spaceID, keeping: existing)
-        let descriptor: CredentialDescriptor
+        var descriptor: CredentialDescriptor
         if var existing {
-            guard existing.origins.contains(origin) else {
+            // A login saved on the site above, reaching this page, is updated where it is.
+            guard existing.origins.contains(origin) || existing.includesSubdomains && reaches(existing, origin) else {
                 throw CredentialVaultError.invalidOrigin
             }
             existing.username = username
@@ -166,10 +169,20 @@ extension BrowserPasswords {
                 isSynchronizable: resolvedSynchronization
             )
         }
+        // Asked before anything is written, so a site whose subdomains aren't
+        // its own, such as github.io, refuses the login rather than saving it
+        // without them.
+        if includesSubdomains {
+            descriptor.includesSubdomains = try subdomainReach(true, for: descriptor)
+        }
         try await credentialVault.save(
             BrowserCredential(descriptor: descriptor, password: password),
             in: vaultID
         )
+        if !notes.isEmpty {
+            try await credentialVault.saveExtras(
+                BrowserCredentialExtras(notes: notes, codeLink: nil), for: descriptor, in: vaultID)
+        }
         return descriptor
     }
 
@@ -290,6 +303,7 @@ extension BrowserPasswords {
             sites.append(site)
         }
         descriptor.sites = Array(sites.prefix(CredentialDescriptor.maximumSites))
+        descriptor.includesSubdomains = try subdomainReach(edit.includesSubdomains, for: descriptor)
         let password = edit.password ?? saved.password
         descriptor.changed(at: now, changesPassword: password != saved.password)
         try await credentialVault.save(BrowserCredential(descriptor: descriptor, password: password), in: vaultID)
@@ -406,5 +420,28 @@ extension BrowserPasswords {
         case .stale: throw CredentialVaultError.staleSaveCandidate
         case nil: throw CredentialVaultError.saveDecisionUnavailable
         }
+    }
+}
+
+// MARK: - Subdomains
+
+extension BrowserPasswords {
+    /// Whether the login `descriptor`, reaching the hosts under its sites,
+    /// fills a page at `page`, as the core answers.
+    func reaches(_ descriptor: CredentialDescriptor, _ page: CredentialOrigin) -> Bool {
+        let origins = descriptor.origins
+        return (try? core.fills(page, from: origins, reaching: Array(origins.indices)))?.contains(true) ?? false
+    }
+
+    /// `includes`, once the core agrees every site of `descriptor` may reach
+    /// the hosts under it. Throws the core's refusal, `SubdomainsOfPublicSuffix`
+    /// for a site such as `github.io` whose subdomains belong to different
+    /// people.
+    func subdomainReach(_ includes: Bool, for descriptor: CredentialDescriptor) throws -> Bool {
+        guard includes else { return false }
+        for origin in descriptor.origins {
+            guard try core.query(CredentialSubdomainReach(origin: origin)).isAllowed else { return false }
+        }
+        return true
     }
 }

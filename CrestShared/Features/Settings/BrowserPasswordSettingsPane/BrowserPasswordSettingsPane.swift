@@ -244,6 +244,8 @@ struct BrowserPasswordSettingsPane<Header: View>: View {
                             credentialPreferences(in: space)
                         }
 
+                        BrowserSavePromptSecondsRow(browser: browser, space: space)
+
                         if layout.showsManageAction {
                             Button("Manage Saved Passwords…") {
                                 manage?()

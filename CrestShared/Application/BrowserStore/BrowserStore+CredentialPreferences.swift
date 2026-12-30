@@ -33,6 +33,22 @@ extension BrowserStore {
                 workspaceID: profileSettingsBrowser.family.workspaceID, spaceID: spaceID, preferences: preferences))
     }
 
+    /// The vaults whose passwords a private window suggests: those of every
+    /// Space that keeps passwords and chose to be suggested in private
+    /// windows, with the rest of its group.
+    func spacesSuggestingPasswordsInPrivateWindows() -> [UUID] {
+        guard !isPrivateBrowsing else { return [] }
+        var vaults: [UUID] = []
+        for space in spaceModels {
+            let preferences = space.settings.credentialPreferences
+            guard preferences.isEnabled, preferences.suggestsInPrivateWindows else { continue }
+            for vault in passwords.credentialSpaceIDs(of: space.id) where !vaults.contains(vault) {
+                vaults.append(vault)
+            }
+        }
+        return vaults
+    }
+
     func setCrestPasswordSynchronization(
         _ isSynchronizable: Bool,
         in spaceID: UUID
@@ -56,10 +72,9 @@ extension BrowserStore {
         guard let current = spaceModel(matching: assignment)?.settings.credentialPreferences else {
             throw CredentialVaultError.missingSpace
         }
-        let preferences = CredentialPreferences(
-            isEnabled: current.isEnabled, syncsCrestPasswordsWithICloud: isSynchronizable,
-            alsoOffersSaveToSystemPasswords: current.alsoOffersSaveToSystemPasswords,
-            neverSavedSites: current.neverSavedSites)
+        // A copy, so a choice the switch knows nothing of is never reset by it.
+        var preferences = current
+        preferences.syncsCrestPasswordsWithICloud = isSynchronizable
         // The native credential operation completed for this profile. Persist
         // its corresponding policy through the same session authority.
         let sent = SetCredentialPreferences(workspaceID: family.workspaceID, spaceID: spaceID, preferences: preferences)
