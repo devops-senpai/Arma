@@ -29,9 +29,10 @@ enum CrestBrandTheme {
     /// such as `CrestButtonStyle`'s `.tertiary` and `.destructive` roles or a
     /// selected palette row's action.
     static let accentText = dynamic(.accentText)
-    /// The page the content sits on: cream in the light, and in the dark the
-    /// warm near-black under charcoal panels, never Crest's blues.
-    static let canvas = dynamic(.canvas)
+    /// The page the content sits on: the window's own background, as every
+    /// page drew before Crest's chrome went on paper, so Arma's Settings,
+    /// setup and guide match the Mac around them.
+    static let canvas = CrestColor.windowBackground
     /// A raised card or panel on the canvas: paper, or charcoal in the dark.
     static let surface = dynamic(.surface)
     /// A flyout floating over a page or the window: paper in the light,

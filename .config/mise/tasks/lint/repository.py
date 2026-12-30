@@ -35,10 +35,10 @@ class CheckFailed(Exception):
 
 class ProjectIdentity:
     REQUIRED_SETTINGS = (
-        ("Crest", "CREST_MAC_BUNDLE_IDENTIFIER", "com.pauldavis.crest"),
+        ("Crest", "CREST_MAC_BUNDLE_IDENTIFIER", "com.senpaimedia.arma"),
         ("Crest", "PRODUCT_BUNDLE_IDENTIFIER", "$(CREST_MAC_BUNDLE_IDENTIFIER)"),
         ("Crest", "PRODUCT_MODULE_NAME", "Crest"),
-        ("CrestMobile", "CREST_MOBILE_BUNDLE_IDENTIFIER", "com.pauldavis.crest"),
+        ("CrestMobile", "CREST_MOBILE_BUNDLE_IDENTIFIER", "com.senpaimedia.arma"),
         ("CrestMobile", "PRODUCT_BUNDLE_IDENTIFIER", "$(CREST_MOBILE_BUNDLE_IDENTIFIER)"),
         ("CrestMobile", "PRODUCT_MODULE_NAME", "CrestMobile"),
     )

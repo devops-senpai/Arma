@@ -10,7 +10,7 @@ struct BrowserSoftwareUpdateMetadata: Equatable, Sendable {
     init(appcastItem: SUAppcastItem) {
         title =
             appcastItem.title
-            ?? "Crest \(appcastItem.displayVersionString)"
+            ?? "Arma \(appcastItem.displayVersionString)"
         version = appcastItem.displayVersionString
         build = appcastItem.versionString
         informationURL = appcastItem.infoURL
@@ -144,7 +144,7 @@ final class BrowserSoftwareUpdateUserDriver: NSObject, SPUUserDriver,
         }
         model.presentUpdate(
             title: appcastItem.title
-                ?? "Crest \(appcastItem.displayVersionString)",
+                ?? "Arma \(appcastItem.displayVersionString)",
             version: appcastItem.displayVersionString,
             build: appcastItem.versionString,
             informationURL: appcastItem.infoURL,

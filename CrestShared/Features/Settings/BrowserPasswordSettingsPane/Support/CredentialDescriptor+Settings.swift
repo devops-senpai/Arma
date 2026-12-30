@@ -15,7 +15,7 @@ extension CredentialDescriptor {
         }
         return String(
             localized:
-                "Delete \(username)’s password for \(site) from \(spaceName)? This also removes synchronized copies from Crest’s iCloud Keychain item. This cannot be undone."
+                "Delete \(username)’s password for \(site) from \(spaceName)? This also removes synchronized copies from Arma’s iCloud Keychain item. This cannot be undone."
         )
     }
 }

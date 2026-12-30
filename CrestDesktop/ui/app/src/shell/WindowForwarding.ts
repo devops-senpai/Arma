@@ -100,7 +100,7 @@ export class WindowForwarding extends ChangeResponder {
 
     // #region Actions - Front
 
-    /** Reports this window's front to Crest's other windows, and hears theirs. */
+    /** Reports this window's front to Arma's other windows, and hears theirs. */
     private followFront(): () => void {
         this.channel.onmessage = ({ data }: MessageEvent<FrontReport>) => {
             if (data.active || this.otherInFront === data.windowId)

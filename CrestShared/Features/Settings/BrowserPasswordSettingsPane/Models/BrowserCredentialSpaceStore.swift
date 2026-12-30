@@ -53,7 +53,7 @@ final class BrowserCredentialSpaceStore {
     private(set) var deletingCredentialIDs: Set<UUID> = []
     var errorMessage: String?
     var exportDocument: BrowserCredentialCSVDocument?
-    var exportFilename = "Crest Passwords.csv"
+    var exportFilename = "Arma Passwords.csv"
     var importReview: BrowserCredentialImportReview?
 
     @ObservationIgnored private let browser: BrowserStore

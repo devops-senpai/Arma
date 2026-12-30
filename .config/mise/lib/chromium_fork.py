@@ -26,7 +26,7 @@ import chromium_engine
 from chromium_engine import ENGINE, REPO
 from chromium_host import building, fetch, sha256  # noqa: F401
 
-REPOSITORY = "crest-browser/Crest"
+REPOSITORY = "devops-senpai/Arma"
 RUNNER_WORK = "runner-work"
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+")
 # ADR 0004: workspace sources are named so pruning can recognise them
@@ -38,9 +38,9 @@ MACH_O_MAGIC = (bytes.fromhex("cafebabe"), bytes.fromhex("cffaedfe"), bytes.from
 # ADR 0004: must match kLaunchSentinel in crest_exe_main_mac.cc
 LAUNCH_SENTINEL = b"crest-browser-launch"
 # ADR 0004: must match the resource names Crest's entry point reads
-PRODUCT_HOST = "Crest-Native-Host"
+PRODUCT_HOST = "Arma-Native-Host"
 EXPERIMENT_HOST = "Crest-Isolated-Experiment"
-HOST_MARKERS = ("Crest-App-Owned-Host", PRODUCT_HOST, EXPERIMENT_HOST)
+HOST_MARKERS = ("Arma-App-Owned-Host", PRODUCT_HOST, EXPERIMENT_HOST)
 # ADR 0004: entry point's exit when an experiment names no profile folder
 EXPERIMENT_REFUSED = 64
 PRODUCT_PROFILES = "Library/Application Support/Crest/Chromium"
@@ -586,7 +586,7 @@ def published_engine(key, directory, repository):
         raise ValueError(f"{tag}, the engine to check profile upgrades from, is not published")
     # ADR 0002: engines published before universal builds name their arch
     names = {item["name"] for item in release.get("assets", []) if item.get("state") == "uploaded"}
-    archives = sorted(name for name in names if name.startswith(f"Crest-Chromium-Engine-{key[:16]}-")
+    archives = sorted(name for name in names if name.startswith(f"Arma-Chromium-Engine-{key[:16]}-")
                       and name.endswith(".zip") and f"{name}.sha256" in names)
     if not archives:
         raise ValueError(f"{tag} has no zipped engine with a checksum")

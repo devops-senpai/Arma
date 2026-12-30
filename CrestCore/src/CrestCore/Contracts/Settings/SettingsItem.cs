@@ -171,7 +171,7 @@ public sealed class SettingsItem {
         title: "Open What's New after an update", accessibilityIdentifier: "open-whats-new-after-update");
 
     /// The link to Crest's Reddit community.
-    public static readonly SettingsItem ShareFeedback = new(name: "shareFeedback", title: "Share Feedback on r/CrestBrowser",
+    public static readonly SettingsItem ShareFeedback = new(name: "shareFeedback", title: "Share Feedback on GitHub",
         accessibilityIdentifier: "about-feedback-link");
 
     /// The link to Crest's issue tracker.
