@@ -129,16 +129,16 @@ $ arma tab engine 6c11 chromium              # the first few characters are enou
 Each Space's Passwords settings choose how often showing or copying a saved
 password asks you to authenticate, how long the Save password? prompt stays,
 whether private windows suggest passwords and the command line may read them,
-its saved passwords, each with an email, notes, a category and whether it
-covers the site's subdomains, and the websites it never offers to save on.
+its saved passwords, each with a title, its websites, notes and whether it
+covers their subdomains, and the websites it never offers to save on.
 
 ![Settings › Passwords: Use Arma Passwords, Sync with iCloud Keychain, Ask to authenticate, Close save prompt after, private windows, command-line access, the saved passwords with their subdomains, and Never Save Passwords On with Include subdomains](Brand/Readme/settings-passwords.jpg)
 
-Add Password keeps a website's email, username and password together with a
-category and up to 2 KB of notes, and Generate, here or on a sign-up page,
-makes a password to the length and kinds of character you choose.
+Add Password keeps a website's username and password together with a title,
+Include Subdomains and notes, and Use Strong Password, here or on a sign-up
+page, makes a password to the length and kinds of character you choose.
 
-![New Password: website, Include subdomains, category, email, username, password with Generate, and notes up to 2,048 bytes](Brand/Readme/passwords-add-generate.jpg)
+![New Password: website, title, Include Subdomains, username, password with Use Strong Password and Password Options, and notes](Brand/Readme/passwords-add-generate.jpg)
 
 Type `@passwords` in the command palette, pick a login, and copy its username,
 password or website, fill it into the page, or open the site.
@@ -280,7 +280,7 @@ Everything below is in Arma and not upstream.
 - **Start Page comes back.** Closing a Space's last open page shows the Start Page instead of an empty window; closing the Start Page itself still puts it away.
 - **Undimmed unloaded tabs.** New installs draw unloaded tabs at full strength; turn dimming on in Settings › Appearance.
 - **Password prompt you control.** The password bubble under a login field appears only when the Space has a password for the site. The Save password? prompt sits at the top right, where you can correct the username and password, keep Include subdomains, Save, or choose Never for This Site; it closes on its own after a time you set (10 seconds unless you change it), waits while your pointer rests on it and starts over when it leaves, and stops counting down once you start typing. A sign-in that asks for the username on one page and the password on the next saves both, even across the site's subdomains. Ask to authenticate chooses whether showing or copying a saved password asks each time, every 15 minutes, or not at all (the default); changing it asks you to authenticate first, and exporting always asks.
-- **Saved passwords you can add and edit.** Each Space's Passwords tab adds a password for any website and edits a saved one: its email, username, password, a category (or a new one) and up to 2 KB of notes such as recovery codes, kept in the Keychain and synced with iCloud Keychain like the password. Include subdomains lets a password fill every address under its site, never those of a public suffix such as github.io. Search finds passwords by category or email, `@passwords` finds logins by category, and Manage Passwords in a page's site controls opens the site's saved passwords, or a new one for it. Never Save Passwords On lists the websites the prompt never appears on, each with Include subdomains, at the bottom of the tab.
+- **Saved passwords you can add and edit.** Each Space's Passwords tab adds a password for any website and edits a saved one: its title, username, password, websites, Include Subdomains and notes such as recovery codes, kept in the Keychain and synced with iCloud Keychain like the password. Include Subdomains lets a password fill every address under its site, never those of a public suffix such as github.io or an IP address. Manage Passwords in a page's site controls opens the site's saved passwords, or a new one for it. Never Save Passwords On lists the websites the prompt never appears on, each with Include subdomains, at the bottom of the tab.
 - **Password generator and private windows.** Generate, when you add or edit a password or sign up on a page, makes one to the length (16 unless you change it) and kinds of character you choose, and each Space chooses whether private windows suggest its passwords; they never save one.
 - **Palette tool scopes.** Type `@extensions` to open Chromium's extensions (and Servo's, in a build that includes Servo), `@engine` to move the page, or always open its site, in another engine, `@developer` for the page's developer tools, and `@cli` to install the `arma` command in `~/.local/bin` or `~/bin`, or copy the line to run yourself, `@update` to check for a new version, and `@passwords` to find a saved login of the Space on screen and copy its username, password or website, fill it into the page or open the site.
 - **Automation for testing frameworks.** Settings › Automation (or `arma automation`) lets Playwright, Puppeteer, Selenium, WebdriverIO, Katalon and TestCafe drive Arma's Chromium tabs over a local DevTools port, limited to one profile or an empty Ephemeral one, and to the tabs they open or existing tabs too, with copyable setup for each tool.
