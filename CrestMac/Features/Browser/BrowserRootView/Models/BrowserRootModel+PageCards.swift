@@ -33,7 +33,7 @@ extension BrowserRootModel {
     /// wide: a tab's each, the room a drag opens, and an extension's panel.
     func pageCards(in width: CGFloat) -> [BrowserPageCard] {
         guard let space = browser.shownSpace,
-            case .columns(_, let members, let placeholderIndex) = pageSurface(of: space, isSelected: true)
+            case .columns(_, let members, let placeholderIndex, _) = pageSurface(of: space, isSelected: true)
         else { return [BrowserPageCard(width: max(0, width), accent: nil)] }
         let shares = splitWidthTransaction.shares(
             drawing: members.map(\.id), cards: browser.windowModel?.cards(in: space.id))
