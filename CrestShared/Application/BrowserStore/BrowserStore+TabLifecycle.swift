@@ -129,10 +129,27 @@ extension BrowserStore {
     /// the tab closes once it answered, after this returns.
     @discardableResult
     func closeTab(_ id: UUID, in spaceID: UUID) -> Bool {
-        family.perform(
-            CloseTab(
-                workspaceID: family.workspaceID, windowID: windowID, spaceID: spaceID, tabID: id, returnTabID: nil),
-            from: self) != nil
+        // Closing the Start Page itself does not go back to it.
+        let showsPage = spaceModel(spaceID)?.shownTab(id)?.surface != .startPage
+        guard
+            family.perform(
+                CloseTab(
+                    workspaceID: family.workspaceID, windowID: windowID, spaceID: spaceID, tabID: id, returnTabID: nil),
+                from: self) != nil
+        else { return false }
+        if showsPage { returnToStartPage(in: spaceID) }
+        return true
+    }
+
+    /// Shows the Start Page in Space `spaceID` when this window shows it and
+    /// a page closed there left it no open tab, or nothing to show, so closing
+    /// the last page goes back to the Start Page. Closing the Start Page
+    /// itself does not.
+    func returnToStartPage(in spaceID: UUID) {
+        guard shownSpace?.id == spaceID, let space = spaceModel(spaceID),
+            space.currentTabs.isEmpty || selectedTabID(in: spaceID) == nil
+        else { return }
+        presentStartPageForSpaceEntry()
     }
 
     /// Puts the pages of several saved or pinned tabs of one Space away
