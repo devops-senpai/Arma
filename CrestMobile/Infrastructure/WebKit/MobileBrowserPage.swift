@@ -272,7 +272,7 @@ final class MobileBrowserPage: NSObject {
         zoomSession = BrowserPageZoomSession(
             page: corePage, profileID: space.profileID, defaultZoom: defaultPageZoom, url: tab.url)
         let httpAuthenticationSession = BrowserHTTPAuthenticationSession(
-            allowsCredentialSaving: allowsCredentialAccess
+            allowsCredentialSaving: allowsCredentialAccess && allowsCredentialSaving
                 && isCredentialAccessEnabled,
             loadCredential: loadHTTPAuthenticationCredential,
             saveCredential: saveHTTPAuthenticationCredential
@@ -681,7 +681,7 @@ final class MobileBrowserPage: NSObject {
         guard canAddToHomeScreen else { return }
         dialogPresenter.present(
             MobileBrowserHomeScreenActivityController(webView: webView, title: live.title, favicon: faviconData),
-            from: source, fallback: {})
+            in: webView.window, from: source, fallback: {})
     }
 
     func pdfData() async throws -> Data {
@@ -699,12 +699,14 @@ final class MobileBrowserPage: NSObject {
                 try await dialogPresenter.exportDocument(
                     data,
                     filename: suggestedFilename,
-                    to: destination
+                    to: destination,
+                    in: webView.window
                 )
             } catch {
                 dialogPresenter.presentError(
                     title: "The page couldn’t be exported.",
-                    message: error.localizedDescription
+                    message: error.localizedDescription,
+                    in: webView.window
                 )
             }
         }
@@ -727,12 +729,14 @@ final class MobileBrowserPage: NSObject {
                 try await dialogPresenter.exportDocument(
                     data,
                     filename: suggestedFilename,
-                    to: destination
+                    to: destination,
+                    in: webView.window
                 )
             } catch {
                 dialogPresenter.presentError(
                     title: "The page couldn’t be saved as a web archive.",
-                    message: error.localizedDescription
+                    message: error.localizedDescription,
+                    in: webView.window
                 )
             }
         }
