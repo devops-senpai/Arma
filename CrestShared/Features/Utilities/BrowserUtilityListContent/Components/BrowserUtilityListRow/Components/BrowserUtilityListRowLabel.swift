@@ -54,7 +54,7 @@ struct BrowserUtilityListRowLabel<Icon: View, Trailing: View>: View {
 #if DEBUG
     #Preview("History and failed download") {
         VStack(spacing: 16) {
-            BrowserUtilityListRowLabel(title: "Crest Project Notes", subtitle: Text("crestbrowser.com")) {
+            BrowserUtilityListRowLabel(title: "Arma Project Notes", subtitle: Text("crestbrowser.com")) {
                 Image(systemName: "doc.text.fill")
             } trailing: {
                 Image(systemName: "arrow.up.right")

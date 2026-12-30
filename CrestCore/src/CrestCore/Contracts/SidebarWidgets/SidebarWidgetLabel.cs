@@ -21,7 +21,7 @@ public sealed class SidebarWidgetLabel {
     public static readonly SidebarWidgetLabel UpdateAvailable = new(name: "updateAvailable", text: "Update Available");
 
     /// The offered update, while the feed gives it no title.
-    public static readonly SidebarWidgetLabel CrestUpdate = new(name: "crestUpdate", text: "Crest Update");
+    public static readonly SidebarWidgetLabel CrestUpdate = new(name: "crestUpdate", text: "Arma Update");
     public static readonly SidebarWidgetLabel Version = new(name: "version", text: "Version %@");
     public static readonly SidebarWidgetLabel Build = new(name: "build", text: "Build %@");
     public static readonly SidebarWidgetLabel VersionAndBuild = new(name: "versionAndBuild", text: "Version %@ · Build %@");
