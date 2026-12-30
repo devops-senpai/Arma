@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "subdomains-of-an-address-refused",
+      "category": "fixed",
+      "message": "Turning on Include Subdomains for a password saved on an IP address now says why it can't, instead of switching itself off on save.",
+      "platforms": ["mac", "ios"]
+    }
+  ]
+}
