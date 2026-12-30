@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "theme-show-carries-a-big-picture",
+      "category": "fixed",
+      "message": "arma theme show now answers for a theme whose picture is large, where it used to say Arma closed the connection.",
+      "platforms": ["mac"]
+    }
+  ]
+}
