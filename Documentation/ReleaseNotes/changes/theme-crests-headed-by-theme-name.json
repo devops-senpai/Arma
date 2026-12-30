@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {
+      "id": "theme-crests-headed-by-theme-name",
+      "category": "improved",
+      "message": "On a Space's Appearance page, the crests a theme keeps are headed by the theme's name, and setup's theme tiles no longer break a theme's name mid-word.",
+      "platforms": ["mac"]
+    }
+  ]
+}
