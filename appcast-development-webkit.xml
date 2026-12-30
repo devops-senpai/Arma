@@ -6,6 +6,37 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>BetterCrest</title>
         <item>
+            <title>0.14.183</title>
+            <pubDate>Wed, 30 Dec 2026 01:06:27 -0500</pubDate>
+            <link>https://github.com/devops-senpai/Arma</link>
+            <sparkle:channel>development</sparkle:channel>
+            <sparkle:version>1400183</sparkle:version>
+            <sparkle:shortVersionString>0.14.183</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description sparkle:format="markdown"><![CDATA[Arma on the Crest 0.14 line, synced to Crest 0.14 development (ec31441d8): Edit URL for pinned and saved tabs, Peek's Open In follows your click, windows come back where they were, a tab dragged out to its own window is archived when that window closes, and the fixes below, with Arma's themes, crests, split tiling, windows, passwords and terminal carried forward.
+
+## New
+
+- Edit Tab now has Edit URL, so you can type the address a pinned or saved tab returns to. Use it for pages that redirect as soon as they open, such as a link that starts a new meeting. Thanks to Dmitriy Markovskiy (@Markovskiy).
+- Peek's Open In follows the same click as a link: with your new-tab key or the middle button it keeps the page in a background tab when links would open there, and says Open in Background while the key is held. Thanks to Jacob Kjellerstedt (@kjellerstedt).
+- On iPhone and iPad, keep a Peek for later: choose Open in Background from its … menu, or hold Open In until it says Open in Background and let go. Thanks to Jacob Kjellerstedt (@kjellerstedt).
+
+## Fixed
+
+- After you quit and reopen Arma, browser windows return to their previous positions across displays. Thanks to Alex Bondarevskyi (@Alex-Bond).
+- Clicking Arma in the Dock brings your windows forward together, keeping the one you were using on top. Thanks to Alex Bondarevskyi (@Alex-Bond).
+- When you close a window you made by dragging a tab out, or Arma quits or stops unexpectedly with it open, that tab goes to its Space's Archive, so you can open it again.
+- JioHotstar opens in WebKit, where its videos play, instead of saying your browser isn't supported. If you chose Chromium for it, remove its rule in Settings, under Engines. Thanks to Govardhan Damam (@Govardhandamam).
+- After you choose Stay on Page, the address names the page you stayed on instead of the site you had asked for.
+- Agents see all of a page that groups its content in wrappers without a box of their own, such as GitHub's new issue form, when they read it as an outline. Thanks to Josue A. Mendives (@JosueM1109).
+
+## Under the hood
+
+- Arma's sidebar menu labels and tab actions (Open in New Window, Move Card, the Arrange layouts) sit beside Crest's new Edit URL in the shared core lists.
+]]></description>
+            <enclosure url="https://github.com/devops-senpai/Arma/releases/download/v0.14.183/Arma-0.14.183.dmg" length="346413124" type="application/octet-stream" sparkle:edSignature="Svy3807b9fuW7cYmYRj0huCSlnlUooAyEUJISUtPxaC1Qp7dD9++3kD/61YIU/nH3Yn0R2XL0hHDE0ElEh1BDg=="/>
+        </item>
+        <item>
             <title>0.14.175</title>
             <pubDate>Tue, 29 Dec 2026 22:47:51 -0500</pubDate>
             <link>https://github.com/devops-senpai/Arma</link>
@@ -2185,6 +2216,6 @@ Nothing changes on macOS 26 and later.
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: 2EDZnUCjIlk2uu9WWvSsEBuMIM3sLHhQ6MtTZSSOWoLkgfBXVePSajJmZSOZkauAR59nGFRc76XYoOczN2L6Dg==
-length: 176852
+edSignature: YB467is7r6TDsadmIPEjB0D8ZWKYx98mVeDKJZGoDzWzmhSr6lmCnHVFjFkUkYi+e+4N84xYDGvzWRcjvi0dAA==
+length: 179913
 -->
